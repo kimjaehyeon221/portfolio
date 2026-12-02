@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>백 층의 탑 — 김재현 Portfolio</title>
+  <meta name="description" content="푸시업 연속 횟수로 100층 돌탑을 오르는 카메라 기반 모바일 게임. 지금 개발 중." />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=12" />
+  <script src="../assets/js/motion.js?v=2" defer></script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar__left">
+      <a class="top-bar__link" href="../"><span class="nav-arrow nav-arrow--left" aria-hidden="true">←</span> Index</a>
+      <span class="top-bar__sep">/</span>
+      <span>2026.11</span>
+    </div>
+    <div class="top-bar__right">Project 03</div>
+  </header>
+
+  <main class="container">
+    <section class="project-hero">
+      <h1 class="project-hero__title">백 층의 탑</h1>
+      <div class="project-hero__rule" aria-hidden="true"></div>
+      <p class="project-hero__desc">
+        푸시업 연속 횟수가 곧 공격. 100층 돌탑을 옆에서 자른 화면에서, k층 보스는 연속 k개로만 쓰러집니다.
+      </p>
+      <div class="project-hero__meta" aria-label="참여 형태, 진행 단계 및 역할">
+        <span class="scope-label">개인</span>
+        <span class="stage-label">개발 중</span>
+        <span class="project-hero__meta-sep" aria-hidden="true">/</span>
+        <span>기획 · 게임 설계 · 픽셀 아트 · 개발</span>
+      </div>
+      <div class="hero-frame hero-frame--natural">
+        <img src="../assets/img/hero-hundred-tower.png" alt="백 층의 탑 — 100층 돌탑 단면 일러스트" />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__heading">Overview.</h2>
+      <div class="tech-meta">
+        <div class="tech-meta__row">
+          <span class="tech-meta__label">기간 :</span>
+          <span class="tech-meta__val">2026.11 — 개발 중</span>
+        </div>
+        <div class="tech-meta__row">
+          <span class="tech-meta__label">진행 단계 :</span>
+          <span class="tech-meta__val">구현 → 시험 배포 (TestFlight, 첫 판)</span>
+        </div>
+        <div class="tech-meta__row">
+          <span class="tech-meta__label">구성 :</span>
+          <span class="tech-meta__val">개인 (1인)</span>
+        </div>
+        <div class="tech-meta__row">
+          <span class="tech-meta__label">기술 :</span>
+          <span class="tech-meta__val">Expo (React Native) · 온디바이스 자세 인식 · 픽셀 아트 · Game Center</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__heading">Core Rules.</h2>
+      <div class="spec-grid">
+        <article class="spec-card">
+          <span class="spec-card__eyebrow">01 Floor</span>
+          <h3 class="spec-card__title">k층 보스 = 연속 k개</h3>
+          <p class="spec-card__body">한 세트의 연속 개수가 아래층 보스부터 차례로 들어갑니다. 연속 15개면 1~5층을 한 번에 통과합니다.</p>
+        </article>
+
+        <article class="spec-card">
+          <span class="spec-card__eyebrow">02 Rule</span>
+          <h3 class="spec-card__title">끊기면 처음부터</h3>
+          <p class="spec-card__body">팔을 펴고 10초 넘게 멈추거나 무릎이 땅에 닿으면 그 보스는 처음부터. 무릎은 항복으로 봅니다.</p>
+        </article>
+
+        <article class="spec-card">
+          <span class="spec-card__eyebrow">03 Tower</span>
+          <h3 class="spec-card__title">100층 단면</h3>
+          <p class="spec-card__body">탑 전체를 옆에서 자른 픽셀 단면으로 보여 주고, 지금 서 있는 층만 크게 펼쳐 보여 줍니다.</p>
+        </article>
+
+        <article class="spec-card">
+          <span class="spec-card__eyebrow">04 Glory</span>
+          <h3 class="spec-card__title">100층 = 명예의 전당</h3>
+          <p class="spec-card__body">연속 100개로 정상의 종을 울리면 이름이 모든 탑 꼭대기에 새겨집니다. 그 뒤로는 최고 연속 기록 경쟁입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__heading">Highlights.</h2>
+      <div class="table-wrap">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th class="col-no">No.</th>
+              <th>Focus</th>
+              <th>Implementation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-no" data-label="No.">01</td>
+              <td data-label="Focus">몸이 무기</td>
+              <td data-label="Implementation">카메라가 증인. 화면 조작 없이 실제 팔굽혀펴기만으로 층이 올라감</td>
+            </tr>
+            <tr>
+              <td class="col-no" data-label="No.">02</td>
+              <td data-label="Focus">규칙이 곧 세계관</td>
+              <td data-label="Implementation">무릎이 닿으면 항복, 숨을 고르면 몬스터도 쉼 — 규칙을 설명문이 아니라 이야기로 전달</td>
+            </tr>
+            <tr>
+              <td class="col-no" data-label="No.">03</td>
+              <td data-label="Focus">앞 작품의 자산</td>
+              <td data-label="Implementation">푸시업 드워프에서 검증한 자세 인식 모듈을 이어받아 만드는 세 번째 앱</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gallery-grid gallery-grid--2">
+        <figure class="gallery-card">
+          <div class="gallery-card__frame gallery-card__frame--natural">
+            <img src="../assets/img/concept-pixel-study.jpg" alt="백 층의 탑 주인공 픽셀 스터디 — 교복 차림의 네 가지 자세" loading="lazy" />
+          </div>
+          <figcaption class="gallery-card__caption">Pixel study — 주인공 스프라이트</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <div class="gallery-card__frame gallery-card__frame--natural">
+            <img src="../assets/img/hero-hundred-tower.png" alt="백 층의 탑 — 100층 돌탑 단면" loading="lazy" />
+          </div>
+          <figcaption class="gallery-card__caption">Tower — 단면 스케치</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <nav class="page-nav" aria-label="프로젝트 이동">
+      <a class="page-nav__link" href="../pushup-dwarf/"><span class="nav-arrow nav-arrow--left" aria-hidden="true">←</span> Prev: 푸시업 드워프</a>
+      <a class="page-nav__link" href="../dotstudio/">Next: 도트스튜디오 <span class="nav-arrow nav-arrow--right" aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 김재현</span>
+    <div class="site-footer__links">
+      <a class="site-footer__link" href="mailto:upendjh@gmail.com">upendjh@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>
