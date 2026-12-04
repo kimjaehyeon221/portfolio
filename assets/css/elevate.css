@@ -915,3 +915,8 @@ a.exp-item__link:hover {
     font-size: 0.6875rem;
   }
 }
+
+/* ---------- Sticky header: 앵커 이동 시 제목이 가려지지 않게 ---------- */
+[id] {
+  scroll-margin-top: 84px;
+}
