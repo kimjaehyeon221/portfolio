@@ -1,28 +1,39 @@
 # Portfolio — 김재현
 
-데이터 · AI · 공간 감도로 아이디어를 실제 프로덕트까지 만드는 김재현의 포트폴리오 사이트.
+기획하고, 만들고, 직접 파는 사람의 포트폴리오 사이트. iOS 앱 2종을 출시했고 2종을 더 만들고 있습니다.
 
-- 라이브: https://kimjaehyeon221.github.io/portfolio/
-- 올해 작업: 유령 과수원(iOS), 푸시업 드워프(iOS), 백 층의 탑(개발 중), 도트스튜디오(1인 사업자), 제이지에듀(AI PM)
+- GitHub Pages: https://kimjaehyeon221.github.io/portfolio/
+- Vercel: (배포 후 이 자리에 주소를 적습니다)
+- 올해 작업: 유령 과수원(iOS 출시) · 푸시업 드워프(iOS 출시) · Tailbite(개발 중) · Wilty(기획·디자인 중) · 도트스튜디오(1인 사업자) · 제이지에듀(AI PM)
 
 ## 구조
 
 ```
-index.html                 메인 (Cover + Projects + Skills + Contact)
+index.html                 메인 (첫 화면·가치제안 + Projects + About + Skills + Channel + Experience + Contact)
 ghost-orchard/index.html   유령 과수원
 pushup-dwarf/index.html    푸시업 드워프
-hundred-tower/index.html   백 층의 탑
+tailbite/index.html        Tailbite (개발 중)
+wilty/index.html           Wilty (기획·디자인 중)
+hundred-tower/index.html   예전 주소 → tailbite 로 이동
 dotstudio/index.html       도트스튜디오
 jg-edu/index.html          제이지에듀
-assets/css/style.css       스타일 (레퍼런스: phsoft-ai/portfolio 톤)
+assets/css/style.css       스타일
 assets/js/motion.js        스크롤 등장 애니메이션
 assets/img/                썸네일 · 히어로 · 스크린샷
+docs/channel-utm.md        스레드·사이트 링크와 UTM 규칙
 ```
+
+## 프로젝트 페이지 형식
+
+모든 프로젝트는 같은 순서를 씁니다 — 문제(Problem) → 역할(Role) → 판단(Decision) → 현재 상태(Status) → 배운 점(Lesson).
+`flow-steps` 블록으로 적고, 출시하지 않은 앱은 “개발 중”으로 표시하며 성과 숫자를 쓰지 않습니다.
 
 ## 고칠 곳 (TODO)
 
-- [ ] 인스타그램 핸들: `index.html` 의 `<!-- TODO: 디마 과제용 인스타그램 핸들 -->` 자리. 정해지면 `계정 준비 중` 글자를 링크로 바꾸기.
-- [ ] 앱 스크린샷은 App Store 공개 이미지에서 잘라 만들었음. 앱 화면이 바뀌면 `assets/img/` 도 교체.
+- [ ] 스레드 핸들: `@threads_handle` 플레이스홀더를 실제 핸들로. 자세한 규칙은 `docs/channel-utm.md`.
+- [ ] 인스타그램 핸들: `index.html` 의 `계정 준비 중` 자리.
+- [ ] Tailbite·Wilty 이미지는 Figma 시안입니다. 실제 화면이 나오면 `assets/img/` 교체.
+- [ ] GA4 연결 후 UTM 유입 확인.
 - [ ] 이미지를 바꿀 때는 HTML의 `?v=` 숫자도 같이 올려야 브라우저 캐시에 옛 이미지가 남지 않음.
 
 ## 로컬에서 보기

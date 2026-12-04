@@ -4,26 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>김재현 — Portfolio</title>
-  <meta name="description" content="데이터·AI·공간 감도로 아이디어를 실제 프로덕트까지 만드는 김재현의 포트폴리오. iOS 앱 2종을 직접 기획·개발·출시하고, 1인 스튜디오를 운영합니다." />
+  <meta name="description" content="기획하고, 만들고, 직접 팝니다. iOS 앱 2종을 기획·개발·출시하고 2종을 더 만들고 있는 김재현의 포트폴리오. 1인 스튜디오 도트스튜디오를 운영합니다." />
   <meta property="og:title" content="김재현 — Portfolio" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kimjaehyeon221.github.io/portfolio/" />
-  <meta property="og:description" content="기획하고, 만들고, 직접 팝니다. iOS 앱 2종 출시 · 1인 스튜디오 도트스튜디오 운영." />
+  <meta property="og:description" content="기획하고, 만들고, 직접 팝니다. iOS 앱 2종 출시 · 2종 제작 중 · 1인 스튜디오 도트스튜디오 운영." />
   <meta property="og:image" content="./assets/img/thumb-ghost-orchard.png?v=2" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./assets/css/style.css?v=12" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=13" />
   <script src="./assets/js/motion.js?v=2" defer></script>
 </head>
 <body>
   <header class="top-bar">
     <div class="top-bar__left">2026</div>
-    <div class="top-bar__right">Portfolio</div>
+    <div class="top-bar__right">김재현 · Portfolio</div>
   </header>
 
   <main class="container">
     <section class="cover">
-      <h1 class="cover__title">Portfolio by <strong>김재현</strong></h1>
-      <p class="cover__subtitle">데이터 · AI · 공간 감도로 아이디어를 실제 프로덕트까지 만드는 사람.<br />기획하고, 만들고, 직접 팝니다.</p>
+      <h1 class="cover__title">기획하고, 만들고, <strong>직접 팝니다.</strong></h1>
+      <p class="cover__subtitle">
+        iOS 앱 2종을 기획·개발·출시하고, 지금 2종을 더 만들고 있습니다.<br />
+        기획서가 App Store에 올라가고 결제와 정산까지 혼자 해 본 사람으로서, 프로덕트 기획과 운영 자동화를 맡습니다.
+      </p>
+
+      <div class="link-bar link-bar--left" aria-label="주요 행동">
+        <a class="link-pill" href="#projects">프로젝트 보기 <span class="link-pill__arrow" aria-hidden="true">→</span></a>
+        <!-- TODO: 스레드 핸들 확정 시 @threads_handle 을 실제 핸들로 바꾼다 -->
+        <a class="link-pill" href="https://www.threads.net/@threads_handle" target="_blank" rel="noopener">Threads <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
+        <a class="link-pill" href="mailto:upendjh@gmail.com">이메일 문의 <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
+      </div>
 
       <div class="profile-meta" aria-label="기본 정보">
         <div class="profile-meta__item">
@@ -34,7 +44,10 @@
           <span class="profile-meta__label">이메일</span>
           <a class="profile-meta__value" href="mailto:upendjh@gmail.com">upendjh@gmail.com</a>
         </div>
-        <!-- TODO: 디마 과제용 인스타그램 핸들이 정해지면 아래 값을 a 태그 링크로 바꾼다 -->
+        <div class="profile-meta__item">
+          <span class="profile-meta__label">Threads</span>
+          <span class="profile-meta__value profile-meta__value--quiet">@threads_handle (준비 중)</span>
+        </div>
         <div class="profile-meta__item">
           <span class="profile-meta__label">인스타</span>
           <span class="profile-meta__value profile-meta__value--quiet">계정 준비 중</span>
@@ -42,8 +55,34 @@
       </div>
     </section>
 
-    <section class="section section--tight" aria-labelledby="projects-heading">
+    <section class="section section--tight" aria-label="숫자로 본 현재">
+      <div class="stat-strip">
+        <div class="stat-cell">
+          <span class="stat-cell__value">2종</span>
+          <span class="stat-cell__label">App Store 정식 출시<br />(유령 과수원 · 푸시업 드워프)</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-cell__value">2종</span>
+          <span class="stat-cell__label">제작 중<br />(Tailbite · Wilty)</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-cell__value">1인</span>
+          <span class="stat-cell__label">도트스튜디오 사업자<br />기획부터 정산까지 단독</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-cell__value">6종</span>
+          <span class="stat-cell__label">자격<br />투자자산운용사 · ADsP · SQLD 외</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading" class="section__heading">Projects.</h2>
+      <p class="section__lead">
+        여섯 개를 같은 순서로 적었습니다 — 어떤 문제였는지, 내가 무엇을 맡았는지, 무엇을 왜 그렇게 정했는지,
+        지금 어디까지 왔는지, 그래서 무엇을 배웠는지. 출시한 앱과 만들고 있는 앱을 섞어 두었으니
+        단계 표시를 같이 봐 주세요.
+      </p>
 
       <div class="project-list">
         <a class="project-row" href="./ghost-orchard/">
@@ -84,9 +123,9 @@
           <span class="project-row__arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="project-row" href="./hundred-tower/">
+        <a class="project-row" href="./tailbite/">
           <div class="project-row__thumb project-row__thumb--plain">
-            <img src="./assets/img/thumb-hundred-tower.png?v=2" alt="백 층의 탑 — 픽셀 돌탑 단면과 100층 표기" loading="lazy" />
+            <img src="./assets/img/thumb-tailbite.png?v=1" alt="Tailbite 디자인 시안 — 무한의 탑 홈 화면과 23층 대장간 등반 화면" loading="lazy" />
           </div>
           <div class="project-row__meta-col">
             <span class="project-row__date">2026.11 —</span>
@@ -94,12 +133,31 @@
           </div>
           <div class="project-row__title-wrap">
             <div class="project-row__head">
-              <span class="project-row__title">백 층의 탑</span>
+              <span class="project-row__title">Tailbite</span>
               <span class="scope-label">개인</span>
             </div>
             <span class="project-row__sub">기획 · 게임 설계 · 픽셀 아트 · 개발</span>
           </div>
-          <p class="project-row__summary">푸시업 연속 횟수로 100층 돌탑을 오르는 카메라 기반 게임. k층 보스는 연속 k개로만 쓰러진다</p>
+          <p class="project-row__summary">푸시업 한 세트의 연속 개수가 곧 탑의 층이 되는 앱. 카메라가 자세를 보고, 100층까지 오릅니다</p>
+          <span class="project-row__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="project-row" href="./wilty/">
+          <div class="project-row__thumb project-row__thumb--plain">
+            <img src="./assets/img/thumb-wilty.png?v=1" alt="Wilty 시안 — 유령 강아지 숨구가 있는 홈 화면과 잠금 설정 화면" loading="lazy" />
+          </div>
+          <div class="project-row__meta-col">
+            <span class="project-row__date">2026.12 —</span>
+            <span class="stage-label">기획 · 디자인 중</span>
+          </div>
+          <div class="project-row__title-wrap">
+            <div class="project-row__head">
+              <span class="project-row__title">Wilty</span>
+              <span class="scope-label">개인</span>
+            </div>
+            <span class="project-row__sub">기획 · 캐릭터 · UX 설계 · 디자인</span>
+          </div>
+          <p class="project-row__summary">폰을 쓰는 동안 유령 강아지 숨구가 쭈그러듭니다. 잠글 앱과 하루 목표를 정하는 스크린타임 앱</p>
           <span class="project-row__arrow" aria-hidden="true">→</span>
         </a>
 
@@ -143,6 +201,34 @@
       </div>
     </section>
 
+    <section class="section" aria-labelledby="about-heading">
+      <h2 id="about-heading" class="section__heading">About.</h2>
+      <p class="section__lead">
+        아이디어를 앱으로 만들어 App Store에 올리고, 결제와 정산까지 직접 합니다. 기획이 문서로 남지 않고
+        제품이 되는 쪽을 좋아하고, 그 과정에서 개발·심사·운영의 제약을 먼저 아는 기획자가 되려고 합니다.
+      </p>
+      <p class="section__lead">
+        학교에서는 경영학을, 회사에서는 AI 프로덕트 기획을, 혼자서는 앱 사업을 공부합니다.
+        숫자는 SQL과 지도(QGIS·ArcGIS)로 직접 꺼내 봅니다. 관심은 공간 브랜딩·리테일·웰니스 —
+        좋은 문화를 만드는 일입니다.
+      </p>
+
+      <div class="tech-meta" style="margin-top: 36px;">
+        <div class="tech-meta__row">
+          <span class="tech-meta__label">자격 :</span>
+          <span class="tech-meta__val">투자자산운용사 · ADsP · SQLD · Azure AI Fundamentals · Google Analytics · TOEIC 850</span>
+        </div>
+        <div class="tech-meta__row">
+          <span class="tech-meta__label">도구 :</span>
+          <span class="tech-meta__val">Python · MySQL · QGIS · ArcGIS · Figma · GitHub · Expo (React Native)</span>
+        </div>
+        <div class="tech-meta__row">
+          <span class="tech-meta__label">요즘 관심 :</span>
+          <span class="tech-meta__val">공간 브랜딩 · 리테일 · 웰니스 — 좋은 문화를 만드는 일</span>
+        </div>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="skills-heading">
       <h2 id="skills-heading" class="section__heading">Skills.</h2>
       <div class="spec-grid spec-grid--3">
@@ -162,19 +248,128 @@
           <p class="spec-card__body">카메라 자세 인식처럼 AI를 제품 안에 넣고, 반복되는 운영은 프롬프트와 파이프라인으로 돌립니다.</p>
         </article>
       </div>
+    </section>
 
-      <div class="tech-meta" style="margin-top: 36px;">
-        <div class="tech-meta__row">
-          <span class="tech-meta__label">자격 :</span>
-          <span class="tech-meta__val">투자자산운용사 · ADsP · SQLD · Azure AI Fundamentals · Google Analytics · TOEIC 850</span>
+    <section class="section" aria-labelledby="channel-heading">
+      <h2 id="channel-heading" class="section__heading">Channel.</h2>
+      <p class="section__lead">
+        여기는 결정과 근거를 남기는 곳이고, 만드는 과정은 스레드에서 먼저 보여 줍니다.
+        스레드에서 개발기와 숏폼을 보고 온 사람은 대개 “이 앱이 실제로 어디까지 왔는지”를 확인하려 합니다.
+        그래서 앱마다 상세 페이지를 따로 두고, 스레드 게시물의 링크는 그 페이지로 바로 보냅니다.
+      </p>
+
+      <div class="spec-grid spec-grid--3">
+        <article class="spec-card">
+          <span class="spec-card__eyebrow">Threads · Tailbite</span>
+          <h3 class="spec-card__title">만드는 과정</h3>
+          <p class="spec-card__body">픽셀 아트를 뽑는 과정, 규칙을 바꾼 이유, 100층 설계. 앱을 만들면서 생긴 판단을 짧게 올립니다.</p>
+          <p class="spec-card__body"><a href="https://www.threads.net/@threads_handle" target="_blank" rel="noopener">@threads_handle ↗</a></p>
+        </article>
+        <article class="spec-card">
+          <span class="spec-card__eyebrow">Threads · Wilty</span>
+          <h3 class="spec-card__title">캐릭터와 습관</h3>
+          <p class="spec-card__body">숨구가 쭈그러드는 모습, 잠금 화면 시안, 스킨. 감성으로 먼저 반응을 보고 시안을 고칩니다.</p>
+          <p class="spec-card__body"><a href="https://www.threads.net/@threads_handle" target="_blank" rel="noopener">@threads_handle ↗</a></p>
+        </article>
+        <article class="spec-card">
+          <span class="spec-card__eyebrow">Site · Portfolio</span>
+          <h3 class="spec-card__title">확인과 판단</h3>
+          <p class="spec-card__body">스레드에서는 줄인 이야기를 여기서는 문제·역할·판단·상태·배운 점으로 풀어 씁니다. 문의는 이메일로 받습니다.</p>
+          <p class="spec-card__body"><a href="mailto:upendjh@gmail.com">upendjh@gmail.com</a></p>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table class="editorial-table editorial-table--auto">
+          <caption class="table-caption">지금 정해 둔 측정</caption>
+          <thead>
+            <tr>
+              <th>지표</th>
+              <th>재는 방법</th>
+              <th>이 수치면 고친다</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="지표">스레드 → 사이트 유입</td>
+              <td data-label="재는 방법">스레드 프로필·게시물 링크에 UTM(<code>utm_source=threads</code>, <code>utm_campaign=tailbite</code> / <code>wilty</code>)을 붙여 구분</td>
+              <td data-label="이 수치면 고친다">게시물 하나가 2주 동안 한 자릿수 유입이면 첫 문장과 첫 3초를 바꿈</td>
+            </tr>
+            <tr>
+              <td data-label="지표">목록 → 상세 진입</td>
+              <td data-label="재는 방법">메인 방문 대비 프로젝트 상세 페이지 도달 비율</td>
+              <td data-label="이 수치면 고친다">10% 아래면 목록의 제목·요약 문장을 다시 씀</td>
+            </tr>
+            <tr>
+              <td data-label="지표">문의</td>
+              <td data-label="재는 방법">이메일로 들어온 채용·협업 문의 수</td>
+              <td data-label="이 수치면 고친다">한 달에 한 건도 없으면 CTA 문구와 위치를 바꿈</td>
+            </tr>
+            <tr>
+              <td data-label="지표">앱 설치</td>
+              <td data-label="재는 방법">출시 후 App Store 링크 클릭과 설치 수</td>
+              <td data-label="이 수치면 고친다">출시 2주에 설치가 거의 없으면 스레드 소재와 상세 페이지 첫 화면을 함께 바꿈</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        지금은 아직 측정 전입니다. 위의 숫자는 목표선이 아니라 “어느 지점에서 무엇을 고칠지” 정해 둔 가정이고,
+        GA4 연결과 App Store 판매 데이터는 출시 시점에 붙입니다.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="experience-heading">
+      <h2 id="experience-heading" class="section__heading">Experience.</h2>
+      <div class="exp-list">
+        <div class="exp-item">
+          <span class="exp-item__date">2026.11 —</span>
+          <div class="exp-item__body">
+            <div class="exp-item__title">도트스튜디오 · 1인 사업자</div>
+            <p class="exp-item__desc">앱을 직접 팔기 위해 만든 스튜디오. 사업자등록부터 App Store 유료 판매, 세금계산서까지 혼자 처리합니다.</p>
+          </div>
         </div>
-        <div class="tech-meta__row">
-          <span class="tech-meta__label">도구 :</span>
-          <span class="tech-meta__val">Python · MySQL · QGIS · ArcGIS · Figma · GitHub</span>
+        <div class="exp-item">
+          <span class="exp-item__date">2026.11 —</span>
+          <div class="exp-item__body">
+            <div class="exp-item__title">iOS 앱 2종 출시</div>
+            <p class="exp-item__desc">유령 과수원 · 푸시업 드워프. 기획·디자인·개발·심사·출시를 1인으로 진행하고 지금도 업데이트합니다.</p>
+            <div class="exp-item__links">
+              <a class="exp-item__link" href="./ghost-orchard/">유령 과수원 <span aria-hidden="true">→</span></a>
+              <a class="exp-item__link" href="./pushup-dwarf/">푸시업 드워프 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
         </div>
-        <div class="tech-meta__row">
-          <span class="tech-meta__label">요즘 관심 :</span>
-          <span class="tech-meta__val">공간 브랜딩 · 리테일 · 웰니스 — 좋은 문화를 만드는 일</span>
+        <div class="exp-item">
+          <span class="exp-item__date">2026 —</span>
+          <div class="exp-item__body">
+            <div class="exp-item__title">제이지에듀 · AI 프로덕트 기획</div>
+            <p class="exp-item__desc">교육 콘텐츠 회사에서 AI 제품 기획, 프롬프트 설계, 운영 자동화, 검수를 맡고 있습니다.</p>
+            <div class="exp-item__links">
+              <a class="exp-item__link" href="./jg-edu/">제이지에듀 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <span class="exp-item__date">2026.09 —</span>
+          <div class="exp-item__body">
+            <div class="exp-item__title">연세대학교 경영학과 편입</div>
+            <p class="exp-item__desc">3학년 2학기 재학 중. 2028년 2월 졸업 예정입니다.</p>
+          </div>
+        </div>
+        <div class="exp-item">
+          <span class="exp-item__date">2026.02</span>
+          <div class="exp-item__body">
+            <div class="exp-item__title">단국대학교 SW융합경제경영 졸업 (수석)</div>
+            <p class="exp-item__desc">4.02 / 4.5로 수석 졸업하고 편입했습니다. 공군 병장 만기 전역.</p>
+          </div>
+        </div>
+        <div class="exp-item">
+          <span class="exp-item__date">자격</span>
+          <div class="exp-item__body">
+            <div class="exp-item__title">투자자산운용사 · ADsP · SQLD · Azure AI Fundamentals · Google Analytics · TOEIC 850</div>
+            <p class="exp-item__desc">데이터 분석(ADsP·SQLD·GA)과 AI 기초(Azure AI Fundamentals)를 함께 갖추는 쪽으로 준비했습니다.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -182,7 +377,7 @@
     <a class="experiments-banner" href="mailto:upendjh@gmail.com">
       <div>
         <div class="experiments-banner__title">Contact.</div>
-        <div class="experiments-banner__desc">같이 만들 일, 물어볼 일이 있으면 메일 주세요 — upendjh@gmail.com</div>
+        <div class="experiments-banner__desc">채용·협업·앱에 대한 질문은 메일로 주세요 — upendjh@gmail.com</div>
       </div>
       <span class="project-row__arrow" aria-hidden="true">→</span>
     </a>
@@ -192,6 +387,7 @@
     <span>© 2026 김재현</span>
     <div class="site-footer__links">
       <a class="site-footer__link" href="mailto:upendjh@gmail.com">upendjh@gmail.com</a>
+      <a class="site-footer__link" href="https://www.threads.net/@threads_handle" target="_blank" rel="noopener">Threads</a>
     </div>
   </footer>
 </body>
