@@ -2168,4 +2168,14 @@ a.profile-meta__value:hover {
     display: inline;
     color: var(--line-strong);
   }
+
+  .profile-meta {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .profile-meta__item {
+    flex-direction: column;
+    gap: 2px;
+  }
 }
