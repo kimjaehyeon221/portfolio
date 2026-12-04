@@ -181,12 +181,12 @@
   transform: translateX(3px);
 }
 
-.link-pill:first-child {
+.link-pill--primary {
   background: var(--ink);
   color: #fff;
 }
 
-.link-pill:first-child:hover {
+.link-pill--primary:hover {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
