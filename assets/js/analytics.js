@@ -1,0 +1,57 @@
+/* GA4 이벤트 브리지 — 김재현 포트폴리오
+ *
+ * 이 파일은 이벤트 이름만 준비해 두고, 실제 전송은 페이지에 붙은 GA4(gtag)가 한다.
+ * 측정 ID를 넣기 전에는 아무 것도 보내지 않으므로 동작에 영향이 없다.
+ *
+ * 붙이는 방법
+ *   <head>에 GA4 스니펫(gtag.js)을 넣고 이 파일을 그 뒤에 둔다.
+ *   그러면 아래 data-ga 속성이 자동으로 이벤트가 된다.
+ *
+ * 이벤트 이름 (기획 A · B의 KPI와 1:1)
+ *   contact_open  : 메일 문의 열기 (주 행동)
+ *   channel_open  : Threads · 앱 페이지 · 인스타로 이동 (보조)
+ *   project_open  : 프로젝트 상세로 이동
+ *   case_read     : '고친 사례' 또는 측정 표 영역이 화면에 50% 이상 보임
+ *
+ * 규칙
+ *   - 내부 이동(같은 사이트 안 앵커 · 페이지)에는 UTM을 붙이지 않는다. 위 이벤트로만 잰다.
+ *   - 유입은 링크 쪽에서 UTM으로 구분한다.
+ *       인스타 프로필  ?utm_source=instagram&utm_medium=bio
+ *       인스타 게시물  ?utm_source=instagram&utm_medium=post&utm_content=<게시물 id>
+ *       스레드         ?utm_source=threads&utm_campaign=tailbite|wilty
+ *       네이버 블로그  ?utm_source=naver_blog
+ *       직접 보낸 링크 ?utm_source=direct_share
+ *   - 내 기기에서 확인할 때만 ?internal=1 을 붙인다. 아래 코드가 그 접속을 이벤트에서 뺀다.
+ */
+(function () {
+  var isInternal = /(?:\?|&)internal=1(?:&|$)/.test(window.location.search);
+
+  function send(name, params) {
+    if (isInternal) return;
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', name, params || {});
+  }
+
+  document.addEventListener('click', function (event) {
+    var el = event.target.closest ? event.target.closest('[data-ga]') : null;
+    if (!el) return;
+    send(el.getAttribute('data-ga'), {
+      place: el.getAttribute('data-ga-place') || 'unknown',
+      label: el.getAttribute('data-ga-label') || '',
+      page_location: window.location.pathname
+    });
+  });
+
+  // 사례·측정 영역 도달 (2차 KPI: 목록에서 사례 칸까지 내려온 비율)
+  var targets = document.querySelectorAll('[data-ga-view]');
+  if (!targets.length || !('IntersectionObserver' in window)) return;
+  var seen = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting || seen[entry.target.id]) return;
+      seen[entry.target.id] = true;
+      send(entry.target.getAttribute('data-ga-view'), { label: entry.target.id });
+    });
+  }, { threshold: 0.5 });
+  targets.forEach(function (target) { io.observe(target); });
+})();
