@@ -3,7 +3,7 @@
 기획하고, 만들고, 직접 파는 사람의 포트폴리오 사이트. iOS 앱 2종을 출시했고 2종을 더 만들고 있습니다.
 
 - GitHub Pages: https://kimjaehyeon221.github.io/portfolio/
-- Vercel: (배포 후 이 자리에 주소를 적습니다)
+- Vercel: https://portfolio-eight-ruddy-no3rqznign.vercel.app/ (브랜치 push 시 자동 배포)
 - 올해 작업: 유령 과수원(iOS 출시) · 푸시업 드워프(iOS 출시) · Tailbite(개발 중) · Wilty(기획·디자인 중) · 도트스튜디오(1인 사업자) · 제이지에듀(AI PM)
 
 ## 구조
