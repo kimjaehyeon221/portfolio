@@ -17,8 +17,11 @@ wilty/index.html           Wilty (기획·디자인 중)
 hundred-tower/index.html   예전 주소 → tailbite 로 이동
 dotstudio/index.html       도트스튜디오
 jg-edu/index.html          제이지에듀
-assets/css/style.css       스타일
+assets/css/style.css       스타일 (기본 컴포넌트)
+assets/css/elevate.css     디자인 기준 레이어 — DESIGN.md의 토큰·히어로·섹션·목록 (style.css 뒤에 로드)
 assets/js/motion.js        스크롤 등장 애니메이션
+assets/js/analytics.js     GA4 이벤트 브리지 (data-ga → gtag). 측정 ID 넣기 전엔 아무 것도 보내지 않음
+DESIGN.md                  디자인 기준 (레퍼런스 16곳 · Refero 토큰 · 접근성 · 유지·수정 조건)
 assets/img/                썸네일 · 히어로 · 스크린샷
 docs/channel-utm.md        스레드·사이트 링크와 UTM 규칙
 ```
