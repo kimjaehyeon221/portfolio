@@ -1,43 +1,44 @@
 # Portfolio — 김재현
 
-기획하고, 만들고, 직접 파는 사람의 포트폴리오 사이트. iOS 앱 2종을 출시했고 2종을 더 만들고 있습니다.
+기획하고, 만들고, 직접 파는 사람의 포트폴리오. iOS 앱 2종을 출시했고 2종을 더 만들고 있습니다.
 
+- 라이브: https://portfolio-eight-ruddy-no3rqznign.vercel.app/
 - GitHub Pages: https://kimjaehyeon221.github.io/portfolio/
-- Vercel: https://portfolio-eight-ruddy-no3rqznign.vercel.app/ (브랜치 push 시 자동 배포)
-- 올해 작업: 유령 과수원(iOS 출시) · 푸시업 드워프(iOS 출시) · Tailbite(개발 중) · Wilty(기획·디자인 중) · 도트스튜디오(1인 사업자) · 제이지에듀(AI PM)
 
 ## 구조
 
 ```
-index.html                 메인 (첫 화면·가치제안 + Projects + About + Skills + Channel + Experience + Contact)
-ghost-orchard/index.html   유령 과수원
-pushup-dwarf/index.html    푸시업 드워프
+index.html                 메인 — 히어로 + 작업 + 소개 + 경력 + 연락
+ghost-orchard/index.html   유령 과수원 (출시)
+pushup-dwarf/index.html    푸시업 드워프 (출시)
 tailbite/index.html        Tailbite (개발 중)
 wilty/index.html           Wilty (기획·디자인 중)
+dotstudio/index.html       도트스튜디오 (1인 사업자)
+jg-edu/index.html          제이지에듀 (재직)
 hundred-tower/index.html   예전 주소 → tailbite 로 이동
-dotstudio/index.html       도트스튜디오
-jg-edu/index.html          제이지에듀
-assets/css/style.css       스타일 (기본 컴포넌트)
-assets/css/elevate.css     디자인 기준 레이어 — DESIGN.md의 토큰·히어로·섹션·목록 (style.css 뒤에 로드)
-assets/js/motion.js        스크롤 등장 애니메이션
-assets/js/analytics.js     GA4 이벤트 브리지 (data-ga → gtag). 측정 ID 넣기 전엔 아무 것도 보내지 않음
-DESIGN.md                  디자인 기준 (레퍼런스 16곳 · Refero 토큰 · 접근성 · 유지·수정 조건)
+assets/css/site.css        유일한 스타일시트 (디자인 기준: DESIGN.md)
+assets/js/analytics.js     GA4 이벤트 브리지
 assets/img/                썸네일 · 히어로 · 스크린샷
-docs/channel-utm.md        스레드·사이트 링크와 UTM 규칙
 ```
 
-## 프로젝트 페이지 형식
+## 원칙
 
-모든 프로젝트는 같은 순서를 씁니다 — 문제(Problem) → 역할(Role) → 판단(Decision) → 현재 상태(Status) → 배운 점(Lesson).
-`flow-steps` 블록으로 적고, 출시하지 않은 앱은 “개발 중”으로 표시하며 성과 숫자를 쓰지 않습니다.
+- 폰트는 Pretendard 하나, 숫자·메타만 시스템 모노.
+- 섹션은 4개(작업·소개·경력·연락)이고 내비 항목과 1:1로 맞춘다.
+- 액센트는 '운영 중' 점과 링크 호버에만. 의미 없는 강조(밑줄 바·색 숫자·배지)는 쓰지 않는다.
+- 콘텐츠 노출을 JS에 맡기지 않는다. 스크롤 등장 애니메이션 없음.
+- 채널(스레드·인스타)은 앱별로 운영하고, 각 앱 페이지의 '채널' 블록이 그 자리다.
 
-## 고칠 곳 (TODO)
+## 상세 페이지 형식
 
-- [ ] 스레드 핸들: `@threads_handle` 플레이스홀더를 실제 핸들로. 자세한 규칙은 `docs/channel-utm.md`.
-- [ ] 인스타그램 핸들: `index.html` 의 `계정 준비 중` 자리.
-- [ ] Tailbite·Wilty 이미지는 Figma 시안입니다. 실제 화면이 나오면 `assets/img/` 교체.
-- [ ] GA4 연결 후 UTM 유입 확인.
-- [ ] 이미지를 바꿀 때는 HTML의 `?v=` 숫자도 같이 올려야 브라우저 캐시에 옛 이미지가 남지 않음.
+요약 → 과정(문제·역할·판단·지금·배운 점) → 기능/규칙 → 디테일 → (앱이면) 채널.
+번호 배지 대신 12px 라벨을 쓰고, 출시하지 않은 앱은 "개발 중"으로 표시하며 성과 숫자를 쓰지 않는다.
+
+## 남은 일
+
+- [ ] 앱 전용 스레드 핸들 확정 → 각 앱 페이지 '채널' 블록에 실제 링크 추가 (지금은 플레이스홀더 링크 없음)
+- [ ] Tailbite·Wilty 이미지는 Figma 시안. 실제 화면이 나오면 `assets/img/` 교체 + HTML `?v=` 올리기
+- [ ] GA4 측정 ID 연결 후 유입 확인
 
 ## 로컬에서 보기
 
