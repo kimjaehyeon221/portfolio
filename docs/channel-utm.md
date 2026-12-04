@@ -46,3 +46,17 @@ https://www.threads.net/@<핸들>?utm_source=portfolio&utm_medium=referral&utm_c
 | 앱 설치 | App Store 링크 클릭·설치 (출시 후) | 출시 2주에 설치가 거의 없으면 소재와 상세 첫 화면 교체 |
 
 측정 도구는 아직 붙이지 않았다. GA4를 연결할 때 위 UTM 이름을 그대로 쓰면 과거 링크도 같이 잡힌다.
+
+## 5. 사이트 안에서 세는 이벤트 (2026-12-04 추가)
+
+`assets/js/analytics.js`가 `data-ga` 속성을 GA4 이벤트로 보낸다. 측정 ID(`G-...`)를 `index.html` head에 넣기 전에는 아무 것도 전송하지 않는다.
+
+| 이벤트 | 붙은 곳 | 뜻 |
+| --- | --- | --- |
+| `contact_open` | 헤더 연락 버튼, 히어로 이메일, 문의 패널 | 주 행동 — 메일 열기 |
+| `channel_open` | 히어로 Tailbite·Wilty, 채널 카드 | 앱 페이지·스레드로 이동 (보조 행동) |
+| `project_open` | 목록 행, 히어로 프로젝트 보기 | 상세 진입 |
+| `case_read` | 채널·측정 섹션 50% 노출 | 2차 KPI — 사례 칸 도달 |
+
+`place`(header/hero/list/footer), `label`(앱 이름)이 함께 전송된다.
+내부 이동에는 UTM을 붙이지 않는다(위 1·2번은 채널 링크에만). 내 기기에서 확인할 때는 `?internal=1`을 붙이면 그 접속은 이벤트에서 빠진다.
