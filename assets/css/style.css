@@ -2165,8 +2165,11 @@ a.profile-meta__value:hover {
 
 @media (max-width: 600px) {
   .project-hero__meta-sep {
-    display: inline;
-    color: var(--line-strong);
+    display: none;
+  }
+
+  .flow-step {
+    flex-basis: 100%;
   }
 
   .profile-meta {
