@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailbite — 김재현 Portfolio</title>
+  <meta name="description" content="푸시업 한 세트의 연속 개수가 곧 탑의 층이 되는 iOS 앱. 카메라가 자세를 보고 100층까지 오릅니다. 지금 개발 중." />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=13" />
+  <script src="../assets/js/motion.js?v=2" defer></script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar__left">
+      <a class="top-bar__link" href="../"><span class="nav-arrow nav-arrow--left" aria-hidden="true">←</span> Index</a>
+      <span class="top-bar__sep">/</span>
+      <span>2026.11</span>
+    </div>
+    <div class="top-bar__right">Project 03</div>
+  </header>
+
+  <main class="container">
+    <section class="project-hero">
+      <h1 class="project-hero__title">Tailbite</h1>
+      <div class="project-hero__rule" aria-hidden="true"></div>
+      <p class="project-hero__desc">
+        푸시업 한 세트에서 끊기지 않고 한 개수가 곧 탑의 층이 됩니다. 카메라가 내 자세를 보고,
+        어두운 판타지 픽셀 탑을 100층까지 오릅니다.
+      </p>
+      <div class="project-hero__meta" aria-label="참여 형태, 진행 단계 및 역할">
+        <span class="scope-label">개인</span>
+        <span class="stage-label">개발 중</span>
+        <span class="project-hero__meta-sep" aria-hidden="true">/</span>
+        <span>기획 · 게임 규칙 설계 · 픽셀 아트 · 개발</span>
+      </div>
+      <div class="link-bar" aria-label="관련 링크">
+        <a class="link-pill" href="https://www.figma.com/design/QaooHq3V9AtxT7VVrAc89y" target="_blank" rel="noopener">Figma 시안 <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
+        <!-- TODO: 앱 스레드 핸들 확정 시 실제 핸들로 교체 -->
+        <a class="link-pill" href="https://www.threads.net/@threads_handle" target="_blank" rel="noopener">Threads <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-frame hero-frame--natural">
+        <img src="../assets/img/hero-tailbite.png?v=1" alt="Tailbite 디자인 시안 — 탑 홈 화면과 23층 대장간 등반 화면" />
+      </div>
+      <p class="table-note">디자인 시안입니다. 화면 안의 기록·숫자는 예시로 넣은 값이고, 앱은 아직 App Store에 없습니다.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section__heading">Overview.</h2>
+      <div class="tech-meta">
+        <div class="tech-meta__row">
+          <span class="tech-meta__label">기간 :</span>
+          <span class="tech-meta__val">2026.11 — 개발 중</span>
+        </div>
+        <div class="tech-meta__row">
+          <span class="tech-meta__label">진행 단계 :</span>
+          <span class="tech-meta__val">디자인 마무리 → 핵심 세 화면 구현 전 (TestFlight 준비 단계)</span>
+        </div>
+        <div class="tech-meta__row">
+          <span class="tech-meta__label">구성 :</span>
+          <span class="tech-meta__val">개인 (1인)</span>
+        </div>
+        <div class="tech-meta__row">
+          <span class="tech-meta__label">기술 :</span>
+          <span class="tech-meta__val">Expo (React Native) · 온디바이스 카메라 자세 인식 · 16비트 픽셀 아트</span>
+        </div>
+        <div class="tech-meta__row">
+          <span class="tech-meta__label">플랫폼 :</span>
+          <span class="tech-meta__val">iPhone 먼저, 안드로이드 예정 (iOS 전용 기능에 기대지 않는 구조)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__heading">Process.</h2>
+      <p class="section__lead">
+        문제 → 역할 → 판단 → 지금 상태 → 배운 점 순서로 적었습니다.
+      </p>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <span class="flow-step__num">01 Problem</span>
+          <span class="flow-step__title">숫자만 남는 운동</span>
+          <span class="flow-step__desc">한 번에 10~30개 하는 사람에게 “어제보다 한 개 더”를 눈으로 보여 줄 장치가 없었습니다. 기록은 표에만 쌓입니다.</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__num">02 Role</span>
+          <span class="flow-step__title">혼자 전부</span>
+          <span class="flow-step__desc">규칙 설계, 게임 루프, 픽셀 아트 방향, 화면 구현까지 1인. 카메라 세기는 앞서 출시한 푸시업 드워프의 모듈을 이어받았습니다.</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__num">03 Decision</span>
+          <span class="flow-step__title">규칙을 먼저 고정</span>
+          <span class="flow-step__desc">층은 “한 세트에서 끊기지 않은 개수”로 정하고, 나눠서 한 개수는 층이 아니라 누적 기록으로만 남겼습니다. 한 세트의 긴장을 지키려는 선택입니다.</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__num">04 Status</span>
+          <span class="flow-step__title">아직 개발 중</span>
+          <span class="flow-step__desc">지금은 화면 시안과 층 설계가 끝난 단계입니다. App Store에 올라가지 않았고, 사용자 수나 매출 같은 성과는 없습니다.</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__num">05 Lesson</span>
+          <span class="flow-step__title">그림보다 규칙</span>
+          <span class="flow-step__desc">픽셀 아트를 더 뽑기 전에 층·보스·보상 표를 먼저 고정했습니다. 화면이 예뻐도 규칙이 흔들리면 게임이 아니라는 걸 이번에 배웠습니다.</span>
+        </div>
+      </div>
+
+      <div class="quote-block">
+        무릎을 대고 하는 푸시업을 아직 가려내지 못합니다. 그래서 화면에서 “무릎이 닿으면 끝”이라고 약속하지 않았습니다.
+        기능이 안 되면 문장을 빼는 쪽을 택했습니다.
+      </div>
+      <p class="section__lead">
+        같은 이유로 유료 무작위 뽑기는 넣지 않았습니다. 10대 초반도 쓸 수 있어야 해서 연령 등급을 올리는 요소를 뺐고,
+        대신 용사와 펫은 골라서 사는 방식(990원)으로 두었습니다.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section__heading">Core Rules.</h2>
+      <div class="spec-grid">
+        <article class="spec-card">
+          <span class="spec-card__eyebrow">01 Floor</span>
+          <h3 class="spec-card__title">한 개 = 한 층</h3>
+          <p class="spec-card__body">한 세트에서 끊기지 않고 한 개수가 그대로 층이 됩니다. 20개면 20층. 세트마다 1층부터 다시 오릅니다.</p>
+        </article>
+
+        <article class="spec-card">
+          <span class="spec-card__eyebrow">02 End</span>
+          <h3 class="spec-card__title">멈추면 세트 종료</h3>
+          <p class="spec-card__body">팔을 편 채 10초 넘게 멈추면 세트가 끝납니다. 몸이 화면에서 사라지거나 엎드려 누워도 3초 뒤에 끝납니다.</p>
+        </article>
+
+        <article class="spec-card">
+          <span class="spec-card__eyebrow">03 Boss</span>
+          <h3 class="spec-card__title">10층마다 우로보로스</h3>
+          <p class="spec-card__body">싸우지 않고 통과하는 보스입니다. 통과하면 몸의 표식이 하나 켜지고, 철학자 문장 카드를 한 장 받습니다.</p>
+        </article>
+
+        <article class="spec-card">
+          <span class="spec-card__eyebrow">04 Top</span>
+          <h3 class="spec-card__title">100층이 끝</h3>
+          <p class="spec-card__body">100층은 영상으로 확인받아 앱과 웹의 명단에 이름을 올립니다. 그 뒤로는 최고 연속 기록만 남습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__heading">Highlights.</h2>
+      <div class="table-wrap">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th class="col-no">No.</th>
+              <th>Focus</th>
+              <th>Implementation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-no" data-label="No.">01</td>
+              <td data-label="Focus">몸이 무기</td>
+              <td data-label="Implementation">카메라가 증인. 화면을 누르지 않고 실제 팔굽혀펴기만으로 층이 올라감</td>
+            </tr>
+            <tr>
+              <td class="col-no" data-label="No.">02</td>
+              <td data-label="Focus">규칙이 곧 세계관</td>
+              <td data-label="Implementation">층마다 주인이 다르고(훈련 도구·보스), 열 층마다 같은 박자가 반복돼 한 번 익히면 어디서든 읽힘</td>
+            </tr>
+            <tr>
+              <td class="col-no" data-label="No.">03</td>
+              <td data-label="Focus">앞 작품의 자산</td>
+              <td data-label="Implementation">푸시업 드워프에서 검증한 자세 인식 모듈을 이어받아 만드는 세 번째 앱</td>
+            </tr>
+            <tr>
+              <td class="col-no" data-label="No.">04</td>
+              <td data-label="Focus">같이 오르는 감각</td>
+              <td data-label="Implementation">홈에 층별로 지금 오르는 사람 수를 그대로 보여 줌 (적어도 숨기지 않음)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gallery-grid gallery-grid--2">
+        <figure class="gallery-card">
+          <div class="gallery-card__frame gallery-card__frame--portrait">
+            <img src="../assets/img/shot-tailbite-1.png?v=1" alt="Tailbite 시안 — 탑 홈 화면, 최고 기록과 오늘 목표, 대장간에 선 용사" loading="lazy" />
+          </div>
+          <figcaption class="gallery-card__caption">Home — 탑 홈</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <div class="gallery-card__frame gallery-card__frame--portrait">
+            <img src="../assets/img/shot-tailbite-2.png?v=1" alt="Tailbite 시안 — 23층 대장간 등반 화면, 12/20 카운트와 다음 보스까지 7층" loading="lazy" />
+          </div>
+          <figcaption class="gallery-card__caption">Climb — 23층 대장간</figcaption>
+        </figure>
+      </div>
+      <p class="table-note">
+        두 장은 Figma 시안을 그대로 옮긴 것입니다. 화면 안의 41층·7,112회 같은 숫자는 예시 값입니다.
+        앱은 아직 개발 중이고, 출시 화면이 나오면 실제 스크린샷으로 교체합니다.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section__heading">Channel.</h2>
+      <p class="section__lead">
+        픽셀 아트를 뽑는 과정과 규칙을 바꾼 이유는 스레드에 먼저 올립니다. 여기에는 결정과 근거만 남깁니다.
+      </p>
+      <div class="link-bar link-bar--left" aria-label="채널 링크">
+        <a class="link-pill" href="https://www.threads.net/@threads_handle" target="_blank" rel="noopener">Threads에서 개발기 보기 <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
+        <a class="link-pill" href="https://www.figma.com/design/QaooHq3V9AtxT7VVrAc89y" target="_blank" rel="noopener">Figma 시안 전체 <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <nav class="page-nav" aria-label="프로젝트 이동">
+      <a class="page-nav__link" href="../pushup-dwarf/"><span class="nav-arrow nav-arrow--left" aria-hidden="true">←</span> Prev: 푸시업 드워프</a>
+      <a class="page-nav__link" href="../wilty/">Next: Wilty <span class="nav-arrow nav-arrow--right" aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 김재현</span>
+    <div class="site-footer__links">
+      <a class="site-footer__link" href="mailto:upendjh@gmail.com">upendjh@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>
