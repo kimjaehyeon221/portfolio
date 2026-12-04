@@ -6,33 +6,27 @@
   <title>푸시업 드워프 — 김재현 Portfolio</title>
   <meta name="description" content="카메라가 푸시업을 세고, 100회마다 벽돌이 한 장씩 쌓이는 iOS 운동 앱. 기획·디자인·자세 인식·출시 1인 전담." />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/css/style.css?v=15" />
-  <link rel="stylesheet" href="../assets/css/elevate.css?v=1" />
-  <script src="../assets/js/motion.js?v=2" defer></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=1" />
 </head>
 <body>
-  <header class="top-bar">
-    <div class="top-bar__left">
-      <a class="top-bar__link" href="../"><span class="nav-arrow nav-arrow--left" aria-hidden="true">←</span> Index</a>
-      <span class="top-bar__sep">/</span>
-      <span>2026.11</span>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="../">김재현</a>
+      <nav class="site-header__nav" aria-label="이동">
+        <a href="../#work">작업</a>
+        <a class="site-header__mail" href="mailto:upendjh@gmail.com"><span class="mail-full">upendjh@gmail.com</span><span class="mail-short">메일</span></a>
+      </nav>
     </div>
-    <div class="top-bar__right">Project 02</div>
   </header>
 
   <main class="container">
     <section class="project-hero">
+      <p class="project-hero__date">2026.11 —</p>
       <h1 class="project-hero__title">푸시업 드워프</h1>
-      <div class="project-hero__rule" aria-hidden="true"></div>
       <p class="project-hero__desc">
         폰을 바닥에 세워 두면 카메라가 푸시업을 세어 줍니다. 100회마다 벽돌 한 장 — 쌓인 벽 위에서 드워프가 다섯 단계로 자랍니다.
       </p>
-      <div class="project-hero__meta" aria-label="참여 형태, 진행 단계 및 역할">
-        <span class="scope-label">개인</span>
-        <span class="stage-label stage-label--live">정식 출시 · 운영 중</span>
-        <span class="project-hero__meta-sep" aria-hidden="true">/</span>
-        <span>기획 · 디자인 · 자세 인식 · 출시</span>
-      </div>
+      <p class="project-hero__meta">개인 · App Store 출시 · 기획 · 디자인 · 자세 인식 · iOS 개발</p>
       <div class="link-bar" aria-label="관련 링크">
         <a class="link-pill" href="https://apps.apple.com/kr/app/id6806938654" target="_blank" rel="noopener">App Store <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
         <a class="link-pill" href="https://github.com/kimjaehyeon221/push-total-support" target="_blank" rel="noopener">지원 · 개인정보 <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
@@ -43,55 +37,55 @@
     </section>
 
     <section class="section">
-      <h2 class="section__heading">Overview.</h2>
+      <h2 class="section__label">요약</h2>
       <div class="tech-meta">
         <div class="tech-meta__row">
-          <span class="tech-meta__label">기간 :</span>
+          <span class="tech-meta__label">기간</span>
           <span class="tech-meta__val">2026.11 출시 — 현재 v1.1.1 운영 중</span>
         </div>
         <div class="tech-meta__row">
-          <span class="tech-meta__label">진행 단계 :</span>
+          <span class="tech-meta__label">진행 단계</span>
           <span class="tech-meta__val">App Store 정식 출시 (무료)</span>
         </div>
         <div class="tech-meta__row">
-          <span class="tech-meta__label">구성 :</span>
+          <span class="tech-meta__label">구성</span>
           <span class="tech-meta__val">개인 (1인 전담)</span>
         </div>
         <div class="tech-meta__row">
-          <span class="tech-meta__label">기술 :</span>
+          <span class="tech-meta__label">기술</span>
           <span class="tech-meta__val">iOS · 온디바이스 카메라 자세 인식 · 위젯 · Apple 건강 연동</span>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <h2 class="section__heading">Process.</h2>
+      <h2 class="section__label">과정</h2>
       <p class="section__lead">
         문제 → 역할 → 판단 → 현재 상태 → 배운 점 순서로 적었습니다.
       </p>
       <div class="flow-steps">
         <div class="flow-step">
-          <span class="flow-step__num">01 Problem</span>
+          <span class="flow-step__num">문제</span>
           <span class="flow-step__title">세는 일이 먼저 귀찮다</span>
           <span class="flow-step__desc">혼자 하는 맨몸 운동은 횟수를 손으로 누르는 순간부터 번거롭고, 자세는 아무도 봐 주지 않습니다.</span>
         </div>
         <div class="flow-step">
-          <span class="flow-step__num">02 Role</span>
+          <span class="flow-step__num">역할</span>
           <span class="flow-step__title">1인 전담</span>
           <span class="flow-step__desc">자세 인식 기준 설계, 카운트 로직, 화면, 출시, 운영을 혼자 맡았습니다.</span>
         </div>
         <div class="flow-step">
-          <span class="flow-step__num">03 Decision</span>
+          <span class="flow-step__num">판단</span>
           <span class="flow-step__title">정직한 카운트</span>
           <span class="flow-step__desc">어깨가 팔꿈치 높이까지 내려가야 1회로 셉니다. 덜 내려간 횟수는 이유와 함께 세지 않고, 영상은 기기 밖으로 보내지 않습니다.</span>
         </div>
         <div class="flow-step">
-          <span class="flow-step__num">04 Status</span>
+          <span class="flow-step__num">지금</span>
           <span class="flow-step__title">출시 · 운영 중</span>
           <span class="flow-step__desc">2026.11 출시, 현재 v1.1.1 운영 중입니다. 여기서 만든 카메라 세기 모듈은 다음 앱 Tailbite로 이어졌습니다.</span>
         </div>
         <div class="flow-step">
-          <span class="flow-step__num">05 Lesson</span>
+          <span class="flow-step__num">배운 점</span>
           <span class="flow-step__title">왜 안 세졌는지</span>
           <span class="flow-step__desc">사람은 횟수보다 “왜 안 세졌는지”를 먼저 묻습니다. 그래서 판정 이유를 화면에 남기는 쪽으로 만들었습니다.</span>
         </div>
@@ -99,28 +93,28 @@
     </section>
 
     <section class="section">
-      <h2 class="section__heading">Core Features.</h2>
+      <h2 class="section__label">기능</h2>
       <div class="spec-grid">
         <article class="spec-card">
-          <span class="spec-card__eyebrow">01 Count</span>
+          <span class="spec-card__eyebrow">Count</span>
           <h3 class="spec-card__title">카메라가 세는 횟수</h3>
           <p class="spec-card__body">어깨 · 팔꿈치 · 손목 · 엉덩이 · 발목 위치를 보고 셉니다. 어깨가 팔꿈치 높이까지 내려가야 1회, 덜 내려간 횟수는 이유와 함께 세지 않습니다.</p>
         </article>
 
         <article class="spec-card">
-          <span class="spec-card__eyebrow">02 Brick</span>
+          <span class="spec-card__eyebrow">Brick</span>
           <h3 class="spec-card__title">100회에 벽돌 한 장</h3>
           <p class="spec-card__body">첫 벽돌부터 지금까지 전부 벽으로 남습니다. 벽이 높아지면 테니스공 · 진돗개 · 기린 · 에펠탑 · 에베레스트 높이를 차례로 넘습니다.</p>
         </article>
 
         <article class="spec-card">
-          <span class="spec-card__eyebrow">03 Dwarf</span>
+          <span class="spec-card__eyebrow">Dwarf</span>
           <h3 class="spec-card__title">다섯 단계 성장</h3>
           <p class="spec-card__body">견습 → 일꾼(10) → 석공(30) → 장인(70) → 전설(150). 쉬는 날이 있어도 단계는 내려가지 않습니다.</p>
         </article>
 
         <article class="spec-card">
-          <span class="spec-card__eyebrow">04 Privacy</span>
+          <span class="spec-card__eyebrow">Privacy</span>
           <h3 class="spec-card__title">영상은 나가지 않음</h3>
           <p class="spec-card__body">카메라 계산은 전부 iPhone 안에서. 영상 저장 · 전송 없음, 계정 · 광고 없음. 한국어 · 영어 · 일본어를 지원합니다.</p>
         </article>
@@ -128,61 +122,35 @@
     </section>
 
     <section class="section">
-      <h2 class="section__heading">Highlights.</h2>
+      <h2 class="section__label">디테일</h2>
       <div class="table-wrap">
         <table class="editorial-table">
           <thead>
             <tr>
-              <th class="col-no">No.</th>
-              <th>Focus</th>
-              <th>Implementation</th>
+              <th>초점</th>
+              <th>구현</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="col-no" data-label="No.">01</td>
-              <td data-label="Focus">운동 중 손 안 대기</td>
-              <td data-label="Implementation">폰을 세워 두면 준비 끝. 세트 중에 화면을 누르지 않아도 횟수가 기록됨</td>
+              <td data-label="초점">운동 중 손 안 대기</td>
+              <td data-label="구현">폰을 세워 두면 준비 끝. 세트 중에 화면을 누르지 않아도 횟수가 기록됨</td>
             </tr>
             <tr>
-              <td class="col-no" data-label="No.">02</td>
-              <td data-label="Focus">정직한 카운트</td>
-              <td data-label="Implementation">깊이와 몸 일직선 기준을 두고, 세지 않은 이유를 화면에 바로 알려 줌</td>
+              <td data-label="초점">정직한 카운트</td>
+              <td data-label="구현">깊이와 몸 일직선 기준을 두고, 세지 않은 이유를 화면에 바로 알려 줌</td>
             </tr>
             <tr>
-              <td class="col-no" data-label="No.">03</td>
-              <td data-label="Focus">끊기지 않는 기록</td>
-              <td data-label="Implementation">12주 막대그래프 · 홈 화면 위젯 · Apple 건강 ‘근력 운동’ 기록까지 한 번에</td>
+              <td data-label="초점">끊기지 않는 기록</td>
+              <td data-label="구현">12주 막대그래프 · 홈 화면 위젯 · Apple 건강 ‘근력 운동’ 기록까지 한 번에</td>
             </tr>
           </tbody>
         </table>
-      </div>
-
-      <div class="gallery-grid">
-        <figure class="gallery-card">
-          <div class="gallery-card__frame gallery-card__frame--portrait">
-            <img src="../assets/img/shot-pushup-1.png?v=2" alt="푸시업 드워프 홈 — 50장 벽돌과 석공 드워프" loading="lazy" />
-          </div>
-          <figcaption class="gallery-card__caption">Wall — 벽과 드워프</figcaption>
-        </figure>
-        <figure class="gallery-card">
-          <div class="gallery-card__frame gallery-card__frame--portrait">
-            <img src="../assets/img/shot-pushup-2.png?v=2" alt="푸시업 드워프 카메라 화면 — 자세를 인식해 1회를 세는 중" loading="lazy" />
-          </div>
-          <figcaption class="gallery-card__caption">Camera — 세는 중</figcaption>
-        </figure>
-        <figure class="gallery-card">
-          <div class="gallery-card__frame gallery-card__frame--portrait">
-            <img src="../assets/img/shot-pushup-5.png?v=2" alt="푸시업 드워프 높이 도감 — 넘은 높이 스티커" loading="lazy" />
-          </div>
-          <figcaption class="gallery-card__caption">Stickers — 넘은 높이</figcaption>
-        </figure>
-      </div>
-    </section>
+      </div></section>
 
     <nav class="page-nav" aria-label="프로젝트 이동">
-      <a class="page-nav__link" href="../ghost-orchard/"><span class="nav-arrow nav-arrow--left" aria-hidden="true">←</span> Prev: 유령 과수원</a>
-      <a class="page-nav__link" href="../tailbite/">Next: Tailbite <span class="nav-arrow nav-arrow--right" aria-hidden="true">→</span></a>
+      <a class="page-nav__link" href="../ghost-orchard/"><span class="nav-arrow nav-arrow--left" aria-hidden="true">←</span> 이전 · 유령 과수원</a>
+      <a class="page-nav__link" href="../tailbite/">다음 · Tailbite <span class="nav-arrow nav-arrow--right" aria-hidden="true">→</span></a>
     </nav>
   </main>
 

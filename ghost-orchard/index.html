@@ -6,33 +6,27 @@
   <title>유령 과수원 — 김재현 Portfolio</title>
   <meta name="description" content="밤에 폰을 내려놓으면 유령토끼가 과수원을 돌보는 iOS 앱. 기획·디자인·개발·출시 1인 전담, 2026.11 App Store 출시." />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/css/style.css?v=15" />
-  <link rel="stylesheet" href="../assets/css/elevate.css?v=1" />
-  <script src="../assets/js/motion.js?v=2" defer></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=1" />
 </head>
 <body>
-  <header class="top-bar">
-    <div class="top-bar__left">
-      <a class="top-bar__link" href="../"><span class="nav-arrow nav-arrow--left" aria-hidden="true">←</span> Index</a>
-      <span class="top-bar__sep">/</span>
-      <span>2026.11</span>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="../">김재현</a>
+      <nav class="site-header__nav" aria-label="이동">
+        <a href="../#work">작업</a>
+        <a class="site-header__mail" href="mailto:upendjh@gmail.com"><span class="mail-full">upendjh@gmail.com</span><span class="mail-short">메일</span></a>
+      </nav>
     </div>
-    <div class="top-bar__right">Project 01</div>
   </header>
 
   <main class="container">
     <section class="project-hero">
+      <p class="project-hero__date">2026.11 —</p>
       <h1 class="project-hero__title">유령 과수원</h1>
-      <div class="project-hero__rule" aria-hidden="true"></div>
       <p class="project-hero__desc">
         폰을 내려놓은 밤이 쌓여 과수원이 됩니다. 밤에 고른 앱을 가려 두고, 지킨 밤마다 제철 과일나무가 자라는 iOS 앱.
       </p>
-      <div class="project-hero__meta" aria-label="참여 형태, 진행 단계 및 역할">
-        <span class="scope-label">개인</span>
-        <span class="stage-label stage-label--live">정식 출시 · 운영 중</span>
-        <span class="project-hero__meta-sep" aria-hidden="true">/</span>
-        <span>기획 · 디자인 · iOS 개발 · 출시</span>
-      </div>
+      <p class="project-hero__meta">개인 · App Store 출시 · 기획 · 디자인 · iOS 개발</p>
       <div class="link-bar" aria-label="관련 링크">
         <a class="link-pill" href="https://apps.apple.com/kr/app/id6831854133" target="_blank" rel="noopener">App Store <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
         <a class="link-pill" href="https://kimjaehyeon221.github.io/ghost-orchard/" target="_blank" rel="noopener">지원 페이지 <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
@@ -43,55 +37,55 @@
     </section>
 
     <section class="section">
-      <h2 class="section__heading">Overview.</h2>
+      <h2 class="section__label">요약</h2>
       <div class="tech-meta">
         <div class="tech-meta__row">
-          <span class="tech-meta__label">기간 :</span>
+          <span class="tech-meta__label">기간</span>
           <span class="tech-meta__val">2026.11 출시 — 현재 v1.1.0 운영 중</span>
         </div>
         <div class="tech-meta__row">
-          <span class="tech-meta__label">진행 단계 :</span>
+          <span class="tech-meta__label">진행 단계</span>
           <span class="tech-meta__val">App Store 정식 출시 (무료 · 인앱 결제)</span>
         </div>
         <div class="tech-meta__row">
-          <span class="tech-meta__label">구성 :</span>
+          <span class="tech-meta__label">구성</span>
           <span class="tech-meta__val">개인 (1인 전담)</span>
         </div>
         <div class="tech-meta__row">
-          <span class="tech-meta__label">기술 :</span>
+          <span class="tech-meta__label">기술</span>
           <span class="tech-meta__val">iOS · Screen Time 프레임워크 · StoreKit · 기기 안 저장 (서버 없음)</span>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <h2 class="section__heading">Process.</h2>
+      <h2 class="section__label">과정</h2>
       <p class="section__lead">
         문제 → 역할 → 판단 → 현재 상태 → 배운 점 순서로 적었습니다.
       </p>
       <div class="flow-steps">
         <div class="flow-step">
-          <span class="flow-step__num">01 Problem</span>
+          <span class="flow-step__num">문제</span>
           <span class="flow-step__title">내려놓을 이유가 없다</span>
           <span class="flow-step__desc">밤에 폰을 내려놓고 싶어도 그 이유가 화면에 없었습니다. 잠금은 벌처럼 느껴져서 다음 날 앱을 지우게 됩니다.</span>
         </div>
         <div class="flow-step">
-          <span class="flow-step__num">02 Role</span>
+          <span class="flow-step__num">역할</span>
           <span class="flow-step__title">1인 전담</span>
           <span class="flow-step__desc">기획 · 디자인 · iOS 개발 · 심사 · 출시 · 운영까지 혼자 했습니다.</span>
         </div>
         <div class="flow-step">
-          <span class="flow-step__num">03 Decision</span>
+          <span class="flow-step__num">판단</span>
           <span class="flow-step__title">목표도 벌점도 없이</span>
           <span class="flow-step__desc">지킨 밤만큼만 자라게 하고, 밤중에 끝 시각을 앞당기지 못하게 잠갔습니다. 비상 해제는 주 1회로 제한했습니다.</span>
         </div>
         <div class="flow-step">
-          <span class="flow-step__num">04 Status</span>
+          <span class="flow-step__num">지금</span>
           <span class="flow-step__title">출시 · 운영 중</span>
           <span class="flow-step__desc">2026.11 App Store 정식 출시, 현재 v1.1.0 운영 중입니다. 설치·매출 수치는 이 페이지에서 다루지 않습니다.</span>
         </div>
         <div class="flow-step">
-          <span class="flow-step__num">05 Lesson</span>
+          <span class="flow-step__num">배운 점</span>
           <span class="flow-step__title">설정의 기본값</span>
           <span class="flow-step__desc">처음 켤 때 고르는 앱 수를 줄이는 쪽이 기능을 늘리는 것보다 중요했습니다. 목표를 세우지 않는 설계가 오래 가는지는 계속 보고 있습니다.</span>
         </div>
@@ -99,28 +93,28 @@
     </section>
 
     <section class="section">
-      <h2 class="section__heading">Core Features.</h2>
+      <h2 class="section__label">기능</h2>
       <div class="spec-grid">
         <article class="spec-card">
-          <span class="spec-card__eyebrow">01 Shield</span>
+          <span class="spec-card__eyebrow">Shield</span>
           <h3 class="spec-card__title">밤에 고른 앱만 가리기</h3>
           <p class="spec-card__body">SNS·영상·게임처럼 시간을 뺏는 앱을 골라 두면, 정한 시간에 그 앱만 가려집니다. 전화와 알람은 늘 열려 있습니다.</p>
         </article>
 
         <article class="spec-card">
-          <span class="spec-card__eyebrow">02 Exit</span>
+          <span class="spec-card__eyebrow">Exit</span>
           <h3 class="spec-card__title">급할 때의 5분</h3>
           <p class="spec-card__body">가림 화면에서 ‘5분 쓰기’를 누르면 바로 열립니다. 5분 뒤 다시 가려지고, 그 밤은 나무가 자라지 않습니다.</p>
         </article>
 
         <article class="spec-card">
-          <span class="spec-card__eyebrow">03 Season</span>
+          <span class="spec-card__eyebrow">Season</span>
           <h3 class="spec-card__title">한 달에 나무 한 그루</h3>
           <p class="spec-card__body">1월 귤, 3월 딸기, 7월 수박, 11월 감. 달마다 제철 과일나무를 키우고 말일 아침에 거둡니다.</p>
         </article>
 
         <article class="spec-card">
-          <span class="spec-card__eyebrow">04 Rabbit</span>
+          <span class="spec-card__eyebrow">Rabbit</span>
           <h3 class="spec-card__title">과수원 지기 토끼</h3>
           <p class="spec-card__body">밤에 일하는 토끼 네 마리 중 하나를 고르고, 모은 과일로 갓 · 청사초롱 같은 옷 20벌을 사 입힙니다.</p>
         </article>
@@ -128,66 +122,39 @@
     </section>
 
     <section class="section">
-      <h2 class="section__heading">Highlights.</h2>
+      <h2 class="section__label">디테일</h2>
       <div class="table-wrap">
         <table class="editorial-table">
           <thead>
             <tr>
-              <th class="col-no">No.</th>
-              <th>Focus</th>
-              <th>Implementation</th>
+              <th>초점</th>
+              <th>구현</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="col-no" data-label="No.">01</td>
-              <td data-label="Focus">목표 없는 지속</td>
-              <td data-label="Implementation">‘한 주에 몇 밤’ 채우기 같은 목표도 벌점도 두지 않고, 지킨 밤만큼만 자라게 설계</td>
+              <td data-label="초점">목표 없는 지속</td>
+              <td data-label="구현">‘한 주에 몇 밤’ 채우기 같은 목표도 벌점도 두지 않고, 지킨 밤만큼만 자라게 설계</td>
             </tr>
             <tr>
-              <td class="col-no" data-label="No.">02</td>
-              <td data-label="Focus">새는 구멍 막기</td>
-              <td data-label="Implementation">밤중에 끝 시각을 앞당겨 빠져나가지 못하게 설정을 잠그고, 비상 해제는 주 1회로 제한</td>
+              <td data-label="초점">새는 구멍 막기</td>
+              <td data-label="구현">밤중에 끝 시각을 앞당겨 빠져나가지 못하게 설정을 잠그고, 비상 해제는 주 1회로 제한</td>
             </tr>
             <tr>
-              <td class="col-no" data-label="No.">03</td>
-              <td data-label="Focus">개인정보 최소화</td>
-              <td data-label="Implementation">계정 · 서버 · 광고 없음. 어떤 앱을 썼는지는 기기가 판단하고 앱은 보지 않음</td>
+              <td data-label="초점">개인정보 최소화</td>
+              <td data-label="구현">계정 · 서버 · 광고 없음. 어떤 앱을 썼는지는 기기가 판단하고 앱은 보지 않음</td>
             </tr>
             <tr>
-              <td class="col-no" data-label="No.">04</td>
-              <td data-label="Focus">기록의 밀도</td>
-              <td data-label="Implementation">최근 16주를 한 줄에, 해마다 12칸으로 남는 과수원 연대기</td>
+              <td data-label="초점">기록의 밀도</td>
+              <td data-label="구현">최근 16주를 한 줄에, 해마다 12칸으로 남는 과수원 연대기</td>
             </tr>
           </tbody>
         </table>
-      </div>
-
-      <div class="gallery-grid">
-        <figure class="gallery-card">
-          <div class="gallery-card__frame gallery-card__frame--portrait">
-            <img src="../assets/img/shot-ghost-1.png?v=2" alt="유령 과수원 홈 화면 — 밤 사이 자란 감나무와 16주 기록" loading="lazy" />
-          </div>
-          <figcaption class="gallery-card__caption">Home — 밤의 과수원</figcaption>
-        </figure>
-        <figure class="gallery-card">
-          <div class="gallery-card__frame gallery-card__frame--portrait">
-            <img src="../assets/img/shot-ghost-3.png?v=2" alt="유령 과수원 가림 화면 — 6시간 12분 남음" loading="lazy" />
-          </div>
-          <figcaption class="gallery-card__caption">Shield — 가림 화면</figcaption>
-        </figure>
-        <figure class="gallery-card">
-          <div class="gallery-card__frame gallery-card__frame--portrait">
-            <img src="../assets/img/shot-ghost-5.png?v=2" alt="유령 과수원 — 내가 딴 과일 12칸" loading="lazy" />
-          </div>
-          <figcaption class="gallery-card__caption">Almanac — 내가 딴 과일</figcaption>
-        </figure>
-      </div>
-    </section>
+      </div></section>
 
     <nav class="page-nav" aria-label="프로젝트 이동">
-      <a class="page-nav__link" href="../"><span class="nav-arrow nav-arrow--left" aria-hidden="true">←</span> Index</a>
-      <a class="page-nav__link" href="../pushup-dwarf/">Next: 푸시업 드워프 <span class="nav-arrow nav-arrow--right" aria-hidden="true">→</span></a>
+      <a class="page-nav__link" href="../"><span class="nav-arrow nav-arrow--left" aria-hidden="true">←</span> 작업 목록</a>
+      <a class="page-nav__link" href="../pushup-dwarf/">다음 · 푸시업 드워프 <span class="nav-arrow nav-arrow--right" aria-hidden="true">→</span></a>
     </nav>
   </main>
 
