@@ -123,8 +123,9 @@ def main() -> int:
             check(f'class="exp__row" href="./{p["slug"]}/"' in home, f"홈 경력에 {p['slug']} 링크 있음")
     live = sum(1 for p in app_list if p["status"] in ("live", "beta"))
     making = sum(1 for p in app_list if p["status"] in ("building", "design"))
-    check(f"App Store 운영 중 {live}종" in home, "홈 상태 문장의 출시 개수가 데이터와 같음")
-    check(f"제작 중 {making}종" in home, "홈 상태 문장의 제작 개수가 데이터와 같음")
+    total = live + making
+    check(f"iOS 앱 {total}개를 혼자 만들고 운영" in home, "홈 메타 설명의 앱 개수가 데이터와 같음")
+    check("마지막 업데이트" in home and data["updated"].replace("-", ".") in home, "홈의 마지막 업데이트 날짜가 데이터와 같음")
     check("2028" in home, "소개에 졸업 예정 한 줄 있음")
 
     # 첫 화면 캐릭터 — 네 앱 대표 캐릭터가 접힘선 위에 있고, 목록 썸네일과 같은 그림을 쓰지 않는가
@@ -154,8 +155,12 @@ def main() -> int:
 
     # 태그 — 비유와 팩트를 섞지 않는다
     check("온라인 건축가" not in home.split('id="work"')[0], "첫 화면 태그에 비유('온라인 건축가')가 없음")
-    check(f"iOS 앱 {live}종 운영 · {making}종 제작 중" in home, "첫 화면 태그가 데이터와 같은 팩트 문장")
+    check("스크린타임 앱 둘, 푸시업 앱 둘" in home, "첫 화면 태그가 만드는 앱의 갈래를 말함")
     check("온라인 건축가" in home, "소개 섹션에 '온라인 건축가' 설명이 남아 있음")
+
+    # 첫 화면 설명 — 모바일에서는 캐릭터 카드와 겹치는 문장을 접고 한 줄만 남긴다
+    check('class="hero__lead hero__lead--short"' in home, "히어로에 모바일용 한 줄 설명이 있음")
+    check(".hero__lead--short { display: none; }" in css, "데스크톱에서는 한 줄 설명을 숨김")
 
     # 마커 동기화
     sync = subprocess.run(

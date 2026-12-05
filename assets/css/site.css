@@ -290,6 +290,10 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 /* 손가락으로 누르는 순간의 반응 — 탭하면 바로 상세로 가므로 눌린 느낌만 준다 */
 .cast__link:active .cast__img { transform: translateY(-2px) scale(0.98); }
 
+/* 모바일에서는 캐릭터 카드가 이미 앱 이름과 상태를 다 보여 준다.
+   같은 말을 세 줄 더 붙이지 않고, 히어로 설명은 한 줄짜리로 바꾼다. */
+.hero__lead--short { display: none; }
+
 .cast__link:hover .cast__status,
 .cast__link:focus-visible .cast__status { opacity: 0; }
 
@@ -887,7 +891,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   .cast__name { margin-top: 6px; font-size: 12px; }
   .cast__meta { height: 16px; font-size: 10px; }
   .cast__line { display: none; }
-  .hero__lead { order: 4; margin-top: var(--sp-2); padding: 0; }
+  .hero__lead { order: 4; margin-top: var(--sp-2); padding: 0; display: none; }
+  .hero__lead--short { display: block; order: 4; margin-top: var(--sp-2); }
   .hero__foot {
     order: 5;
     flex-direction: column;
@@ -1015,6 +1020,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
    본문 문단에만 적용하고, 긴 URL·영문 토큰은 overflow-wrap으로 받는다.
    ========================================================================= */
 .hero__lead,
+.hero__lead--short,
 .hero__status,
 .work__desc,
 .about p,
