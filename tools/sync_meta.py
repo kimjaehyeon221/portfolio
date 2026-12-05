@@ -1,0 +1,350 @@
+#!/usr/bin/env python3
+"""프로젝트 메타데이터를 페이지에 다시 쓴다.
+
+한 곳(assets/data/projects.json)만 고치고 이 스크립트를 돌리면
+목록·상세의 상태 줄, 버전, App Store 링크, 화면 캡션, 진행 기록이 같이 바뀐다.
+
+    python3 tools/sync_meta.py          # 페이지에 반영
+    python3 tools/sync_meta.py --check  # 바뀔 것이 있으면 종료 코드 1 (배포 전 검사용)
+
+HTML 쪽 규칙: 바뀌는 부분만 마커로 감싼다.
+
+    <!-- meta:ghost-orchard:now -->...<!-- /meta:ghost-orchard:now -->
+
+이렇게 하면 페이지 전체를 템플릿으로 바꾸지 않고도 손으로 고치는 실수를 막는다.
+`?v=` 쿼리는 파일 내용 해시 앞 6자리로 자동 갱신한다.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "assets" / "data" / "projects.json"
+
+MARKER_RE = re.compile(r"<!-- meta:([a-z0-9-]+):([a-z-]+) -->(.*?)<!-- /meta:\1:\2 -->", re.S)
+META_ATTR_RE = re.compile(r'<(meta|link)\b[^>]*data-meta="([a-z0-9-]+:[a-z-]+)"[^>]*>')
+CONTENT_RE = re.compile(r'content="([^"]*)"')
+HREF_RE = re.compile(r'href="([^"]*)"')
+VERSION_RE = re.compile(r'(\?v=)[0-9a-f]+')
+
+
+# ---------------------------------------------------------------- helpers
+def fmt(project: dict, template: str | None) -> str:
+    if template is None:
+        return ""
+    return template.format(**{k: ("" if v is None else v) for k, v in project.items()})
+
+
+def status_copy(project: dict) -> dict:
+    table = DATA_JSON["statusCopy"]
+    copy = dict(table.get(project["status"], {}))
+    copy.setdefault("dot", False)
+    return copy
+
+
+def text(value: str | None) -> str:
+    return "" if value is None else value
+
+
+def file_hash(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:6]
+
+
+def apps() -> list[dict]:
+    rank = {s: i for i, s in enumerate(DATA_JSON["statusRank"])}
+    return sorted(
+        [p for p in DATA_JSON["projects"] if p["kind"] == "app"],
+        key=lambda p: (rank.get(p["status"], 99), p["name"]),
+    )
+
+
+def non_apps() -> list[dict]:
+    return [p for p in DATA_JSON["projects"] if p["kind"] in ("venture", "work")]
+
+
+def counts() -> tuple[int, int]:
+    live = sum(1 for p in apps() if p["status"] in ("live", "beta"))
+    making = sum(1 for p in apps() if p["status"] in ("building", "design"))
+    return live, making
+
+
+# ---------------------------------------------------------------- render
+def render_work_list() -> str:
+    rows = []
+    for p in apps():
+        copy = status_copy(p)
+        dot = '<span class="work__dot" aria-hidden="true"></span>' if copy["dot"] else ""
+        meta = fmt(p, copy.get("listMeta"))
+        thumb = p["thumb"]
+        rows.append(
+            f"""
+        <a class="work__item" href="./{p['slug']}/" data-ga="project_open" data-ga-place="list" data-ga-label="{p['slug']}">
+          <div class="work__thumb">
+            <img src="./{thumb['src']}?v={file_hash(ROOT / thumb['src'])}" alt="{html.escape(thumb['alt'])}" loading="lazy" width="{thumb['width']}" height="{thumb['height']}" />
+          </div>
+          <div>
+            <h2 class="work__title">{p['name']}</h2>
+            <p class="work__desc">{p['summary']}</p>
+            <p class="work__meta">{dot}{meta} <span aria-hidden="true">·</span> {p['since']} <span aria-hidden="true">·</span> {p['roles']}</p>
+          </div>
+          <span class="work__arrow" aria-hidden="true">→</span>
+        </a>"""
+        )
+    return software_space("\n".join(rows))
+
+
+def software_space(value: str) -> str:
+    return value.strip("\n")
+
+
+def render_experience() -> str:
+    rows = []
+    for p in non_apps():
+        copy = status_copy(p)
+        rows.append(
+            f"""
+        <a class="exp__row" href="./{p['slug']}/" data-ga="project_open" data-ga-place="experience" data-ga-label="{p['slug']}">
+          <span class="exp__date">{p['since']} —</span>
+          <div>
+            <h2 class="exp__title">{p['periodRole']}</h2>
+            <p class="exp__desc">{p['expDesc']}</p>
+          </div>
+          <span class="exp__arrow" aria-hidden="true">→</span>
+        </a>"""
+        )
+    return software_space("\n".join(rows))
+
+
+def render_pills(p: dict, prefix: str = "../") -> str:
+    copy = status_copy(p)
+    pills = []
+    if p.get("storeUrl"):
+        label = copy.get("pill") or "App Store"
+        pills.append(
+            f'<a class="link-pill" href="{p["storeUrl"]}" target="_blank" rel="noopener">{label} <span class="link-pill__arrow" aria-hidden="true">↗</span></a>'
+        )
+    if p.get("supportUrl"):
+        label = "지원 · 개인정보" if "push-total-support" in p["supportUrl"] else "지원 페이지"
+        pills.append(
+            f'<a class="link-pill" href="{p["supportUrl"]}" target="_blank" rel="noopener">{label} <span class="link-pill__arrow" aria-hidden="true">↗</span></a>'
+        )
+    if p.get("figmaUrl"):
+        pills.append(
+            f'<a class="link-pill" href="{p["figmaUrl"]}" target="_blank" rel="noopener">Figma 시안 <span class="link-pill__arrow" aria-hidden="true">↗</span></a>'
+        )
+    return "".join(pills)
+
+
+def render_screens(p: dict, prefix: str = "../") -> str:
+    figures = []
+    for s in p.get("screens", []):
+        figures.append(
+            f"""
+        <figure class="screen">
+          <div class="screen__frame"><img src="{prefix}{s['src']}?v={file_hash(ROOT / s['src'])}" alt="{html.escape(s['alt'])}" loading="lazy" /></div>
+          <figcaption class="screen__cap">{s['caption']}</figcaption>
+        </figure>"""
+        )
+    return software_space("\n".join(figures))
+
+
+def render_progress(p: dict) -> str:
+    items = p.get("progress") or []
+    if not items:
+        return ""
+    rows = "\n".join(
+        f'          <li><span class="progress__date">{i["date"]}</span> {i["text"]}</li>' for i in items
+    )
+    label = p.get("progressLabel", "진행 기록")
+    return f"""<div class="progress">
+          <p class="progress__label">{label}</p>
+          <ul class="progress__list">
+{rows}
+          </ul>
+        </div>"""
+
+
+def render_blueprints(p: dict, prefix: str = "../") -> str:
+    items = p.get("blueprints") or []
+    if not items:
+        return ""
+    figures = []
+    for b in items:
+        figures.append(
+            f"""
+        <figure class="blueprint">
+          <img src="{prefix}{b['src']}?v={file_hash(ROOT / b['src'])}" alt="{html.escape(b['alt'])}" loading="lazy" />
+          <figcaption class="blueprint__cap">{b['caption']}</figcaption>
+        </figure>"""
+        )
+    return software_space("\n".join(figures))
+
+
+def detail_values(p: dict) -> dict:
+    copy = status_copy(p)
+    values = {
+        "date": fmt(p, copy.get("heroDate")),
+        "meta": f"{p['form']} · {fmt(p, copy.get('metaStatus'))}"
+        + (f" · v{p['version']}" if p.get("version") else "")
+        + f" · {p['roles']}",
+        "pills": render_pills(p),
+        "period": fmt(p, copy.get("period")),
+        "stage": fmt(p, copy.get("stage")),
+        "now": fmt(p, copy.get("now")) + (f" {p['nowExtra']}" if p.get("nowExtra") else ""),
+        "next": text(p.get("next")),
+        "screens": render_screens(p),
+        "screens-note": text(p.get("screensNote")),
+        "progress": render_progress(p),
+        "blueprints": render_blueprints(p),
+        "head-meta": render_head_meta(p),
+    }
+    return {k: v.strip("\n") for k, v in values.items()}
+
+
+def render_head_meta(p: dict) -> str:
+    url = f"{DATA_JSON['site']['url']}/{p['slug']}/"
+    title = f"{p['name']} — {DATA_JSON['site']['owner']}"
+    desc = p["summary"].replace('"', "'")
+    image = DATA_JSON["site"]["url"] + "/" + p["thumb"]["src"]
+    return software_space(
+        f"""
+  <meta property="og:title" content="{html.escape(title)}" />
+  <meta property="og:description" content="{html.escape(desc)}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="{url}" />
+  <meta property="og:image" content="{image}" />
+  <link rel="canonical" href="{url}" />"""
+    )
+
+
+def home_values() -> dict:
+    live, making = counts()
+    stage = []
+    if live:
+        stage.append(f"App Store 운영 중 {live}종")
+    if making:
+        stage.append(f"제작 중 {making}종")
+    return {
+        "hero-tag": f"앱을 만드는 온라인 건축가 · iOS 앱 {live}종 출시",
+        "hero-status": "지금 — " + " · ".join(stage),
+        "work-list": render_work_list(),
+        "experience": render_experience(),
+        "description": (
+            f"iOS 앱 {live}종을 직접 만들어 App Store에 올렸고, 지금 {making}종을 더 만들고 있습니다. "
+            "기획·디자인·개발·출시·심사·결제·정산을 혼자 합니다."
+        ),
+    }
+
+
+# ---------------------------------------------------------------- apply
+ATTR_RE = re.compile(r'((?:href|src)=")([^"]+)(")')
+
+
+def update_version_queries(content: str) -> str:
+    """`?v=`가 이미 붙은 로컬 자산과 스타일시트는 내용 해시로 맞춘다.
+
+    새로 붙이지는 않는다(캐시 무효화가 필요 없는 자산까지 주소가 바뀌면 diff만 커진다).
+    스타일시트는 항상 붙인다 — site.css는 거의 모든 변경에 딸려 오기 때문.
+    """
+
+    def repl(match: re.Match) -> str:
+        value = match.group(2)
+        base = value.split("?")[0]
+        if value.startswith(("http", "//", "data:", "mailto:", "#")):
+            return match.group(0)
+        if not base.startswith(("./", "../")) and not base.startswith("assets/"):
+            return match.group(0)
+        target = ROOT / base.lstrip("./")
+        if not target.is_file():
+            return match.group(0)
+        keep = base.endswith(".css") or "?v=" in value
+        if not keep:
+            return match.group(0)
+        return f"{match.group(1)}{base}?v={file_hash(target)}{match.group(3)}"
+
+    return ATTR_RE.sub(repl, content)
+
+
+def apply_markers(content: str, values: dict) -> tuple[str, list[str]]:
+    missing = []
+
+    def repl(match: re.Match) -> str:
+        key = f"{match.group(1)}:{match.group(2)}"
+        if key in values:
+            return f"<!-- meta:{key} -->{values[key]}<!-- /meta:{key} -->"
+        missing.append(key)
+        return match.group(0)
+
+    content = MARKER_RE.sub(repl, content)
+
+    def attr_repl(match: re.Match) -> str:
+        tag = match.group(0)
+        key = match.group(2)
+        if key not in values:
+            missing.append(key)
+            return tag
+        if match.group(1) == "meta":
+            return CONTENT_RE.sub(f'content="{html.escape(values[key])}"', tag, count=1)
+        return HREF_RE.sub(f'href="{values[key]}"', tag, count=1)
+
+    content = META_ATTR_RE.sub(attr_repl, content)
+    return content, missing
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="바뀔 것이 있으면 1을 돌려준다")
+    parser.add_argument("--quiet", action="store_true")
+    args = parser.parse_args()
+
+    global DATA_JSON
+    DATA_JSON = json.loads(DATA.read_text(encoding="utf-8"))
+
+    home = {f"home:{k}": v for k, v in home_values().items()}
+    details = {
+        p["slug"]: {f"{p['slug']}:{k}": v for k, v in detail_values(p).items()}
+        for p in DATA_JSON["projects"]
+    }
+
+    changed, problems = [], []
+    for path in sorted(ROOT.glob("**/*.html")):
+        if ".git" in path.parts:
+            continue
+        rel = path.relative_to(ROOT)
+        original = path.read_text(encoding="utf-8")
+        values = dict(home)
+        values.update(details.get(path.parent.name, {}) if path.parent != ROOT else {})
+        content, missing = apply_markers(original, values)
+        content = update_version_queries(content)
+        for key in missing:
+            problems.append(f"{rel}: 마커 값을 찾을 수 없음 → {key}")
+        if content != original:
+            changed.append(str(rel))
+            if not args.check:
+                path.write_text(content, encoding="utf-8")
+
+    if problems:
+        print("\n".join(problems))
+    if changed:
+        verb = "바뀔 파일" if args.check else "갱신"
+        print(f"{verb} {len(changed)}개: " + ", ".join(changed))
+    elif not problems and not args.quiet:
+        print("이미 최신입니다.")
+
+    if args.check and (changed or problems):
+        return 1
+    return 1 if problems else 0
+
+
+DATA_JSON: dict = {}
+
+
+if __name__ == "__main__":
+    sys.exit(main())

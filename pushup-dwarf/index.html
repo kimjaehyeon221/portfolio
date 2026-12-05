@@ -5,8 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>푸시업 드워프 — 김재현</title>
   <meta name="description" content="카메라가 푸시업 개수를 세는 운동 앱. 100개마다 벽돌이 한 장씩 쌓이고, 그 위에서 드워프가 다섯 단계로 자랍니다." />
+  <!-- meta:pushup-dwarf:head-meta -->  <meta property="og:title" content="푸시업 드워프 — 김재현" />
+  <meta property="og:description" content="카메라가 푸시업을 세는 운동 앱이에요. 폰을 세워 두고 하면 100개마다 벽돌이 한 장씩 쌓이고, 드워프가 그 위에서 자라요" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://portfolio-eight-ruddy-no3rqznign.vercel.app/pushup-dwarf/" />
+  <meta property="og:image" content="https://portfolio-eight-ruddy-no3rqznign.vercel.app/assets/img/thumb-pushup-dwarf.png" />
+  <link rel="canonical" href="https://portfolio-eight-ruddy-no3rqznign.vercel.app/pushup-dwarf/" /><!-- /meta:pushup-dwarf:head-meta -->
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=5" />
+  <link rel="stylesheet" href="../assets/css/site.css?v=33da62" />
 </head>
 <body>
   <header class="site-header">
@@ -21,18 +27,18 @@
 
   <main class="container">
     <section class="project-hero">
-      <p class="project-hero__date">2026.11 — 운영 중</p>
+      <p class="project-hero__date"><!-- meta:pushup-dwarf:date -->2026.11 — 운영 중<!-- /meta:pushup-dwarf:date --></p>
       <h1 class="project-hero__title">푸시업 드워프</h1>
-      <p class="project-hero__desc">카메라가 푸시업 개수를 세는 운동 앱이에요. 폰을 바닥에 세워 두고 하면, 100개마다 벽돌이 한 장씩 쌓여요. 그 위에서 드워프가 자라요.</p>
-      <p class="project-hero__meta">개인 · App Store 출시 · v1.1.1 · 기획 · 디자인 · 자세 인식 · iOS 개발</p>
-      <div class="link-bar"><a class="link-pill" href="https://apps.apple.com/kr/app/id6806938654" target="_blank" rel="noopener">App Store <span class="link-pill__arrow" aria-hidden="true">↗</span></a><a class="link-pill" href="https://github.com/kimjaehyeon221/push-total-support" target="_blank" rel="noopener">지원 · 개인정보 <span class="link-pill__arrow" aria-hidden="true">↗</span></a></div>
+      <p class="project-hero__desc">카메라가 푸시업 개수를 세는 운동 앱이에요. 폰을 바닥에 세워 두고 하면, 100개마다 벽돌이 한 장씩 쌓여요. 그 위에서 드워프가 자라요. App Store 이름은 ‘푸시업만 했는데 드워프가 전설이 됐다’예요.</p>
+      <p class="project-hero__meta"><!-- meta:pushup-dwarf:meta -->개인 (1인) · App Store 출시 · v1.1.1 · 기획 · 디자인 · 자세 인식 · iOS 개발<!-- /meta:pushup-dwarf:meta --></p>
+      <div class="link-bar"><!-- meta:pushup-dwarf:pills --><a class="link-pill" href="https://apps.apple.com/kr/app/id6806938654" target="_blank" rel="noopener">App Store <span class="link-pill__arrow" aria-hidden="true">↗</span></a><a class="link-pill" href="https://github.com/kimjaehyeon221/push-total-support" target="_blank" rel="noopener">지원 · 개인정보 <span class="link-pill__arrow" aria-hidden="true">↗</span></a><!-- /meta:pushup-dwarf:pills --></div>
     </section>
 
     <section class="section">
       <h2 class="section__label">요약</h2>
       <div class="tech-meta">
-        <div class="tech-meta__row"><span class="tech-meta__label">기간</span><span class="tech-meta__val">2026.11 출시 — v1.1.1 운영 중</span></div>
-        <div class="tech-meta__row"><span class="tech-meta__label">단계</span><span class="tech-meta__val">출시 · 운영</span></div>
+        <div class="tech-meta__row"><span class="tech-meta__label">기간</span><span class="tech-meta__val"><!-- meta:pushup-dwarf:period -->2026.11 출시 — v1.1.1 운영 중<!-- /meta:pushup-dwarf:period --></span></div>
+        <div class="tech-meta__row"><span class="tech-meta__label">단계</span><span class="tech-meta__val"><!-- meta:pushup-dwarf:stage -->출시 · 운영<!-- /meta:pushup-dwarf:stage --></span></div>
         <div class="tech-meta__row"><span class="tech-meta__label">구성</span><span class="tech-meta__val">개인 (1인)</span></div>
         <div class="tech-meta__row"><span class="tech-meta__label">기술</span><span class="tech-meta__val">iOS · 온디바이스 자세 인식 · MediaPipe</span></div>
       </div>
@@ -41,8 +47,7 @@
     <section class="section">
       <h2 class="section__label">문제</h2>
       <p class="section__lead">혼자 하는 맨몸 운동은 귀찮아요. 횟수를 손으로 눌러야 하니까요. 폰을 만지면 자세도 무너져요.</p>
-      <p class="section__lead" style="margin-top:16px">카메라 앞에서 200개를 직접 세 봤어요. 어깨가 팔꿈치 높이까지 와야 1개로 쳐요. 덜 내려간 건 안 세요.</p>
-
+      <p class="section__lead" style="margin-top:16px">무료 운동 영상을 MediaPipe로 돌려 앱 판정과 대조해 봤어요. 어깨가 팔꿈치 높이까지 와야 1개로 쳐요. 덜 내려간 건 안 세요.</p>
     </section>
 
     <section class="section">
@@ -59,6 +64,16 @@
           <span class="flow-step__desc">폰은 세워 두기만 하세요. 카메라가 세고, 100개마다 벽돌이 쌓여요. 드워프는 다섯 단계까지 자라요.</span>
         </div>
         <div class="flow-step">
+          <span class="flow-step__num">검증</span>
+          <span class="flow-step__title">영상으로 판정을 대조</span>
+          <span class="flow-step__desc">무료 영상(Pexels·Mixkit)에 나온 푸시업을 MediaPipe로 돌려, 앱이 센 값과 눈으로 센 값을 맞춰 봤어요. 그때 어깨가 팔꿈치 높이까지 오는 것을 1회 기준으로 정했어요.</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__num">막힌 것</span>
+          <span class="flow-step__title">심사 5.1.1(iv)</span>
+          <span class="flow-step__desc">1.1.0이 지침 5.1.1(iv)에서 막혔어요. 카메라 권한을 묻기 전 화면의 버튼이 ‘Turn on camera’라서 권한 허용을 유도한다는 지적이었어요. 버그 수정 제출 정책을 근거로 회신하고, 다음 업데이트에서 버튼을 ‘Continue’로 바꿨어요.</span>
+        </div>
+        <div class="flow-step">
           <span class="flow-step__num">버린 것</span>
           <span class="flow-step__title">영상 저장 · 실시간 대결</span>
           <span class="flow-step__desc">운동 영상은 밖으로 안 보내요. 친구랑 실시간 대결도 뺐어요. 세는 게 틀리면 나머지는 의미가 없어요.</span>
@@ -68,27 +83,27 @@
 
     <section class="section">
       <h2 class="section__label">화면</h2>
-      <div class="screens">
-        <figure class="screen">
-          <div class="screen__frame"><img src="../assets/img/shot-pushup-1.png" alt="푸시업 드워프 카메라 화면 — 1회 카운트" loading="lazy" /></div>
+      <div class="screens"><!-- meta:pushup-dwarf:screens -->        <figure class="screen">
+          <div class="screen__frame"><img src="../assets/img/shot-pushup-1.png?v=71e8b4" alt="푸시업 드워프 카메라 화면 — 1회 카운트" loading="lazy" /></div>
           <figcaption class="screen__cap">카운트 — 폰을 세우면 시작해요</figcaption>
         </figure>
+
         <figure class="screen">
-          <div class="screen__frame"><img src="../assets/img/shot-pushup-2.png" alt="푸시업 드워프 50 벽돌 화면 — 다음 벽돌까지 80회" loading="lazy" /></div>
+          <div class="screen__frame"><img src="../assets/img/shot-pushup-2.png?v=54d72e" alt="푸시업 드워프 50 벽돌 화면 — 다음 벽돌까지 80회" loading="lazy" /></div>
           <figcaption class="screen__cap">벽 — 100개마다 한 장</figcaption>
         </figure>
+
         <figure class="screen">
-          <div class="screen__frame"><img src="../assets/img/shot-pushup-5.png" alt="푸시업 드워프 기록 화면 — 최근 세트 37회" loading="lazy" /></div>
+          <div class="screen__frame"><img src="../assets/img/shot-pushup-5.png?v=c46c17" alt="푸시업 드워프 기록 화면 — 최근 세트 37회" loading="lazy" /></div>
           <figcaption class="screen__cap">기록 — 왜 안 세졌는지도 알려줘요</figcaption>
-        </figure>
-      </div>
-      <p class="table-note">세 장 모두 App Store에 올라간 v1.1.1 화면이에요.</p>
+        </figure><!-- /meta:pushup-dwarf:screens --></div>
+      <p class="table-note"><!-- meta:pushup-dwarf:screens-note -->세 장 모두 App Store에 올라간 v1.1.1 화면이에요.<!-- /meta:pushup-dwarf:screens-note --></p>
     </section>
 
     <section class="section">
       <h2 class="section__label">결과</h2>
       <div class="tech-meta">
-        <div class="tech-meta__row"><span class="tech-meta__label">지금</span><span class="tech-meta__val">2026.11에 출시했어요. 지금은 v1.1.1로 운영 중이에요. 설치 수와 매출은 공개하지 않아요.</span></div>
+        <div class="tech-meta__row"><span class="tech-meta__label">지금</span><span class="tech-meta__val"><!-- meta:pushup-dwarf:now -->2026-11-18에 v1.1.1을 냈어요. 설치 수와 매출은 공개하지 않아요.<!-- /meta:pushup-dwarf:now --></span></div>
         <div class="tech-meta__row"><span class="tech-meta__label">이어진 것</span><span class="tech-meta__val">여기서 만든 자세 인식 기능을 다음 앱인 Tailbite가 이어받았어요.</span></div>
         <div class="tech-meta__row"><span class="tech-meta__label">배운 것</span><span class="tech-meta__val">사람은 횟수보다 “왜 안 세졌는지”를 먼저 물어요. 그래서 안내 문장을 화면에 남겼어요.</span></div>
       </div>
@@ -96,7 +111,7 @@
 
     <nav class="page-nav" aria-label="프로젝트 이동">
       <a class="page-nav__link" href="../ghost-orchard/">← 이전 · 유령 과수원</a>
-      <a class="page-nav__link" href="../dotstudio/">다음 · 도트스튜디오 →</a>
+      <a class="page-nav__link" href="../tailbite/">다음 · Tailbite →</a>
     </nav>
   </main>
 

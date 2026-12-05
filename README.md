@@ -8,37 +8,85 @@
 ## 구조
 
 ```
-index.html                 메인 — 히어로 + 작업 + 소개 + 경력 + 연락
+index.html                 메인 — 히어로 + 작업 + 소개 + 경력·운영 + 연락
 ghost-orchard/index.html   유령 과수원 (출시)
 pushup-dwarf/index.html    푸시업 드워프 (출시)
-tailbite/index.html        Tailbite (개발 중)
-wilty/index.html           Wilty (기획·디자인 중)
+tailbite/index.html        Tailbite (개발 중 · 계속 업데이트)
+wilty/index.html           Wilty (기획·디자인 중 · 계속 업데이트)
 dotstudio/index.html       도트스튜디오 (1인 사업자)
 jg-edu/index.html          제이지에듀 (재직)
 hundred-tower/index.html   예전 주소 → tailbite 로 이동
+
+assets/data/projects.json  앱·경력의 유일한 데이터 원천
+tools/sync_meta.py         JSON → 페이지 반영 (상태·버전·링크·화면·진행 기록)
+tools/verify.py            배포 전 검사 (링크·파일·금지 문구·마커 동기화)
 assets/css/site.css        유일한 스타일시트 (디자인 기준: DESIGN.md)
 assets/js/analytics.js     GA4 이벤트 브리지
-assets/img/                썸네일 · 히어로 · 스크린샷
+assets/img/                썸네일 · 히어로 · 스크린샷 · 도면
 ```
+
+## 앱 상태를 바꿀 때 — JSON만 고친다
+
+페이지 HTML에 박힌 상태·버전·개수 문장은 손으로 고치지 않는다.
+`assets/data/projects.json`을 고치고 두 스크립트를 돌리면 아래가 한 번에 바뀐다.
+
+- 홈: 히어로 태그·상태 문장, 작업 목록(정렬·썸네일·메타), 경력·운영 목록, meta description
+- 상세: 날짜 줄, 메타 줄, App Store·Figma 링크 pill, 기간·단계, 지금·다음, 화면 캡션, 진행 기록, og·canonical
+- `?v=` 캐시 값(파일 해시)
+
+```bash
+python3 tools/sync_meta.py          # 반영
+python3 tools/sync_meta.py --check  # 바뀔 것이 있으면 1 (배포 전 확인)
+python3 tools/verify.py             # 링크 200 · 파일 · 금지 문구 · 동기화 전부 검사
+```
+
+### Tailbite · Wilty — 계속 바뀌는 두 앱
+
+이 둘은 버전·화면·출시 상태가 계속 움직인다. 그래서 바뀌는 값은 전부 JSON에 있고, 페이지에는 마커로 감싼 자리만 있다.
+
+| 하려는 일 | JSON에서 고칠 곳 |
+| --- | --- |
+| 상태 바꾸기 (`building` → `beta` → `live`) | `status`, `version`, `releasedAt` |
+| 스크린샷 교체·추가 | `screens[]` (`src`, `alt`, `caption`, `state`) — 파일은 `assets/img/`에 같은 이름으로 |
+| 새 소식 한 줄 | `progress[]` 맨 위에 `{date, text}` 추가 |
+| 지금·다음 문장 | `nowExtra`, `next` |
+| Figma 주소 | `figmaUrl` |
+| 도면·큰 그림 | `blueprints[]` |
+
+- 상태 어휘는 `statusCopy`에 있다. `live` · `beta` · `building` · `design` · `operating` · `working` · `paused`.
+  문구는 표에서 자동으로 나오므로, 표 밖의 설명이 필요하면 `nowExtra`에 한 줄만 쓴다.
+- `status`를 `live`로 바꾸면 목록 정렬·배지·점·링크 pill이 같이 바뀐다. 손으로 빼먹을 자리가 없다.
+- 출시 상태(`live`/`beta`)인데 `storeUrl`·`version`·`releasedAt`이 비면 `verify.py`가 실패한다.
+- 금지 문구(`forbiddenPhrases`)는 JSON에 있다. "아직 없", "출시일도 안 정했", "성과 숫자를 안 써요" 같은
+  문장이 다시 들어오면 배포 전 검사에서 걸린다.
+
+### 스크린샷 규칙
+
+- 경로: `assets/img/shot-{slug}-{n}.png` 또는 `assets/img/{slug}/{n}-{state}.png`
+- `state: design`이면 "Figma 시안" 화면, `live`면 "App Store에 올라간 화면"으로 읽힌다.
+  출시하면 파일만 바꾸고 `state`를 `live`로 고친다. 캡션 문장은 JSON에서 고친다.
 
 ## 원칙
 
 - 폰트는 Pretendard 하나, 숫자·메타만 시스템 모노.
 - 섹션은 4개(작업·소개·경력·연락)이고 내비 항목과 1:1로 맞춘다.
-- 액센트는 '운영 중' 점과 링크 호버에만. 의미 없는 강조(밑줄 바·색 숫자·배지)는 쓰지 않는다.
+- 작업 섹션에는 앱만 둔다. 회사·사업(도트스튜디오·제이지에듀)은 `경력 · 운영`에 두고 상세로 링크한다.
+- 목록 순서는 상태 순서(출시 → 시험 → 개발 → 디자인)다. JSON이 정하고 코드가 정렬한다.
+- 액센트는 '지금 쓸 수 있는 것' 점과 링크 호버에만. 의미 없는 강조는 쓰지 않는다.
 - 콘텐츠 노출을 JS에 맡기지 않는다. 스크롤 등장 애니메이션 없음.
-- 채널(스레드·인스타)은 앱별로 운영하고, 각 앱 페이지의 '채널' 블록이 그 자리다.
+- 숫자는 저장소에서 확인한 값만 쓴다. 확인하지 않은 체험담은 쓰지 않는다.
 
 ## 상세 페이지 형식
 
-요약 → 과정(문제·역할·판단·지금·배운 점) → 기능/규칙 → 디테일 → (앱이면) 채널.
-번호 배지 대신 12px 라벨을 쓰고, 출시하지 않은 앱은 "개발 중"으로 표시하며 성과 숫자를 쓰지 않는다.
+히어로 → 요약 → 문제 → 판단(근거·선택·바꾼 것·버린 것) → (도면) → 화면 → 결과(지금·다음·배운 것·진행 기록).
+
+번호 배지 대신 12px 라벨을 쓰고, 출시하지 않은 앱은 상태 어휘로만 표시하며 확인되지 않은 성과 숫자를 쓰지 않는다.
 
 ## 남은 일
 
-- [ ] 앱 전용 스레드 핸들 확정 → 각 앱 페이지 '채널' 블록에 실제 링크 추가 (지금은 플레이스홀더 링크 없음)
-- [ ] Tailbite·Wilty 이미지는 Figma 시안. 실제 화면이 나오면 `assets/img/` 교체 + HTML `?v=` 올리기
-- [ ] GA4 측정 ID 연결 후 유입 확인
+- [ ] GA4 측정 ID 발급 → 각 페이지 `<head>`에 gtag 스니펫 추가 (analytics.js는 준비됨)
+- [ ] 프로젝트용 인스타그램 계정 개설 → 앱 페이지 '채널' 한 줄 (빈 자리는 만들지 않음)
+- [ ] Tailbite TestFlight 진입 시 `status: beta`, 출시 시 `live`로 JSON만 고치기
 
 ## 로컬에서 보기
 

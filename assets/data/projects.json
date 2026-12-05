@@ -1,0 +1,371 @@
+{
+  "updated": "2026-12-05",
+  "site": {
+    "owner": "김재현",
+    "url": "https://portfolio-eight-ruddy-no3rqznign.vercel.app",
+    "pagesUrl": "https://kimjaehyeon221.github.io/portfolio",
+    "email": "upendjh@gmail.com"
+  },
+  "statusRank": [
+    "live",
+    "beta",
+    "building",
+    "design",
+    "operating",
+    "working",
+    "paused"
+  ],
+  "statusCopy": {
+    "live": {
+      "dot": true,
+      "listMeta": "App Store · v{version}",
+      "heroDate": "{since} — 운영 중",
+      "metaStatus": "App Store 출시",
+      "period": "{since} 출시 — v{version} 운영 중",
+      "stage": "출시 · 운영",
+      "now": "{releasedAt}에 v{version}을 냈어요.",
+      "pill": "App Store"
+    },
+    "beta": {
+      "dot": true,
+      "listMeta": "TestFlight · v{version}",
+      "heroDate": "{since} — 시험 배포",
+      "metaStatus": "TestFlight",
+      "period": "{since} — TestFlight",
+      "stage": "시험 배포",
+      "now": "TestFlight로 시험 중이에요.",
+      "pill": "TestFlight"
+    },
+    "building": {
+      "dot": false,
+      "listMeta": "개발 중",
+      "heroDate": "{since} — 개발 중",
+      "metaStatus": "개발 중",
+      "period": "{since} — 개발 중",
+      "stage": "앱으로 만드는 중",
+      "now": "앱은 돌아가고, 핵심 화면을 붙이는 중이에요.",
+      "pill": "Figma 시안"
+    },
+    "design": {
+      "dot": false,
+      "listMeta": "기획 · 디자인 중",
+      "heroDate": "{since} — 기획·디자인 중",
+      "metaStatus": "디자인 중",
+      "period": "{since} — 기획·디자인 중",
+      "stage": "시안 그리는 중",
+      "now": "시안 단계예요.",
+      "pill": "Figma 시안"
+    },
+    "operating": {
+      "dot": true,
+      "listMeta": "운영 중",
+      "heroDate": "{since} —",
+      "metaStatus": "운영 중",
+      "period": "{since} 개업 — 운영 중",
+      "stage": "운영 중",
+      "now": "운영 중이에요.",
+      "pill": null
+    },
+    "working": {
+      "dot": true,
+      "listMeta": "재직 중",
+      "heroDate": "{since} —",
+      "metaStatus": "재직 중",
+      "period": "{since} — 현재",
+      "stage": "재직 중",
+      "now": "재직 중이에요.",
+      "pill": null
+    }
+  },
+  "forbiddenPhrases": [
+    "아직 없",
+    "출시일도 안 정했",
+    "성과 숫자를 안 써요",
+    "준비 중",
+    "@threads_handle",
+    "판매자 이름",
+    "일주일 동안 내 밤",
+    "200개를 직접 세",
+    "급할 때는 어떡하냐"
+  ],
+  "allowedPolicyPhrases": [
+    "설치 수와 매출은 공개하지 않아요"
+  ],
+  "projects": [
+    {
+      "slug": "ghost-orchard",
+      "name": "유령 과수원",
+      "kind": "app",
+      "status": "live",
+      "since": "2026.11",
+      "version": "1.1.0",
+      "releasedAt": "2026-11-16",
+      "firstReleasedAt": "2026-11-13",
+      "storeName": "유령 과수원 - 밤에 폰 끄기 습관",
+      "storeUrl": "https://apps.apple.com/kr/app/id6831854133",
+      "supportUrl": "https://kimjaehyeon221.github.io/ghost-orchard/",
+      "figmaUrl": null,
+      "tech": "iOS · Screen Time 프레임워크 · StoreKit",
+      "roles": "기획 · 디자인 · iOS 개발",
+      "summary": "밤에 앱을 잠그는 스크린타임 앱이에요. 잠글 앱을 고르면 아침까지 가려지고, 지킨 밤마다 과일나무가 한 그루씩 자라요",
+      "heroDesc": "밤에 앱을 잠그는 스크린타임 앱이에요. 잠글 앱을 고르면 그 앱은 아침까지 가려져요. 대신 지킨 밤마다 제철 과일나무가 한 그루씩 자라요. 유령토끼가 과수원을 대신 돌봐 주고요.",
+      "form": "개인 (1인)",
+      "thumb": {
+        "src": "assets/img/thumb-ghost-orchard.png",
+        "alt": "유령 과수원 앱 화면 — 밤의 과수원, 가림 화면, 내가 딴 과일",
+        "width": 1600,
+        "height": 1000
+      },
+      "nowExtra": "설치 수와 매출은 공개하지 않아요.",
+      "next": null,
+      "screensNote": "세 장 모두 App Store에 올라간 v1.1.0 화면이에요.",
+      "screens": [
+        {
+          "src": "assets/img/shot-ghost-1.png",
+          "alt": "유령 과수원 홈 — 밤 사이 자란 감나무와 이번 달 기록",
+          "caption": "홈 — 지킨 밤이 나무로 남아요",
+          "state": "live"
+        },
+        {
+          "src": "assets/img/shot-ghost-3.png",
+          "alt": "유령 과수원 가림 화면 — 6시간 12분 남음",
+          "caption": "가림 — 잠깐 풀 수 있는 건 5분뿐",
+          "state": "live"
+        },
+        {
+          "src": "assets/img/shot-ghost-5.png",
+          "alt": "유령 과수원 — 내가 딴 과일 12칸",
+          "caption": "기록 — 딴 과일이 쌓여요",
+          "state": "live"
+        }
+      ]
+    },
+    {
+      "slug": "pushup-dwarf",
+      "name": "푸시업 드워프",
+      "kind": "app",
+      "status": "live",
+      "since": "2026.11",
+      "version": "1.1.1",
+      "releasedAt": "2026-11-18",
+      "storeName": "푸시업만 했는데 드워프가 전설이 됐다",
+      "storeUrl": "https://apps.apple.com/kr/app/id6806938654",
+      "supportUrl": "https://github.com/kimjaehyeon221/push-total-support",
+      "figmaUrl": null,
+      "tech": "iOS · 온디바이스 자세 인식 · MediaPipe",
+      "roles": "기획 · 디자인 · 자세 인식 · iOS 개발",
+      "summary": "카메라가 푸시업을 세는 운동 앱이에요. 폰을 세워 두고 하면 100개마다 벽돌이 한 장씩 쌓이고, 드워프가 그 위에서 자라요",
+      "heroDesc": "카메라가 푸시업 개수를 세는 운동 앱이에요. 폰을 바닥에 세워 두고 하면, 100개마다 벽돌이 한 장씩 쌓여요. 그 위에서 드워프가 자라요. App Store 이름은 ‘푸시업만 했는데 드워프가 전설이 됐다’예요.",
+      "form": "개인 (1인)",
+      "thumb": {
+        "src": "assets/img/thumb-pushup-dwarf.png",
+        "alt": "푸시업 드워프 앱 화면 — 카메라 카운트, 벽과 드워프, 넘은 높이",
+        "width": 1600,
+        "height": 1000
+      },
+      "nowExtra": "설치 수와 매출은 공개하지 않아요.",
+      "next": null,
+      "screensNote": "세 장 모두 App Store에 올라간 v1.1.1 화면이에요.",
+      "screens": [
+        {
+          "src": "assets/img/shot-pushup-1.png",
+          "alt": "푸시업 드워프 카메라 화면 — 1회 카운트",
+          "caption": "카운트 — 폰을 세우면 시작해요",
+          "state": "live"
+        },
+        {
+          "src": "assets/img/shot-pushup-2.png",
+          "alt": "푸시업 드워프 50 벽돌 화면 — 다음 벽돌까지 80회",
+          "caption": "벽 — 100개마다 한 장",
+          "state": "live"
+        },
+        {
+          "src": "assets/img/shot-pushup-5.png",
+          "alt": "푸시업 드워프 기록 화면 — 최근 세트 37회",
+          "caption": "기록 — 왜 안 세졌는지도 알려줘요",
+          "state": "live"
+        }
+      ]
+    },
+    {
+      "slug": "tailbite",
+      "name": "Tailbite",
+      "kind": "app",
+      "status": "building",
+      "since": "2026.11",
+      "version": null,
+      "releasedAt": null,
+      "storeUrl": null,
+      "supportUrl": null,
+      "figmaUrl": "https://www.figma.com/design/QaooHq3V9AtxT7VVrAc89y",
+      "tech": "Expo (React Native) · 온디바이스 자세 인식 · 16비트 픽셀 아트",
+      "roles": "기획 · 게임 규칙 설계 · 픽셀 아트 · 개발",
+      "summary": "푸시업으로 탑을 오르는 게임이에요. 한 세트에서 쉬지 않고 한 개수가 그대로 탑의 층이 되고, 카메라가 자세를 보고 세요",
+      "heroDesc": "푸시업으로 탑을 오르는 운동 게임이에요. 한 세트에서 쉬지 않고 한 개수가 그대로 탑의 층이 되고, 100층까지 올라가요. 개수는 카메라가 자세를 보고 세요.",
+      "form": "개인 (1인)",
+      "nowExtra": "테스트 169개가 통과하고, iOS·안드로이드로 내보내는 데까지 됐어요. 계속 고치고 있어요.",
+      "next": "남은 화면(바퀴 · 보스 연출)을 붙이고 TestFlight로 넘길 예정이에요.",
+      "screensNote": "Figma 시안이에요. 화면 속 41층, 7,112회 같은 숫자는 예시예요.",
+      "progressLabel": "만드는 중",
+      "progress": [
+        {
+          "date": "2026.12.04",
+          "text": "핵심 화면 세 개(홈 정적판 · 등반 · 결과)와 첫 실행 화면을 합쳤어요. 테스트 169개, iOS·안드로이드 빌드 성공."
+        },
+        {
+          "date": "2026.12.03",
+          "text": "100층을 구간 열 개로 나눠 층마다 다른 것(층 주인 · 벽 물건 · 창밖)을 정했어요."
+        },
+        {
+          "date": "2026.12.03",
+          "text": "모든 크기를 12 × √2ⁿ 사다리와 몸 8칸 규칙으로 정하고 도면을 그렸어요."
+        },
+        {
+          "date": "2026.11.23",
+          "text": "푸시업 드워프에서 카메라로 개수를 세는 코드만 떼어 새 앱으로 시작했어요."
+        }
+      ],
+      "thumb": {
+        "src": "assets/img/thumb-tailbite.png",
+        "alt": "Tailbite 디자인 시안 — 무한의 탑 홈 화면과 23층 대장간 등반 화면",
+        "width": 1600,
+        "height": 1000
+      },
+      "blueprints": [
+        {
+          "src": "assets/img/tailbite-blueprint-scale.png",
+          "alt": "Tailbite 사다리 도면 — 12 × √2ⁿ 열 칸, 글자·그림 크기를 칸마다 대응시킨 표",
+          "caption": "사다리 — 모든 크기를 12 × √2ⁿ에서만 골라요. 12 · 17 · 24 · 34 · 48 · 68 · 96 · 136 · 192."
+        },
+        {
+          "src": "assets/img/tailbite-blueprint-body.png",
+          "alt": "Tailbite 몸틀 도면 — 키를 8칸으로 나눠 눈·허리·발 위치를 잰 회색 몸틀과 궁수",
+          "caption": "몸틀 — 키를 8칸으로 나눠 눈·허리·발 위치를 쟀어요. 그림이 흔들리면 이 선에 대고 다시 그려요."
+        }
+      ],
+      "screens": [
+        {
+          "src": "assets/img/shot-tailbite-1.png",
+          "alt": "Tailbite 시안 — 탑 홈 화면, 최고 기록과 오늘 목표",
+          "caption": "홈 — 오늘 몇 층까지 갈지",
+          "state": "design"
+        },
+        {
+          "src": "assets/img/shot-tailbite-2.png",
+          "alt": "Tailbite 시안 — 23층 대장간 등반 화면, 12/20 카운트",
+          "caption": "등반 — 23층, 대장간 구간",
+          "state": "design"
+        }
+      ]
+    },
+    {
+      "slug": "wilty",
+      "name": "Wilty",
+      "kind": "app",
+      "status": "design",
+      "since": "2026.12",
+      "version": null,
+      "releasedAt": null,
+      "storeUrl": null,
+      "supportUrl": null,
+      "figmaUrl": "https://www.figma.com/design/Lo4RbhwpGIVIO9nKgNKtbX",
+      "tech": "iOS · Screen Time · Figma 시안",
+      "roles": "캐릭터 방향 · UX 설계",
+      "summary": "스크린타임 앱이에요. 잠글 앱과 하루 목표를 정하면, 폰을 쓴 시간만큼 유령 강아지 ‘숨구’가 쪼그라들어요",
+      "heroDesc": "스크린타임 앱이에요. 잠글 앱과 하루 목표를 정해 두세요. 폰을 쓴 시간만큼 유령 강아지 ‘숨구’가 쪼그라들어요. 덜 쓰면 다시 서요.",
+      "form": "개인 (1인)",
+      "nowExtra": "홈·잠금·꾸미기·하루 목표 네 화면과 바탕 여섯 종까지 그렸어요.",
+      "next": "잠금 기능을 iOS Screen Time으로 만들 거예요. 첫 TestFlight에서 “규칙 세 개면 충분한가”를 확인해요.",
+      "screensNote": "Figma 시안이에요. 화면 속 시간과 앱 이름은 예시예요.",
+      "progressLabel": "다듬는 중",
+      "progress": [
+        {
+          "date": "2026.12",
+          "text": "화면을 다 그리고 내 기준으로 다시 봤어요. 홈에 남은 시간이 없던 것, 잠금 화면에 풀리는 시각이 없던 것, 빈 화면 하나, 탭과 세그먼트에 ‘잠금’이 겹친 것 같은 다섯 곳을 찾았어요."
+        },
+        {
+          "date": "2026.12",
+          "text": "그 다섯 곳을 고치고 ‘잠김 실행 중’·‘기록’ 화면을 더하는 중이에요."
+        },
+        {
+          "date": "다음",
+          "text": "iOS 앱 잠금은 Family Controls 승인이 있어야 붙일 수 있어요. 승인과 앱 ID 등록을 먼저 확인하고 있어요."
+        }
+      ],
+      "thumb": {
+        "src": "assets/img/thumb-wilty.png",
+        "alt": "Wilty 시안 — 유령 강아지 숨구가 있는 홈 화면과 잠금 설정 화면",
+        "width": 1600,
+        "height": 1000
+      },
+      "screens": [
+        {
+          "src": "assets/img/shot-wilty-1.png",
+          "alt": "Wilty 시안 — 유령 강아지 숨구가 있는 기록 화면",
+          "caption": "홈 — 목표를 지킨 날, 숨구가 서 있어요",
+          "state": "design"
+        },
+        {
+          "src": "assets/img/shot-wilty-2.png",
+          "alt": "Wilty 시안 — 잠금 설정 화면, 세 가지 규칙",
+          "caption": "잠금 — 규칙은 세 개만",
+          "state": "design"
+        }
+      ]
+    },
+    {
+      "slug": "dotstudio",
+      "name": "도트스튜디오",
+      "kind": "venture",
+      "status": "operating",
+      "since": "2026.11",
+      "version": null,
+      "storeUrl": null,
+      "figmaUrl": null,
+      "tech": null,
+      "roles": "사업 설립 · 앱 유료화 · 브랜드 운영",
+      "summary": "제가 만든 앱을 직접 팔려고 차린 1인 개발 스튜디오예요. 사업자등록부터 판매 계약, 세금계산서, 정산까지 혼자 해요",
+      "heroDesc": "제가 만든 앱을 직접 팔려고 차린 1인 개발 스튜디오예요. 사업자등록, 판매 계약, 유료화, 세금계산서, 정산까지 혼자 해요.",
+      "form": "1인 사업자",
+      "periodRole": "도트스튜디오 · 1인 사업자",
+      "expDesc": "제가 만든 앱을 직접 팔려고 차린 1인 개발 스튜디오예요. 사업자등록부터 유료 판매, 세금계산서, 정산까지 혼자 해요.",
+      "thumb": {
+        "src": "assets/img/thumb-dotstudio.png",
+        "alt": "도트스튜디오 — 앱 두 종의 아이콘",
+        "width": 1600,
+        "height": 1000
+      },
+      "heroImage": {
+        "src": "assets/img/hero-dotstudio.png",
+        "alt": "도트스튜디오 — 유령 과수원과 푸시업 드워프 아이콘"
+      }
+    },
+    {
+      "slug": "jg-edu",
+      "name": "제이지에듀",
+      "kind": "work",
+      "status": "working",
+      "since": "2026",
+      "version": null,
+      "storeUrl": null,
+      "figmaUrl": null,
+      "tech": null,
+      "roles": "AI 프로덕트 기획 · 콘텐츠 자동화",
+      "summary": "교육 콘텐츠 회사에서 AI 제품을 기획해요. 콘텐츠 생산과 검수를 자동화하고, 마지막 확인은 제가 해요",
+      "heroDesc": "교육 콘텐츠 회사에서 AI 제품을 기획하는 일을 해요. 콘텐츠 생산과 검수를 자동화했고, 만든 기능이 매일 쓰이는지 확인하고 고쳐요.",
+      "form": "실무",
+      "periodRole": "제이지에듀 · AI 프로덕트 기획",
+      "expDesc": "교육 콘텐츠 회사에서 AI 제품을 기획해요. 콘텐츠 생산과 검수를 자동화했고, 결과는 직접 확인해요.",
+      "thumb": {
+        "src": "assets/img/thumb-jg-edu.png",
+        "alt": "제이지에듀 — 기획, 프롬프트, 자동화, 검수로 이어지는 업무 흐름",
+        "width": 1600,
+        "height": 1000
+      },
+      "heroImage": {
+        "src": "assets/img/hero-jg-edu.png",
+        "alt": "제이지에듀 — 기획, 프롬프트 설계, 자동화 구축, 검수·운영으로 이어지는 업무 흐름"
+      }
+    }
+  ]
+}
