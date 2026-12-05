@@ -191,7 +191,7 @@ def detail_values(p: dict) -> dict:
     copy = status_copy(p)
     values = {
         "date": fmt(p, copy.get("heroDate")),
-        "meta": f"{p['form']} · {fmt(p, copy.get('metaStatus'))}"
+        "meta": f"{p['form']}"
         + (f" · v{p['version']}" if p.get("version") else "")
         + f" · {p['roles']}",
         "pills": render_pills(p),
