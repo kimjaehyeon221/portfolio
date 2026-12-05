@@ -253,20 +253,15 @@ def render_head_meta(p: dict) -> str:
 
 def home_values() -> dict:
     live, making = counts()
-    stage = []
-    if live:
-        stage.append(f"App Store 운영 중 {live}종")
-    if making:
-        stage.append(f"제작 중 {making}종")
+    updated = DATA_JSON.get("updated", "")
     return {
-        "hero-tag": f"iOS 앱 {live}종 운영 · {making}종 제작 중",
-        "hero-status": "지금 — " + " · ".join(stage),
+        "hero-status": "마지막 업데이트 " + updated.replace("-", "."),
         "work-list": render_work_list(),
         "hero-cast": render_hero_cast(),
         "experience": render_experience(),
         "description": (
-            f"iOS 앱 {live}종을 직접 만들어 App Store에 올렸고, 지금 {making}종을 더 만들고 있습니다. "
-            "기획·디자인·개발·출시·심사·결제·정산을 혼자 합니다."
+            f"iOS 앱 {live + making}개를 혼자 만들고 운영합니다. "
+            "스크린타임 앱과 운동 앱을 기획·디자인·개발·출시·정산까지 혼자 합니다."
         ),
     }
 
