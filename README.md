@@ -8,7 +8,7 @@
 ## 구조
 
 ```
-index.html                 메인 — 히어로 + 작업 + 소개 + 경력·운영 + 연락
+index.html                 메인 — 히어로(앱 화면 2점) + 작업 + 소개 + 경력 + 연락
 ghost-orchard/index.html   유령 과수원 (출시)
 pushup-dwarf/index.html    푸시업 드워프 (출시)
 tailbite/index.html        Tailbite (개발 중 · 계속 업데이트)
@@ -21,6 +21,7 @@ assets/data/projects.json  앱·경력의 유일한 데이터 원천
 tools/sync_meta.py         JSON → 페이지 반영 (상태·버전·링크·화면·진행 기록)
 tools/verify.py            배포 전 검사 (링크·파일·금지 문구·마커 동기화)
 assets/css/site.css        유일한 스타일시트 (디자인 기준: DESIGN.md)
+docs/COPY.md               연락·CTA 문구 규칙과 참고 사이트
 assets/js/analytics.js     GA4 이벤트 브리지
 assets/img/                썸네일 · 히어로 · 스크린샷 · 도면
 ```
@@ -30,7 +31,7 @@ assets/img/                썸네일 · 히어로 · 스크린샷 · 도면
 페이지 HTML에 박힌 상태·버전·개수 문장은 손으로 고치지 않는다.
 `assets/data/projects.json`을 고치고 두 스크립트를 돌리면 아래가 한 번에 바뀐다.
 
-- 홈: 히어로 태그·상태 문장, 작업 목록(정렬·썸네일·메타), 경력·운영 목록, meta description
+- 홈: 히어로 태그·상태 문장·첫 화면 선반(앱 화면 2점), 작업 목록(정렬·썸네일·메타), 경력 목록, meta description
 - 상세: 날짜 줄, 메타 줄, App Store·Figma 링크 pill, 기간·단계, 지금·다음, 화면 캡션, 진행 기록, og·canonical
 - `?v=` 캐시 값(파일 해시)
 
@@ -70,7 +71,7 @@ python3 tools/verify.py             # 링크 200 · 파일 · 금지 문구 · �
 
 - 폰트는 Pretendard 하나, 숫자·메타만 시스템 모노.
 - 섹션은 4개(작업·소개·경력·연락)이고 내비 항목과 1:1로 맞춘다.
-- 작업 섹션에는 앱만 둔다. 회사·사업(도트스튜디오·제이지에듀)은 `경력 · 운영`에 두고 상세로 링크한다.
+- 작업 섹션에는 앱만 둔다. 회사·사업(도트스튜디오·제이지에듀)은 `경력`에 두고 상세로 링크한다.
 - 목록 순서는 상태 순서(출시 → 시험 → 개발 → 디자인)다. JSON이 정하고 코드가 정렬한다.
 - 액센트는 '지금 쓸 수 있는 것' 점과 링크 호버에만. 의미 없는 강조는 쓰지 않는다.
 - 콘텐츠 노출을 JS에 맡기지 않는다. 스크롤 등장 애니메이션 없음.
