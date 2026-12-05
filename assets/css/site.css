@@ -869,13 +869,14 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   .hero h1 { order: 2; }
   .cast {
     order: 3;
+    align-self: stretch;
     margin-top: var(--sp-2);
     gap: var(--sp-2);
   }
   .cast__link { padding: 10px 10px 8px; }
   .cast__stage { height: clamp(104px, 28vw, 132px); }
   .cast__name { margin-top: 6px; font-size: 12px; }
-  .cast__meta { height: 15px; font-size: 9px; }
+  .cast__meta { height: 16px; font-size: 10px; }
   .cast__line { display: none; }
   .hero__lead { order: 4; margin-top: var(--sp-2); padding: 0; }
   .hero__foot {
