@@ -1015,6 +1015,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
    본문 문단에만 적용하고, 긴 URL·영문 토큰은 overflow-wrap으로 받는다.
    ========================================================================= */
 .hero__lead,
+.hero__status,
 .work__desc,
 .about p,
 .exp__desc,
