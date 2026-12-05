@@ -181,6 +181,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   font-weight: 700;
   max-width: 17ch;
   text-wrap: balance;
+  word-break: keep-all;
 }
 
 .hero__lead {
@@ -832,6 +833,11 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   .hero h1,
   .hero__lead { grid-column: 1 / 7; }
   .cast { grid-column: 7 / 13; grid-row: 1 / 4; }
+}
+
+@media (min-width: 721px) and (max-width: 1100px) {
+  /* 두 칸이 나란히 서는 폭에서는 64px이면 한글이 단어 중간에서 끊긴다. */
+  .hero h1 { font-size: clamp(38px, 4.9vw, 52px); }
 }
 
 @media (max-width: 900px) {
