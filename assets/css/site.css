@@ -827,3 +827,26 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   .screen__frame { padding: var(--sp-4); }
   .screen__frame img { height: 420px; }
 }
+
+/* =========================================================================
+   한글 줄바꿈 — 어절 단위로 끊는다
+   기본값(word-break: normal)은 한글을 글자 단위로 끊어
+   '스크린/타임', '가려지/고'처럼 단어 중간이 갈라진다.
+   본문 문단에만 적용하고, 긴 URL·영문 토큰은 overflow-wrap으로 받는다.
+   ========================================================================= */
+.hero p,
+.work__desc,
+.about p,
+.exp__desc,
+.section__lead,
+.quote-block,
+.flow-step__desc,
+.project-hero__desc,
+.spec-card__body,
+.tech-meta__val,
+.contact p,
+.table-note,
+.screen__cap {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
