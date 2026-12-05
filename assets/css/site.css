@@ -287,6 +287,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .cast__link:hover .cast__img,
 .cast__link:focus-visible .cast__img { transform: translateY(-4px); }
 
+/* 손가락으로 누르는 순간의 반응 — 탭하면 바로 상세로 가므로 눌린 느낌만 준다 */
+.cast__link:active .cast__img { transform: translateY(-2px) scale(0.98); }
+
 .cast__link:hover .cast__status,
 .cast__link:focus-visible .cast__status { opacity: 0; }
 
