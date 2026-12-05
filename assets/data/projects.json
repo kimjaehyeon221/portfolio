@@ -110,6 +110,14 @@
       "summary": "밤에 앱을 잠그는 스크린타임 앱이에요. 잠글 앱을 고르면 아침까지 가려지고, 지킨 밤마다 과일나무가 한 그루씩 자라요",
       "heroDesc": "밤에 앱을 잠그는 스크린타임 앱이에요. 잠글 앱을 고르면 그 앱은 아침까지 가려져요. 대신 지킨 밤마다 제철 과일나무가 한 그루씩 자라요. 유령토끼가 과수원을 대신 돌봐 주고요.",
       "form": "개인 (1인)",
+      "cast": {
+        "src": "assets/img/cast-ghost-orchard.png",
+        "alt": "유령 과수원의 유령토끼 — 눈을 감고 볼을 붉힌 흰색 픽셀 토끼",
+        "line": "밤마다 나무가 한 그루씩",
+        "width": 308,
+        "height": 378,
+        "pixel": true
+      },
       "thumb": {
         "src": "assets/img/thumb-ghost-orchard.png",
         "alt": "유령 과수원 앱 화면 — 밤의 과수원, 가림 화면, 내가 딴 과일",
@@ -157,6 +165,14 @@
       "summary": "카메라가 푸시업을 세는 운동 앱이에요. 폰을 세워 두고 하면 100개마다 벽돌이 한 장씩 쌓이고, 드워프가 그 위에서 자라요",
       "heroDesc": "카메라가 푸시업 개수를 세는 운동 앱이에요. 폰을 바닥에 세워 두고 하면, 100개마다 벽돌이 한 장씩 쌓여요. 그 위에서 드워프가 자라요. App Store 이름은 ‘푸시업만 했는데 드워프가 전설이 됐다’예요.",
       "form": "개인 (1인)",
+      "cast": {
+        "src": "assets/img/cast-pushup-dwarf.png",
+        "alt": "푸시업 드워프 — 노란 헬멧에 수염을 기른 픽셀 드워프",
+        "line": "100개마다 벽돌 한 장",
+        "width": 280,
+        "height": 342,
+        "pixel": true
+      },
       "thumb": {
         "src": "assets/img/thumb-pushup-dwarf.png",
         "alt": "푸시업 드워프 앱 화면 — 카메라 카운트, 벽과 드워프, 넘은 높이",
@@ -229,6 +245,14 @@
           "text": "푸시업 드워프에서 카메라로 개수를 세는 코드만 떼어 새 앱으로 시작했어요."
         }
       ],
+      "cast": {
+        "src": "assets/img/cast-tailbite.png",
+        "alt": "Tailbite의 픽셀 궁수 — 활과 화살을 든 2등신 캐릭터",
+        "line": "이어 간 개수가 층이 돼요",
+        "width": 295,
+        "height": 410,
+        "pixel": true
+      },
       "thumb": {
         "src": "assets/img/thumb-tailbite.png",
         "alt": "Tailbite 디자인 시안 — 무한의 탑 홈 화면과 23층 대장간 등반 화면",
@@ -304,6 +328,14 @@
           "text": "iOS 앱 잠금은 Family Controls 승인이 있어야 붙일 수 있어요. 승인과 앱 ID 등록을 먼저 확인하고 있어요."
         }
       ],
+      "cast": {
+        "src": "assets/img/cast-wilty.png",
+        "alt": "Wilty의 유령 강아지 숨구 — 흰색 유령 모양 강아지",
+        "line": "폰을 덜 쓰면 다시 서요",
+        "width": 276,
+        "height": 288,
+        "pixel": false
+      },
       "thumb": {
         "src": "assets/img/thumb-wilty.png",
         "alt": "Wilty 시안 — 유령 강아지 숨구가 있는 홈 화면과 잠금 설정 화면",

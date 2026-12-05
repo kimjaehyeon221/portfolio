@@ -104,25 +104,27 @@ def software_space(value: str) -> str:
     return value.strip("\n")
 
 
-def render_hero_strip() -> str:
-    """첫 화면 오른쪽의 앱 화면 네 장.
+def render_hero_cast() -> str:
+    """첫 화면 오른쪽의 앱 캐릭터 네 마리.
 
-    아래 `작업` 목록은 16:10 콜라주 썸네일을 쓰고, 여기는 세로 화면 한 장씩만
-    세운다. 같은 그림이 두 번 나오지 않게 목록 썸네일과 다른 파일을 쓴다.
+    화면 캐처 대신 앱미다 대표 캐릭터 한 마리만 세운다. 아래 `작업` 목록은
+    여전히 16:10 콜라주 썸네일이라 첫 화면과 같은 그림을 두 번 쓰지 않는다.
+    상태 라벨은 데이터에서, 캐릭터 한 마디는 `cast.line`에서 온다.
     """
     items = []
-    for index, p in enumerate(apps(), start=1):
+    for index, p in enumerate(apps()):
+        cast = p["cast"]
         copy = status_copy(p)
         meta = fmt(p, copy.get("listMeta"))
-        screen = p["screens"][0]
-        priority = ' fetchpriority="high"' if index == 1 else ' loading="lazy"'
+        pixel = " cast__img--pixel" if cast.get("pixel") else ""
+        priority = ' fetchpriority="high"' if index == 0 else ""
         items.append(
             f"""
-        <li class="strip__item">
-          <a class="strip__link" href="./{p['slug']}/" data-ga="project_open" data-ga-place="hero" data-ga-label="{p['slug']}">
-            <span class="strip__no">{index:02d}</span>
-            <span class="strip__frame"><img class="strip__img" src="./{screen['src']}?v={file_hash(ROOT / screen['src'])}" alt="{html.escape(screen['alt'])}"{priority} /></span>
-            <span class="strip__cap"><span class="strip__name">{p['name']}</span><span class="strip__meta">{meta}</span></span>
+        <li class="cast__item">
+          <a class="cast__link" href="./{p['slug']}/" data-ga="project_open" data-ga-place="hero" data-ga-label="{p['slug']}">
+            <span class="cast__stage"><img class="cast__img{pixel}" src="./{cast['src']}?v={file_hash(ROOT / cast['src'])}" alt="{html.escape(cast['alt'])}" width="{cast['width']}" height="{cast['height']}"{priority} /></span>
+            <span class="cast__name">{p['name']}</span>
+            <span class="cast__meta"><span class="cast__status">{meta}</span><span class="cast__line">{html.escape(cast['line'])}</span></span>
           </a>
         </li>"""
         )
@@ -257,10 +259,10 @@ def home_values() -> dict:
     if making:
         stage.append(f"제작 중 {making}종")
     return {
-        "hero-tag": f"온라인 건축가 · App Store 앱 {live}종",
+        "hero-tag": f"iOS 앱 {live}종 운영 · {making}종 제작 중",
         "hero-status": "지금 — " + " · ".join(stage),
         "work-list": render_work_list(),
-        "hero-strip": render_hero_strip(),
+        "hero-cast": render_hero_cast(),
         "experience": render_experience(),
         "description": (
             f"iOS 앱 {live}종을 직접 만들어 App Store에 올렸고, 지금 {making}종을 더 만들고 있습니다. "

@@ -193,79 +193,104 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   max-width: 46ch;
 }
 
-/* 첫 화면의 시각 요소: 앱 화면 네 장을 세로로 세운 스트립.
-   아래 `작업` 목록(16:10 콜라주 썸네일)과 파일도 비율도 다르다. */
-.strip {
+/* 첫 화면의 시각 요소: 앱 네 종의 대표 캐릭터를 2×2로 세운다.
+   아래 `작업` 목록(16:10 콜라주 썸네일)과 파일도 비율도 다르다.
+   캐릭터는 한 마리씩만, 움직임은 호버·포커스에서 4px 드는 정도로 둔다. */
+.cast {
   grid-column: 8 / 13;
   grid-row: 1 / 4;
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--sp-2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
   align-self: start;
+  min-width: 0;
 }
 
-.strip__item { margin: 0; }
+.cast__item { margin: 0; min-width: 0; }
 
-.strip__link {
-  display: block;
-  text-decoration: none;
-}
-
-.strip__no {
-  display: block;
-  margin-bottom: 6px;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
-.strip__frame {
-  display: block;
-  aspect-ratio: 9 / 16;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  transition: border-color var(--dur) var(--ease);
-}
-
-.strip__img {
-  display: block;
-  width: 100%;
+.cast__link {
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 0;
+  padding: var(--sp-3) var(--sp-3) 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
-.strip__cap { display: block; margin-top: 8px; }
+.cast__stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(116px, 11vw, 158px);
+}
 
-.strip__name {
+.cast__img {
   display: block;
-  font-size: var(--fs-12);
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 9px rgba(17, 17, 17, 0.09));
+  transition: transform 260ms var(--ease);
+}
+
+.cast__img--pixel { image-rendering: pixelated; }
+
+.cast__name {
+  display: block;
+  margin-top: var(--sp-2);
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.35;
 }
 
-.strip__meta {
+.cast__meta {
+  position: relative;
   display: block;
   margin-top: 2px;
+  height: 17px;
   font-family: var(--mono);
   font-size: 10px;
-  line-height: 1.4;
+  line-height: 1.6;
   color: var(--muted);
 }
 
-.strip__link:hover .strip__frame { border-color: var(--line-2); }
-
-.strip__link:hover .strip__name {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+.cast__status,
+.cast__line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  transition: opacity 200ms var(--ease);
 }
+
+.cast__line {
+  font-family: var(--font);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  opacity: 0;
+}
+
+.cast__link:hover,
+.cast__link:focus-visible {
+  background: #fff;
+  border-color: var(--line-2);
+}
+
+.cast__link:hover .cast__img,
+.cast__link:focus-visible .cast__img { transform: translateY(-4px); }
+
+.cast__link:hover .cast__status,
+.cast__link:focus-visible .cast__status { opacity: 0; }
+
+.cast__link:hover .cast__line,
+.cast__link:focus-visible .cast__line { opacity: 1; }
 
 .hero__foot {
   grid-column: 1 / 13;
@@ -806,7 +831,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   .hero__tag,
   .hero h1,
   .hero__lead { grid-column: 1 / 7; }
-  .strip { grid-column: 7 / 13; grid-row: 1 / 4; }
+  .cast { grid-column: 7 / 13; grid-row: 1 / 4; }
 }
 
 @media (max-width: 900px) {
@@ -842,14 +867,16 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 
   .hero__tag { order: 1; }
   .hero h1 { order: 2; }
-  .strip {
+  .cast {
     order: 3;
     margin-top: var(--sp-2);
-    gap: 6px;
+    gap: var(--sp-2);
   }
-  .strip__no { display: none; }
-  .strip__name { font-size: 11px; }
-  .strip__meta { font-size: 9px; }
+  .cast__link { padding: 10px 10px 8px; }
+  .cast__stage { height: clamp(104px, 28vw, 132px); }
+  .cast__name { margin-top: 6px; font-size: 12px; }
+  .cast__meta { height: 15px; font-size: 9px; }
+  .cast__line { display: none; }
   .hero__lead { order: 4; margin-top: var(--sp-2); padding: 0; }
   .hero__foot {
     order: 5;

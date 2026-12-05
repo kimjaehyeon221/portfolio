@@ -67,8 +67,11 @@ def main() -> int:
         check(not missing, f"{p.get('slug', '?')}: 필수 값 {missing or 'OK'}")
         check(p["status"] in data["statusCopy"], f"{p['slug']}: status '{p['status']}' 어휘표에 있음")
 
-        for asset in [p["thumb"]["src"]] + [s["src"] for s in p.get("screens", [])] + [b["src"] for b in p.get("blueprints", [])]:
+        cast = p.get("cast") or {}
+        for asset in [p["thumb"]["src"]] + [s["src"] for s in p.get("screens", [])] + [b["src"] for b in p.get("blueprints", [])] + ([cast["src"]] if cast else []):
             check((ROOT / asset).is_file(), f"{p['slug']}: 파일 있음 {asset}")
+        if p["kind"] == "app":
+            check(bool(cast.get("src") and cast.get("alt") and cast.get("line")), f"{p['slug']}: 히어로 캐릭터 값(그림·대체글·한 마디) 있음")
 
         if p.get("status") in ("live", "beta"):
             check(bool(p.get("storeUrl")), f"{p['slug']}: 출시 상태인데 storeUrl 있음")
@@ -124,19 +127,35 @@ def main() -> int:
     check(f"제작 중 {making}종" in home, "홈 상태 문장의 제작 개수가 데이터와 같음")
     check("2028" in home, "소개에 졸업 예정 한 줄 있음")
 
-    # 첫 화면 스트립 — 네 앱의 화면이 접힘선 위에 있고, 목록 썸네일과 같은 그림을 쓰지 않는가
-    check("meta:home:hero-strip" in home, "홈 첫 화면 스트립 마커 있음")
+    # 첫 화면 캐릭터 — 네 앱 대표 캐릭터가 접힘선 위에 있고, 목록 썸네일과 같은 그림을 쓰지 않는가
+    check("meta:home:hero-cast" in home, "홈 첫 화면 캐릭터 마커 있음")
     for p in app_list:
         check(
-            f'class="strip__link" href="./{p["slug"]}/"' in home,
-            f"홈 첫 화면 스트립에 {p['slug']} 링크 있음",
+            f'class="cast__link" href="./{p["slug"]}/"' in home,
+            f"홈 첫 화면 캐릭터에 {p['slug']} 링크 있음",
         )
-    strip_start = home.find('class="strip"')
-    check(strip_start > 0 and strip_start < home.find('id="work"'), "첫 화면 스트립이 작업 목록보다 위에 있음")
-    strip_block = home[strip_start : home.find('id="work"')]
-    strip_srcs = set(re.findall(r'class="strip__img" src="\./([^"?]+)', strip_block))
-    thumb_srcs = {p["thumb"]["src"] for p in app_list}
-    check(strip_srcs and not (strip_srcs & thumb_srcs), "첫 화면 스트립과 목록 썸네일이 같은 그림을 두 번 쓰지 않음")
+        cast = p.get("cast") or {}
+        check(f"cast__img" in home and cast["src"] in home, f"{p['slug']}: 캐릭터 그림이 첫 화면에 있음")
+        check(f'alt="{cast["alt"]}"' in home, f"{p['slug']}: 캐릭터 대체글 있음")
+        check(f'width="{cast["width"]}" height="{cast["height"]}"' in home, f"{p['slug']}: 캐릭터 그림 크기 속성 있음")
+    cast_start = home.find('class="cast"')
+    check(cast_start > 0 and cast_start < home.find('id="work"'), "첫 화면 캐릭터가 작업 목록보다 위에 있음")
+    cast_block = home[cast_start : home.find('id="work"')]
+    cast_srcs = set(re.findall(r'class="cast__img[^"]*" src="\./([^"?]+)', cast_block))
+    other_srcs = {p["thumb"]["src"] for p in app_list} | {s["src"] for p in app_list for s in p.get("screens", [])}
+    check(len(cast_srcs) == len(app_list) and not (cast_srcs & other_srcs), "첫 화면 캐릭터가 목록·상세와 다른 그림을 씀")
+    pixel_count = len(re.findall(r"cast__img--pixel", cast_block))
+    check(pixel_count == sum(1 for p in app_list if (p.get("cast") or {}).get("pixel")), "픽셀 캐릭터에만 픽셀 렌더링 클래스")
+    css = read(ROOT / "assets" / "css" / "site.css")
+    check("image-rendering: pixelated" in css, "픽셀 캐릭터를 흐리지 않게 그리는 규칙 있음")
+    check("prefers-reduced-motion: reduce" in css, "움직임 줄이기 설정을 존중하는 규칙 있음")
+    check(".cast__img" in css and "translateY(-4px)" in css, "캐릭터 호버 반응 규칙 있음")
+    check("cast__line" in css and "cast__line" in cast_block, "캐릭터 한 마디가 첫 화면에 있음")
+
+    # 태그 — 비유와 팩트를 섞지 않는다
+    check("온라인 건축가" not in home.split('id="work"')[0], "첫 화면 태그에 비유('온라인 건축가')가 없음")
+    check(f"iOS 앱 {live}종 운영 · {making}종 제작 중" in home, "첫 화면 태그가 데이터와 같은 팩트 문장")
+    check("온라인 건축가" in home, "소개 섹션에 '온라인 건축가' 설명이 남아 있음")
 
     # 마커 동기화
     sync = subprocess.run(
