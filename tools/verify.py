@@ -124,6 +124,18 @@ def main() -> int:
     check(f"제작 중 {making}종" in home, "홈 상태 문장의 제작 개수가 데이터와 같음")
     check("2028" in home, "소개에 졸업 예정 한 줄 있음")
 
+    # 첫 화면 선반 — 상태 순서 1·2번 앱의 실물 화면이 접힘선 위에 있는가
+    check("meta:home:hero-shelf" in home, "홈 첫 화면 선반 마커 있음")
+    for p in app_list[:2]:
+        check(
+            f'class="shelf__link" href="./{p["slug"]}/"' in home,
+            f"홈 첫 화면 선반에 {p['slug']} 링크 있음",
+        )
+    check(
+        home.find('class="shelf"') < home.find('id="work"'),
+        "첫 화면 선반이 작업 목록보다 위에 있음",
+    )
+
     # 마커 동기화
     sync = subprocess.run(
         [sys.executable, str(ROOT / "tools" / "sync_meta.py"), "--check", "--quiet"],

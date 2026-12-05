@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://portfolio-eight-ruddy-no3rqznign.vercel.app/assets/img/thumb-ghost-orchard.png?v=4" />
   <link rel="canonical" href="https://portfolio-eight-ruddy-no3rqznign.vercel.app/" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./assets/css/site.css?v=33da62" />
+  <link rel="stylesheet" href="./assets/css/site.css?v=526dbd" />
   <script src="./assets/js/analytics.js" defer></script>
 </head>
 <body>
@@ -30,11 +30,30 @@
 
   <main class="container">
     <section class="hero">
-      <p class="hero__tag"><!-- meta:home:hero-tag -->앱을 만드는 온라인 건축가 · iOS 앱 2종 출시<!-- /meta:home:hero-tag --></p>
+      <p class="hero__tag"><!-- meta:home:hero-tag -->온라인 건축가 · App Store 앱 2종<!-- /meta:home:hero-tag --></p>
       <h1>앱을 기획하고,<br />만들어 팝니다.</h1>
-      <p>앱을 기획하고 만들고, 고치는 일을 혼자 해요. 유령 과수원은 밤에 앱을 잠그는 스크린타임 앱이고, 푸시업 드워프는 카메라가 푸시업을 세는 운동 앱이에요. 둘 다 App Store에 올라가 있어요. 지금은 Tailbite와 Wilty를 만들고 있어요. 심사와 결제, 정산도 직접 해요.</p>
-      <a class="hero__more" href="#work">작업 보기 <span aria-hidden="true">↓</span></a>
-      <p class="hero__status"><!-- meta:home:hero-status -->지금 — App Store 운영 중 2종 · 제작 중 2종<!-- /meta:home:hero-status --></p>
+      <p class="hero__lead">밤에 앱을 잠그는 유령 과수원, 카메라가 푸시업을 세는 푸시업 드워프. 둘 다 App Store에 있고, 기획부터 정산까지 혼자 했어요. 지금은 두 개를 더 만들고 있어요.</p>
+
+      <ul class="shelf" aria-label="App Store에 올린 앱">
+        <!-- meta:home:hero-shelf -->        <li class="shelf__item">
+          <a class="shelf__link" href="./ghost-orchard/" data-ga="project_open" data-ga-place="shelf" data-ga-label="ghost-orchard">
+            <img class="shelf__img" src="./assets/img/thumb-ghost-orchard.png?v=a557b9" alt="유령 과수원 앱 화면 — 밤의 과수원, 가림 화면, 내가 딴 과일" fetchpriority="high" width="1600" height="1000" />
+            <span class="shelf__cap"><span class="shelf__name">유령 과수원</span> <span class="shelf__meta">App Store · v1.1.0</span></span>
+          </a>
+        </li>
+
+        <li class="shelf__item">
+          <a class="shelf__link" href="./pushup-dwarf/" data-ga="project_open" data-ga-place="shelf" data-ga-label="pushup-dwarf">
+            <img class="shelf__img" src="./assets/img/thumb-pushup-dwarf.png?v=3eb9f2" alt="푸시업 드워프 앱 화면 — 카메라 카운트, 벽과 드워프, 넘은 높이" loading="lazy" width="1600" height="1000" />
+            <span class="shelf__cap"><span class="shelf__name">푸시업 드워프</span> <span class="shelf__meta">App Store · v1.1.1</span></span>
+          </a>
+        </li><!-- /meta:home:hero-shelf -->
+      </ul>
+
+      <div class="hero__foot">
+        <a class="hero__more" href="#work">만든 앱 보기 <span aria-hidden="true">↓</span></a>
+        <p class="hero__status"><!-- meta:home:hero-status -->지금 — App Store 운영 중 2종 · 제작 중 2종<!-- /meta:home:hero-status --></p>
+      </div>
     </section>
 
     <section class="section" id="work" aria-labelledby="work-label">
@@ -93,13 +112,13 @@
     <section class="section" id="about" aria-labelledby="about-label">
       <p class="section__label" id="about-label">소개</p>
       <div class="about">
-        <p>앱을 만들 때는 누가 언제 쓰는지부터 정해요. 밤에 폰을 내려놓고 싶은 사람, 푸시업 하다 자세가 무너지는 사람처럼요. 그다음 화면 순서를 짜고, 심사 기준과 1인 개발 비용 안에서 구조를 정해요. 출시한 뒤에도 업데이트와 정산은 제가 해요.</p>
-        <p>연세대에서 경영을 공부하는 3학년이고, 2028년 2월에 졸업해요. 건축가가 되려고 했어요. 지금은 앱을 만들어요. ‘건축하지 않는 건축가’는 건물 대신 다른 것을 짓는 건축가라는 뜻이에요. 재료만 건물에서 앱으로 바뀌었어요. 프로그램과 동선을 정하고 예산 안에서 짓는 일은 같아요. 오래 하고 싶은 일은 공간 브랜딩이에요. 앱은 그 일을 가장 적은 비용으로 먼저 해 보는 방법이고요.</p>
+        <p>앱을 만들 때는 누가 언제 쓰는지부터 정해요. 밤에 폰을 내려놓고 싶은 사람, 푸시업 하다 자세가 무너지는 사람처럼요. 그다음 화면 순서를 짜고, 심사 기준과 혼자 감당할 수 있는 비용 안에서 구조를 정해요. 출시한 뒤에도 업데이트와 정산은 제가 해요.</p>
+        <p>연세대에서 경영을 공부하는 3학년이고, 2028년 2월에 졸업해요. 원래는 건축가가 되려고 했어요. 지금은 앱을 만들어요. ‘건축하지 않는 건축가’는 건물 대신 다른 것을 짓는 건축가라는 뜻이에요. 재료만 건물에서 앱으로 바뀌었어요. 공간의 쓰임과 사람이 움직이는 길을 정하고, 예산 안에서 짓는 일은 같아요. 오래 하고 싶은 일은 공간 브랜딩이에요. 앱은 그 일을 가장 적은 비용으로 먼저 해 보는 방법이고요.</p>
       </div>
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-label">
-      <p class="section__label" id="experience-label">경력 · 운영</p>
+      <p class="section__label" id="experience-label">경력</p>
       <div class="exp">
         <!-- meta:home:experience -->        <a class="exp__row" href="./dotstudio/" data-ga="project_open" data-ga-place="experience" data-ga-label="dotstudio">
           <span class="exp__date">2026.11 —</span>
@@ -123,8 +142,11 @@
 
     <section class="contact" id="contact" aria-labelledby="contact-label">
       <p class="section__label" id="contact-label">연락</p>
-      <p>같이 할 일이 있으면 편하게 메일 주세요. 앱 기획, 공간 브랜딩, 채용, 창업기숙사 관련 문의 모두 좋아요.</p>
-      <a class="contact__mail" href="mailto:upendjh@gmail.com" data-ga="contact_open" data-ga-place="footer">upendjh@gmail.com</a>
+      <div class="contact__body">
+        <p class="contact__line">만드는 이야기가 궁금하거나, 앱을 만들 사람을 찾고 있다면 메일 주세요.</p>
+        <p class="contact__note">메일은 제가 직접 읽고 답장합니다.</p>
+        <a class="contact__mail" href="mailto:upendjh@gmail.com" data-ga="contact_open" data-ga-place="footer">upendjh@gmail.com</a>
+      </div>
     </section>
   </main>
 

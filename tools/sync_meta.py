@@ -104,6 +104,26 @@ def software_space(value: str) -> str:
     return value.strip("\n")
 
 
+def render_hero_shelf() -> str:
+    """첫 화면(폴드)에 바로 보이는 작업 2점 — 상태 순서 1·2번(출시한 앱)."""
+    cards = []
+    for p in apps()[:2]:
+        copy = status_copy(p)
+        meta = fmt(p, copy.get("listMeta"))
+        thumb = p["thumb"]
+        priority = ' fetchpriority="high"' if not cards else ' loading="lazy"'
+        cards.append(
+            f"""
+        <li class="shelf__item">
+          <a class="shelf__link" href="./{p['slug']}/" data-ga="project_open" data-ga-place="shelf" data-ga-label="{p['slug']}">
+            <img class="shelf__img" src="./{thumb['src']}?v={file_hash(ROOT / thumb['src'])}" alt="{html.escape(thumb['alt'])}"{priority} width="{thumb['width']}" height="{thumb['height']}" />
+            <span class="shelf__cap"><span class="shelf__name">{p['name']}</span> <span class="shelf__meta">{meta}</span></span>
+          </a>
+        </li>"""
+        )
+    return software_space("\n".join(cards))
+
+
 def render_experience() -> str:
     rows = []
     for p in non_apps():
@@ -232,9 +252,10 @@ def home_values() -> dict:
     if making:
         stage.append(f"제작 중 {making}종")
     return {
-        "hero-tag": f"앱을 만드는 온라인 건축가 · iOS 앱 {live}종 출시",
+        "hero-tag": f"온라인 건축가 · App Store 앱 {live}종",
         "hero-status": "지금 — " + " · ".join(stage),
         "work-list": render_work_list(),
+        "hero-shelf": render_hero_shelf(),
         "experience": render_experience(),
         "description": (
             f"iOS 앱 {live}종을 직접 만들어 App Store에 올렸고, 지금 {making}종을 더 만들고 있습니다. "
