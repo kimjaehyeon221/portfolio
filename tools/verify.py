@@ -124,17 +124,19 @@ def main() -> int:
     check(f"제작 중 {making}종" in home, "홈 상태 문장의 제작 개수가 데이터와 같음")
     check("2028" in home, "소개에 졸업 예정 한 줄 있음")
 
-    # 첫 화면 선반 — 상태 순서 1·2번 앱의 실물 화면이 접힘선 위에 있는가
-    check("meta:home:hero-shelf" in home, "홈 첫 화면 선반 마커 있음")
-    for p in app_list[:2]:
+    # 첫 화면 스트립 — 네 앱의 화면이 접힘선 위에 있고, 목록 썸네일과 같은 그림을 쓰지 않는가
+    check("meta:home:hero-strip" in home, "홈 첫 화면 스트립 마커 있음")
+    for p in app_list:
         check(
-            f'class="shelf__link" href="./{p["slug"]}/"' in home,
-            f"홈 첫 화면 선반에 {p['slug']} 링크 있음",
+            f'class="strip__link" href="./{p["slug"]}/"' in home,
+            f"홈 첫 화면 스트립에 {p['slug']} 링크 있음",
         )
-    check(
-        home.find('class="shelf"') < home.find('id="work"'),
-        "첫 화면 선반이 작업 목록보다 위에 있음",
-    )
+    strip_start = home.find('class="strip"')
+    check(strip_start > 0 and strip_start < home.find('id="work"'), "첫 화면 스트립이 작업 목록보다 위에 있음")
+    strip_block = home[strip_start : home.find('id="work"')]
+    strip_srcs = set(re.findall(r'class="strip__img" src="\./([^"?]+)', strip_block))
+    thumb_srcs = {p["thumb"]["src"] for p in app_list}
+    check(strip_srcs and not (strip_srcs & thumb_srcs), "첫 화면 스트립과 목록 썸네일이 같은 그림을 두 번 쓰지 않음")
 
     # 마커 동기화
     sync = subprocess.run(

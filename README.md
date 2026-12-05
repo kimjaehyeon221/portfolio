@@ -8,7 +8,7 @@
 ## 구조
 
 ```
-index.html                 메인 — 히어로(앱 화면 2점) + 작업 + 소개 + 경력 + 연락
+index.html                 메인 — 히어로(앱 화면 4점 스트립) + 작업 + 소개 + 경력 + 연락
 ghost-orchard/index.html   유령 과수원 (출시)
 pushup-dwarf/index.html    푸시업 드워프 (출시)
 tailbite/index.html        Tailbite (개발 중 · 계속 업데이트)
@@ -31,7 +31,7 @@ assets/img/                썸네일 · 히어로 · 스크린샷 · 도면
 페이지 HTML에 박힌 상태·버전·개수 문장은 손으로 고치지 않는다.
 `assets/data/projects.json`을 고치고 두 스크립트를 돌리면 아래가 한 번에 바뀐다.
 
-- 홈: 히어로 태그·상태 문장·첫 화면 선반(앱 화면 2점), 작업 목록(정렬·썸네일·메타), 경력 목록, meta description
+- 홈: 히어로 태그·상태 문장·첫 화면 스트립(앱 화면 4점, 목록 썸네일과 다른 파일), 작업 목록(정렬·썸네일·메타), 경력 목록, meta description
 - 상세: 날짜 줄, 메타 줄, App Store·Figma 링크 pill, 기간·단계, 지금·다음, 화면 캡션, 진행 기록, og·canonical
 - `?v=` 캐시 값(파일 해시)
 
