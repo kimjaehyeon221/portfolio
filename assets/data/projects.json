@@ -254,10 +254,10 @@
       ],
       "cast": {
         "src": "assets/img/cast-tailbite.png",
-        "alt": "Push to Mars의 픽셀 기사 — 뿔 달린 금빛 투구와 빨간 망토를 두른 용사",
+        "alt": "Push to Mars의 픽셀 궁수 — 파란 두건을 쓰고 금빛 활을 든 용사",
         "line": "이어 간 개수가 층이 돼요",
-        "width": 295,
-        "height": 410,
+        "width": 225,
+        "height": 302,
         "pixel": true
       },
       "thumb": {
@@ -305,14 +305,14 @@
       "storeUrl": null,
       "supportUrl": null,
       "figmaUrl": "https://www.figma.com/design/Lo4RbhwpGIVIO9nKgNKtbX",
-      "tech": "iOS · Screen Time · Figma 시안",
+      "tech": "Expo · React Native · TypeScript · 웹 시제품",
       "roles": "캐릭터 방향 · UX 설계",
-      "summary": "잠글 앱과 하루 목표를 정해 두면, 폰에 쓴 시간만큼 유령 강아지 숨구가 쪼그라들어요. 덜 쓰면 다시 서요",
-      "heroDesc": "잠글 앱과 하루 목표를 정해 두면, 폰에 쓴 시간만큼 유령 강아지 숨구가 쪼그라들어요. 덜 쓰면 다시 서요.",
+      "summary": "잠글 앱과 하루 목표를 정해 두면, 폰을 쓸수록 유령이 쭈그러들어요. 타이머를 끝까지 하면 한 단계 돌아와요",
+      "heroDesc": "잠글 앱과 하루 목표를 정해 두면, 폰을 쓸수록 유령이 쭈그러들어요. 타이머를 끝까지 하면 한 단계 돌아와요.",
       "form": "개인 (1인)",
       "nowExtra": "홈·잠금·꾸미기·하루 목표 네 화면과 바탕 여섯 종을 그렸고, 시작 화면은 눌러 볼 수 있는 프로토타입까지 만들었어요.",
       "next": "잠금 기능을 iOS Screen Time으로 만들 거예요. 첫 TestFlight에서 “규칙 세 개면 충분한가”를 확인해요.",
-      "screensNote": "Figma 시안이에요. 화면 속 시간과 앱 이름은 예시예요.",
+      "screensNote": "웹 시제품 화면이에요(스크린타임 연결은 흉내). 화면 속 이름 ‘두부’와 시간은 예시예요.",
       "progressLabel": "만드는 중",
       "progress": [
         {
@@ -332,36 +332,46 @@
           "text": "친구 유령은 가입·서버 없이 코드로 주고받고, 20명까지로 정했어요. 순위와 압박 알림은 넣지 않아요."
         },
         {
+          "date": "2026.12.18",
+          "text": "웹 시제품으로 홈·잠금·기록·꾸미기를 돌려 보고, App Store에 쓸 화면 여섯 장을 찍었어요. 기본 캐릭터는 흰 유령 포메라니안이에요."
+        },
+        {
           "date": "다음",
           "text": "iOS 앱 잠금은 Family Controls 승인이 있어야 붙일 수 있어요. 승인과 앱 ID 등록을 먼저 확인하고 있어요."
         }
       ],
       "cast": {
         "src": "assets/img/cast-wilty.png",
-        "alt": "Spookie의 유령 강아지 숨구 — 흰색 유령 모양 강아지",
+        "alt": "Spookie의 흰 유령 포메라니안 — 쫑긋한 귀와 까만 구슬 눈",
         "line": "폰을 덜 쓰면 다시 서요",
-        "width": 276,
-        "height": 288,
+        "width": 396,
+        "height": 409,
         "pixel": false
       },
       "thumb": {
         "src": "assets/img/thumb-wilty.png",
-        "alt": "Spookie 시안 — 유령 강아지 숨구가 있는 홈 화면과 잠금 설정 화면",
+        "alt": "Spookie 웹 시제품 — 홈 화면의 유령과 꾸미기 화면의 캐릭터 여섯 종",
         "width": 1600,
         "height": 1000
       },
       "screens": [
         {
           "src": "assets/img/shot-wilty-1.png",
-          "alt": "Spookie 시안 — 유령 강아지 숨구가 있는 기록 화면",
-          "caption": "홈 — 목표를 지킨 날, 숨구가 서 있어요",
-          "state": "design"
+          "alt": "Spookie 홈 화면 — 반쯤 쭈그러진 흰 유령 포메라니안과 친구 유령 칸",
+          "caption": "홈 — 폰을 쓸수록 쭈그러들어요",
+          "state": "build"
         },
         {
           "src": "assets/img/shot-wilty-2.png",
-          "alt": "Spookie 시안 — 잠금 설정 화면, 세 가지 규칙",
-          "caption": "잠금 — 규칙은 세 개만",
-          "state": "design"
+          "alt": "Spookie 잠금 화면 — 1시간 타이머와 다 쭈그러들면 · 밤에 · 열 때마다 잠금 규칙",
+          "caption": "잠금 — 타이머를 끝까지 하면 한 단계 돌아와요",
+          "state": "build"
+        },
+        {
+          "src": "assets/img/shot-wilty-3.png",
+          "alt": "Spookie 꾸미기 화면 — 캐릭터 여섯 종과 밑단 두 가지",
+          "caption": "꾸미기 — 질감 · 색 · 눈 · 소품으로 내 유령을",
+          "state": "build"
         }
       ]
     },

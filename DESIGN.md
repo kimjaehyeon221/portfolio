@@ -98,7 +98,7 @@
 
 - **캐릭터는 `projects.json` 상태 순서 네 앱을 `sync_meta.py`가 그린다** — 마커 `home:hero-cast`. 손으로 고치지 않는다.
 - 칸: `--paper` 바탕 + 1px `--line` 테두리(radius 0), 위에 캐릭터 한 마리(`object-fit: contain`, 높이 고정), 아래 이름(13px 600) + 상태(10px 모노). 상태는 호버·포커스에서 캐릭터의 한 마디로 바뀐다(자리 이동 없이 투명도만).
-- 픽셀 캐릭터(유령토끼·드워프·궁수)는 `image-rendering: pixelated`, Spookie 숨구는 원본 렌더를 그대로 쓴다. 모두 투명 PNG라 칸 색이 비친다.
+- 픽셀 캐릭터(유령토끼·드워프·궁수)는 `image-rendering: pixelated`, Spookie 유령 포메라니안은 앱 화면에서 잘라 낸 렌더를 그대로 쓴다. 모두 투명 PNG라 칸 색이 비친다.
 - 721–1100px에서 h1은 `clamp(38px, 4.9vw, 52px)` — 64px이면 두 칸 폭에서 한글이 단어 중간에 끊긴다. h1은 `word-break: keep-all`.
 - 넷 다 첫 칸 `fetchpriority="high"`, `width`·`height`로 CLS를 막는다. 2×2라 모바일 첫 화면에도 네 마리가 다 들어온다.
 - 움직임은 호버·포커스에서 캐릭터가 4px 드는 것과 한 마디 교체뿐이다. 계속 떠다니는 반복 애니메이션은 넣지 않는다(장난감 느낌 방지).
