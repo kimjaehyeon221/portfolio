@@ -12,7 +12,7 @@ index.html                 메인 — 히어로(앱 캐릭터 4마리) + 작업 
 ghost-orchard/index.html   유령 과수원 (출시)
 pushup-dwarf/index.html    푸시업 드워프 (출시)
 tailbite/index.html        Push to Mars (개발 중 · 계속 업데이트)
-wilty/index.html           CUboo (기획·디자인 중 · 계속 업데이트)
+wilty/index.html           Spookie (기획·디자인 중 · 계속 업데이트)
 dotstudio/index.html       도트스튜디오 (1인 사업자)
 work/index.html          교육 회사 (재직)
 hundred-tower/index.html   예전 주소 → tailbite 로 이동
@@ -41,7 +41,7 @@ python3 tools/sync_meta.py --check  # 바뀔 것이 있으면 1 (배포 전 확�
 python3 tools/verify.py             # 링크 200 · 파일 · 금지 문구 · 동기화 전부 검사
 ```
 
-### Push to Mars · CUboo — 계속 바뀌는 두 앱
+### Push to Mars · Spookie — 계속 바뀌는 두 앱
 
 이 둘은 버전·화면·출시 상태가 계속 움직인다. 그래서 바뀌는 값은 전부 JSON에 있고, 페이지에는 마커로 감싼 자리만 있다.
 

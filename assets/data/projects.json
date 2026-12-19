@@ -288,7 +288,7 @@
     },
     {
       "slug": "wilty",
-      "name": "CUboo",
+      "name": "Spookie",
       "kind": "app",
       "status": "design",
       "since": "2026.12",
@@ -330,7 +330,7 @@
       ],
       "cast": {
         "src": "assets/img/cast-wilty.png",
-        "alt": "CUboo의 유령 강아지 숨구 — 흰색 유령 모양 강아지",
+        "alt": "Spookie의 유령 강아지 숨구 — 흰색 유령 모양 강아지",
         "line": "폰을 덜 쓰면 다시 서요",
         "width": 276,
         "height": 288,
@@ -338,20 +338,20 @@
       },
       "thumb": {
         "src": "assets/img/thumb-wilty.png",
-        "alt": "CUboo 시안 — 유령 강아지 숨구가 있는 홈 화면과 잠금 설정 화면",
+        "alt": "Spookie 시안 — 유령 강아지 숨구가 있는 홈 화면과 잠금 설정 화면",
         "width": 1600,
         "height": 1000
       },
       "screens": [
         {
           "src": "assets/img/shot-wilty-1.png",
-          "alt": "CUboo 시안 — 유령 강아지 숨구가 있는 기록 화면",
+          "alt": "Spookie 시안 — 유령 강아지 숨구가 있는 기록 화면",
           "caption": "홈 — 목표를 지킨 날, 숨구가 서 있어요",
           "state": "design"
         },
         {
           "src": "assets/img/shot-wilty-2.png",
-          "alt": "CUboo 시안 — 잠금 설정 화면, 세 가지 규칙",
+          "alt": "Spookie 시안 — 잠금 설정 화면, 세 가지 규칙",
           "caption": "잠금 — 규칙은 세 개만",
           "state": "design"
         }
