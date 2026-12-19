@@ -221,7 +221,7 @@
       "form": "개인 (1인)",
       "nowExtra": "테스트 204개가 통과하고, iOS·안드로이드로 내보내는 데까지 됐어요. 계속 고치고 있어요.",
       "next": "남은 화면(바퀴 · 보스 연출)을 붙이고 TestFlight로 넘길 예정이에요.",
-      "screensNote": "Figma 시안이에요. 화면 속 41층, 7,112회 같은 숫자는 예시예요.",
+      "screensNote": "App Store에 올릴 화면이에요(앱 웹 빌드 캡처). 37층 · 50층 같은 숫자는 예시예요.",
       "progressLabel": "만드는 중",
       "progress": [
         {
@@ -247,7 +247,7 @@
       ],
       "cast": {
         "src": "assets/img/cast-tailbite.png",
-        "alt": "Push to Mars의 픽셀 궁수 — 활과 화살을 든 2등신 캐릭터",
+        "alt": "Push to Mars의 픽셀 기사 — 뿔 달린 금빛 투구와 빨간 망토를 두른 용사",
         "line": "이어 간 개수가 층이 돼요",
         "width": 295,
         "height": 410,
@@ -255,7 +255,7 @@
       },
       "thumb": {
         "src": "assets/img/thumb-tailbite.png",
-        "alt": "Push to Mars 디자인 시안 — 무한의 탑 홈 화면과 23층 대장간 등반 화면",
+        "alt": "Push to Mars 화면 — 37층 탑 홈(기사와 불사조)과 기사가 된 용사 등장 화면",
         "width": 1600,
         "height": 1000
       },
@@ -264,25 +264,26 @@
           "src": "assets/img/tailbite-blueprint-scale.png",
           "alt": "Push to Mars 사다리 도면 — 12 × √2ⁿ 열 칸, 글자·그림 크기를 칸마다 대응시킨 표",
           "caption": "사다리 — 모든 크기를 12 × √2ⁿ에서만 골라요. 12 · 17 · 24 · 34 · 48 · 68 · 96 · 136 · 192."
-        },
-        {
-          "src": "assets/img/tailbite-blueprint-body.png",
-          "alt": "Push to Mars 몸틀 도면 — 키를 8칸으로 나눠 눈·허리·발 위치를 잰 회색 몸틀과 궁수",
-          "caption": "몸틀 — 키를 8칸으로 나눠 눈·허리·발 위치를 쟀어요. 그림이 흔들리면 이 선에 대고 다시 그려요."
         }
       ],
       "screens": [
         {
           "src": "assets/img/shot-tailbite-1.png",
-          "alt": "Push to Mars 시안 — 탑 홈 화면, 최고 기록과 오늘 목표",
-          "caption": "홈 — 오늘 몇 층까지 갈지",
-          "state": "design"
+          "alt": "Push to Mars 홈 화면 — 37층 탑 안에 선 기사와 불사조, 오르기 버튼",
+          "caption": "홈 — 푸쉬업 한 개 = 탑 한 층",
+          "state": "build"
         },
         {
           "src": "assets/img/shot-tailbite-2.png",
-          "alt": "Push to Mars 시안 — 23층 대장간 등반 화면, 12/20 카운트",
-          "caption": "등반 — 23층, 대장간 구간",
-          "state": "design"
+          "alt": "Push to Mars 용사 등장 화면 — 기사가 됐어요, 이름 짓기",
+          "caption": "용사 — 7층에서 나만의 용사를 만나요",
+          "state": "build"
+        },
+        {
+          "src": "assets/img/shot-tailbite-3.png",
+          "alt": "Push to Mars 보스 화면 — 50층 클리어, 초록 용과 명상록 문장 카드",
+          "caption": "보스 — 10층마다 보스를 넘어요",
+          "state": "build"
         }
       ]
     },
