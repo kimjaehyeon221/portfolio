@@ -4,7 +4,8 @@
     "owner": "김재현",
     "url": "https://portfolio-eight-ruddy-no3rqznign.vercel.app",
     "pagesUrl": "https://kimjaehyeon221.github.io/portfolio",
-    "email": "upendjh@gmail.com"
+    "email": "upendjh@gmail.com",
+    "ownerEn": "Jaehyeon Kim"
   },
   "statusRank": [
     "live",
@@ -299,7 +300,59 @@
           "caption": "보스 — 10층마다 보스를 넘어요",
           "state": "build"
         }
-      ]
+      ],
+      "instagram": "push.to.mars",
+      "en": {
+        "roles": "Product planning · Game rules · Pixel art · Development",
+        "form": "Solo project",
+        "summary": "A push-up game where an unbroken set becomes floors of a tower. Climb to floor 100 — your camera counts",
+        "nowExtra": "204 tests pass, and it builds for iOS and Android. I keep fixing things.",
+        "next": "I'll add the remaining screens (the wheel and the boss scenes) and move to TestFlight.",
+        "screensNote": "Screens for the App Store, captured from the app's web build. The text inside the screenshots is still Korean; English screenshots are coming. Numbers like floor 37 and floor 50 are examples.",
+        "progressLabel": "In progress",
+        "progress": [
+          {
+            "date": "2026.12.05",
+            "text": "Fixed seven issues from a review of the web screens (wheel position, clipped fingertips and more). Type checks and 204 tests pass."
+          },
+          {
+            "date": "2026.12.04",
+            "text": "Merged the three core screens (static home · climb · result) and the first-run screen. 169 tests; iOS and Android builds succeed."
+          },
+          {
+            "date": "2026.12.03",
+            "text": "Split the 100 floors into ten zones and decided what changes on each (floor owner · wall objects · the view outside)."
+          },
+          {
+            "date": "2026.12.03",
+            "text": "Fixed every size to the 12 × √2ⁿ ladder and the 8-cell body rule, and drew the blueprint."
+          },
+          {
+            "date": "2026.11.23",
+            "text": "Started a new app by lifting only the camera rep-counting code out of my earlier push-up app."
+          }
+        ],
+        "blueprints": [
+          {
+            "alt": "Push to Mars size ladder blueprint — ten steps of 12 × √2ⁿ, mapping text and art sizes to each step",
+            "caption": "Ladder — every size is picked from 12 × √2ⁿ only. 12 · 17 · 24 · 34 · 48 · 68 · 96 · 136 · 192."
+          }
+        ],
+        "screens": [
+          {
+            "alt": "Push to Mars home screen — a knight and a phoenix standing inside the tower on floor 37, with a climb button (Korean UI)",
+            "caption": "Home — one push-up = one tower floor"
+          },
+          {
+            "alt": "Push to Mars hero screen — you became a knight, name your hero (Korean UI)",
+            "caption": "Hero — meet your own hero on floor 7"
+          },
+          {
+            "alt": "Push to Mars boss screen — floor 50 cleared, a green dragon and a quote card from Meditations (Korean UI)",
+            "caption": "Boss — beat a boss every 10 floors"
+          }
+        ]
+      }
     },
     {
       "slug": "wilty",
@@ -380,7 +433,57 @@
           "caption": "꾸미기 — 질감 · 색 · 눈 · 소품으로 내 유령을",
           "state": "build"
         }
-      ]
+      ],
+      "instagram": "spookie.app",
+      "en": {
+        "roles": "Character direction · UX design",
+        "form": "Solo project",
+        "summary": "Pick the apps to lock and a daily goal. The more you use your phone, the more your ghost squishes. Finish a timer and it comes back one step",
+        "nowExtra": "I drew four screens — home, lock, dress-up and daily goal — and six backgrounds, and built the start screen as a clickable prototype.",
+        "next": "I'll build the lock with iOS Screen Time. The first TestFlight will check whether three rules are enough.",
+        "screensNote": "These are web prototype screens (the Screen Time connection is simulated). The text inside the screenshots is still Korean; English screenshots are coming. The name ‘두부’ (Dubu) and the times shown are examples.",
+        "progressLabel": "In progress",
+        "progress": [
+          {
+            "date": "2026.12.04",
+            "text": "Drew every screen, then reviewed them against my own rules. Found five spots: no time-left on home, no unlock time on the lock screen, one empty screen, and ‘Lock’ appearing in both the tab and the segment."
+          },
+          {
+            "date": "2026.12.05",
+            "text": "Built the start screen — ‘It shrinks when you’re on your phone too long / It’s back when you wake up’ — as a prototype."
+          },
+          {
+            "date": "2026.12.05",
+            "text": "Combined 6 animals with textures into up to 48 looks, and started on dress-up with bottom edges, whiskers and 32 accessories."
+          },
+          {
+            "date": "2026.12.05",
+            "text": "Friends’ ghosts are exchanged by code with no sign-up or server, capped at 20 friends. No rankings and no pressure notifications."
+          },
+          {
+            "date": "2026.12.18",
+            "text": "Ran home, lock, history and dress-up in a web prototype and captured six screens for the App Store. The default character is a white ghost Pomeranian."
+          },
+          {
+            "date": "Next",
+            "text": "Locking apps on iOS needs Family Controls approval. I’m confirming the approval and app ID registration first."
+          }
+        ],
+        "screens": [
+          {
+            "alt": "Spookie home screen — a half-squished white ghost Pomeranian and a row of friends’ ghosts (Korean UI)",
+            "caption": "Home — it squishes the more you use your phone"
+          },
+          {
+            "alt": "Spookie lock screen — a 1-hour timer and the three lock rules: when fully squished, at night, every time you open an app (Korean UI)",
+            "caption": "Lock — finish the timer and it comes back one step"
+          },
+          {
+            "alt": "Spookie dress-up screen — six characters and two bottom-edge styles (Korean UI)",
+            "caption": "Dress up — textures, colors, eyes and accessories for your ghost"
+          }
+        ]
+      }
     },
     {
       "slug": "dotstudio",
@@ -409,5 +512,19 @@
         "alt": "도트스튜디오 — 유령 과수원과 푸시업 드워프 아이콘"
       }
     }
-  ]
+  ],
+  "statusCopyEn": {
+    "building": {
+      "heroDate": "{since} — In development",
+      "period": "{since} — In development",
+      "stage": "Building the app",
+      "now": "The app runs, and I'm putting the core screens together."
+    },
+    "design": {
+      "heroDate": "{since} — In planning & design",
+      "period": "{since} — In planning & design",
+      "stage": "Drawing the designs",
+      "now": "It's at the design stage."
+    }
+  }
 }

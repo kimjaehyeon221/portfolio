@@ -1145,3 +1145,24 @@ a.exp__row:hover .exp__arrow {
   .blueprint__cap { padding: var(--sp-3); }
   .progress__date { display: block; min-width: 0; margin: 0 0 2px; }
 }
+
+/* =========================== 언어 고르기 (D125) =========================== */
+/* 앱 상세 두 쪽만 두 언어를 함께 싣고, <html data-lang>에 맞는 쪽만 보인다. 기본은 영어. */
+html[data-lang="en"] [data-l="ko"],
+html[data-lang="ko"] [data-l="en"] { display: none !important; }
+
+.lang-toggle {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: var(--sp-1) var(--sp-3);
+  min-height: 32px;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease);
+}
+
+.lang-toggle:hover { border-color: var(--ink); }
+.lang-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

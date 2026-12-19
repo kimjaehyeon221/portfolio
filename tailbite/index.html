@@ -1,37 +1,153 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en" data-lang="en" data-title-en="Push to Mars — Jaehyeon Kim" data-title-ko="Push to Mars — 김재현">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Push to Mars — 김재현</title>
-  <meta name="description" content="쉬지 않고 이어 간 푸시업 개수가 탑의 층이 되는 운동 게임. 100층까지 오르고, 개수는 카메라가 세요." />
-  <!-- meta:tailbite:head-meta -->  <meta property="og:title" content="Push to Mars — 김재현" />
-  <meta property="og:description" content="쉬지 않고 이어 간 푸시업 개수가 그대로 탑의 층이 돼요. 100층까지 오르고, 개수는 카메라가 세요" />
+  <title>Push to Mars — Jaehyeon Kim</title>
+  <meta name="description" content="A push-up game where an unbroken set becomes floors of a tower. Climb to floor 100 — your camera counts." />
+  <!-- meta:tailbite:head-meta -->  <meta property="og:title" content="Push to Mars — Jaehyeon Kim" />
+  <meta property="og:description" content="A push-up game where an unbroken set becomes floors of a tower. Climb to floor 100 — your camera counts" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/" />
   <meta property="og:image" content="https://portfolio-eight-ruddy-no3rqznign.vercel.app/assets/img/thumb-tailbite.png" />
   <link rel="canonical" href="https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/" /><!-- /meta:tailbite:head-meta -->
+  <script src="../assets/js/lang.js?v=6d19f2"></script>
+  <script src="../assets/js/analytics.js" defer></script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=6a28a4" />
+  <link rel="stylesheet" href="../assets/css/site.css?v=8cfb46" />
 </head>
 <body>
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="site-header__brand" href="../">김재현</a>
-      <nav class="site-header__nav" aria-label="이동">
-        <a href="../#work">작업</a>
-        <a class="site-header__mail" href="mailto:upendjh@gmail.com"><span class="mail-full">upendjh@gmail.com</span><span class="mail-short">메일</span></a>
+      <a class="site-header__brand" href="../"><span data-l="en">Jaehyeon Kim</span><span data-l="ko" lang="ko">김재현</span></a>
+      <nav class="site-header__nav" aria-label="Site">
+        <a href="../#work"><span data-l="en">Work</span><span data-l="ko" lang="ko">작업</span></a>
+        <a class="site-header__mail" href="mailto:upendjh@gmail.com" data-ga="contact_open" data-ga-place="header"><span class="mail-full">upendjh@gmail.com</span><span class="mail-short"><span data-l="en">Email</span><span data-l="ko" lang="ko">메일</span></span></a>
+        <button class="lang-toggle" type="button" data-lang-toggle data-ga="lang_switch" data-ga-place="header" data-ga-label="tailbite"><span data-l="en" lang="ko" aria-label="한국어로 보기">한국어</span><span data-l="ko" lang="en" aria-label="View in English">English</span></button>
       </nav>
     </div>
   </header>
 
   <main class="container">
+    <div data-l="en" lang="en">
+    <section class="project-hero">
+      <p class="project-hero__date"><!-- meta:tailbite:en-date -->2026.11 — In development<!-- /meta:tailbite:en-date --></p>
+      <h1 class="project-hero__title">Push to Mars</h1>
+      <p class="project-hero__desc">The push-ups you do without stopping become floors of a tower. Twenty in a row puts you on floor 20, and the tower goes up to 100. Your camera does the counting.</p>
+      <p class="project-hero__meta"><!-- meta:tailbite:en-meta -->Solo project · Product planning · Game rules · Pixel art · Development<!-- /meta:tailbite:en-meta --></p>
+      <div class="link-bar"><!-- meta:tailbite:en-pills --><a class="link-pill" href="https://www.figma.com/design/QaooHq3V9AtxT7VVrAc89y" target="_blank" rel="noopener">Figma design <span class="link-pill__arrow" aria-hidden="true">↗</span></a><a class="link-pill" href="https://www.instagram.com/push.to.mars/" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="detail" data-ga-label="instagram_tailbite">Instagram @push.to.mars <span class="link-pill__arrow" aria-hidden="true">↗</span></a><!-- /meta:tailbite:en-pills --></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__label">Summary</h2>
+      <div class="tech-meta">
+        <div class="tech-meta__row"><span class="tech-meta__label">Period</span><span class="tech-meta__val"><!-- meta:tailbite:en-period -->2026.11 — In development<!-- /meta:tailbite:en-period --></span></div>
+        <div class="tech-meta__row"><span class="tech-meta__label">Stage</span><span class="tech-meta__val"><!-- meta:tailbite:en-stage -->Building the app<!-- /meta:tailbite:en-stage --></span></div>
+        <div class="tech-meta__row"><span class="tech-meta__label">Team</span><span class="tech-meta__val">Solo project</span></div>
+        <div class="tech-meta__row"><span class="tech-meta__label">Tech</span><span class="tech-meta__val">Expo (React Native) · On-device pose detection · 16-bit pixel art</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__label">Why I made it</h2>
+      <p class="section__lead">When you do 100 push-ups, you split them up: 20, then 15, then 12. The total of 47 gets recorded, but how many you managed in one go does not. That bothered me.</p>
+      <p class="section__lead" style="margin-top:16px">Rest too long between sets and the next set drops sharply. So a floor is defined as push-ups done without stopping.</p>
+      <p class="section__lead" style="margin-top:16px">Before building, I walked through every screen from start to finish and listed 21 gaps in a table. Things like “Floor 0 cleared” showing up when you can’t do a single push-up, or the set-confirmation screen and the result screen being separate. I fixed most of them on the spot.</p>
+      <p class="quote-block">The app can’t tell knee push-ups apart yet. So the screen never says “it ends when your knees touch.” I chose not to promise in words what the app can’t do, and 100-floor records are checked by video.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section__label">Decisions</h2>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <span class="flow-step__num">Order</span>
+          <span class="flow-step__title">Rules before art</span>
+          <span class="flow-step__desc">I set the tower floors, the mid-boss and the reward table before drawing anything. A pretty screen isn’t a game if the rules wobble.</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__num">Rule</span>
+          <span class="flow-step__title">One set, one climb</span>
+          <span class="flow-step__desc">Twenty in a row puts you on floor 20. The set ends when you hold your arms straight for 10 seconds, and every 10 floors the mid-boss, Ouroboros, passes by.</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__num">Scale</span>
+          <span class="flow-step__title">Sizes are measured</span>
+          <span class="flow-step__desc">Every size comes from one ladder, 12 × √2ⁿ: 12 · 17 · 24 · 34 · 48 · 68 · 96 · 136 · 192. Each character’s height is split into 8 cells to place the eyes, waist and feet, and the art is never scaled up — one cell is 1pt.</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__num">Left out</span>
+          <span class="flow-step__title">Tickets and random draws</span>
+          <span class="flow-step__desc">All 100 floors are free. The only income is a single ₩990 purchase that lets you pick your hero and pet. No random draws and no entry tickets after floor 10. The screen shows only two numbers, floor and total count, so I removed levels too.</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__num">Cut</span>
+          <span class="flow-step__title">Fewer words on screen</span>
+          <span class="flow-step__desc">Each screen keeps at most five blocks of text. I removed today’s count and the next boss from home, the guide sentences, and the advice panel on the result screen. The art and the numbers do the explaining.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__label">Blueprint</h2>
+      <p class="section__lead">This is the blueprint I measured out before drawing. Once the size ladder and the 8-cell body are fixed in a document, the art stops drifting.</p>
+      <div class="blueprints"><!-- meta:tailbite:en-blueprints -->        <figure class="blueprint">
+          <img src="../assets/img/tailbite-blueprint-scale.png?v=4c093f" alt="Push to Mars size ladder blueprint — ten steps of 12 × √2ⁿ, mapping text and art sizes to each step" loading="lazy" />
+          <figcaption class="blueprint__cap">Ladder — every size is picked from 12 × √2ⁿ only. 12 · 17 · 24 · 34 · 48 · 68 · 96 · 136 · 192.</figcaption>
+        </figure><!-- /meta:tailbite:en-blueprints --></div>
+      <p class="table-note">From the design document (BLUEPRINT) in the Push to Mars repository.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section__label">Screens</h2>
+      <div class="screens"><!-- meta:tailbite:en-screens -->        <figure class="screen">
+          <div class="screen__frame"><img src="../assets/img/shot-tailbite-1.png?v=72cd17" alt="Push to Mars home screen — a knight and a phoenix standing inside the tower on floor 37, with a climb button (Korean UI)" loading="lazy" /></div>
+          <figcaption class="screen__cap">Home — one push-up = one tower floor</figcaption>
+        </figure>
+
+        <figure class="screen">
+          <div class="screen__frame"><img src="../assets/img/shot-tailbite-2.png?v=950fc8" alt="Push to Mars hero screen — you became a knight, name your hero (Korean UI)" loading="lazy" /></div>
+          <figcaption class="screen__cap">Hero — meet your own hero on floor 7</figcaption>
+        </figure>
+
+        <figure class="screen">
+          <div class="screen__frame"><img src="../assets/img/shot-tailbite-3.png?v=ba01fd" alt="Push to Mars boss screen — floor 50 cleared, a green dragon and a quote card from Meditations (Korean UI)" loading="lazy" /></div>
+          <figcaption class="screen__cap">Boss — beat a boss every 10 floors</figcaption>
+        </figure><!-- /meta:tailbite:en-screens --></div>
+      <p class="table-note"><!-- meta:tailbite:en-screens-note -->Screens for the App Store, captured from the app's web build. The text inside the screenshots is still Korean; English screenshots are coming. Numbers like floor 37 and floor 50 are examples.<!-- /meta:tailbite:en-screens-note --></p>
+    </section>
+
+    <section class="section">
+      <h2 class="section__label">Now</h2>
+      <div class="tech-meta">
+        <div class="tech-meta__row"><span class="tech-meta__label">Latest</span><span class="tech-meta__val"><!-- meta:tailbite:en-now -->The app runs, and I'm putting the core screens together. 204 tests pass, and it builds for iOS and Android. I keep fixing things.<!-- /meta:tailbite:en-now --></span></div>
+        <div class="tech-meta__row"><span class="tech-meta__label">Next</span><span class="tech-meta__val"><!-- meta:tailbite:en-next -->I'll add the remaining screens (the wheel and the boss scenes) and move to TestFlight.<!-- /meta:tailbite:en-next --></span></div>
+        <div class="tech-meta__row"><span class="tech-meta__label">Learned</span><span class="tech-meta__val">Locking down the tables before making more pixel art turned out to be faster.</span></div>
+      </div>
+      <!-- meta:tailbite:en-progress --><div class="progress">
+          <p class="progress__label">In progress</p>
+          <ul class="progress__list">
+          <li><span class="progress__date">2026.12.05</span> Fixed seven issues from a review of the web screens (wheel position, clipped fingertips and more). Type checks and 204 tests pass.</li>
+          <li><span class="progress__date">2026.12.04</span> Merged the three core screens (static home · climb · result) and the first-run screen. 169 tests; iOS and Android builds succeed.</li>
+          <li><span class="progress__date">2026.12.03</span> Split the 100 floors into ten zones and decided what changes on each (floor owner · wall objects · the view outside).</li>
+          <li><span class="progress__date">2026.12.03</span> Fixed every size to the 12 × √2ⁿ ladder and the 8-cell body rule, and drew the blueprint.</li>
+          <li><span class="progress__date">2026.11.23</span> Started a new app by lifting only the camera rep-counting code out of my earlier push-up app.</li>
+          </ul>
+        </div><!-- /meta:tailbite:en-progress -->
+    </section>
+
+    <nav class="page-nav" aria-label="Other projects">
+      <a class="page-nav__link" href="../">← All work (Korean)</a>
+      <a class="page-nav__link" href="../wilty/">Next · Spookie →</a>
+    </nav>
+    </div>
+
+    <div data-l="ko" lang="ko">
     <section class="project-hero">
       <p class="project-hero__date"><!-- meta:tailbite:date -->2026.11 — 개발 중<!-- /meta:tailbite:date --></p>
       <h1 class="project-hero__title">Push to Mars</h1>
       <p class="project-hero__desc">쉬지 않고 이어 간 푸시업 개수가 그대로 탑의 층이 돼요. 20개를 이어서 하면 20층이고, 100층까지 올라가요. 개수는 카메라가 세요.</p>
       <p class="project-hero__meta"><!-- meta:tailbite:meta -->개인 (1인) · 기획 · 게임 규칙 설계 · 픽셀 아트 · 개발<!-- /meta:tailbite:meta --></p>
-      <div class="link-bar"><!-- meta:tailbite:pills --><a class="link-pill" href="https://www.figma.com/design/QaooHq3V9AtxT7VVrAc89y" target="_blank" rel="noopener">Figma 시안 <span class="link-pill__arrow" aria-hidden="true">↗</span></a><!-- /meta:tailbite:pills --></div>
+      <div class="link-bar"><!-- meta:tailbite:pills --><a class="link-pill" href="https://www.figma.com/design/QaooHq3V9AtxT7VVrAc89y" target="_blank" rel="noopener">Figma 시안 <span class="link-pill__arrow" aria-hidden="true">↗</span></a><a class="link-pill" href="https://www.instagram.com/push.to.mars/" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="detail" data-ga-label="instagram_tailbite">Instagram @push.to.mars <span class="link-pill__arrow" aria-hidden="true">↗</span></a><!-- /meta:tailbite:pills --></div>
     </section>
 
     <section class="section">
@@ -135,12 +251,13 @@
       <a class="page-nav__link" href="../pushup-dwarf/">← 이전 · 푸시업 드워프</a>
       <a class="page-nav__link" href="../wilty/">다음 · Spookie →</a>
     </nav>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <span>© 2026 김재현</span>
-      <span><a href="../">작업 목록</a> · <a href="mailto:upendjh@gmail.com">upendjh@gmail.com</a></span>
+      <span>© 2026 <span data-l="en">Jaehyeon Kim</span><span data-l="ko" lang="ko">김재현</span></span>
+      <span><a href="../"><span data-l="en">All work</span><span data-l="ko" lang="ko">작업 목록</span></a> · <a href="mailto:upendjh@gmail.com">upendjh@gmail.com</a></span>
     </div>
   </footer>
 </body>

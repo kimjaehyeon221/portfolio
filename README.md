@@ -94,3 +94,9 @@ python3 tools/verify.py             # 링크 200 · 파일 · 금지 문구 · �
 python3 -m http.server 8000
 # http://localhost:8000
 ```
+
+## 언어 (D125)
+
+- 홈과 나머지 페이지는 한국어다. 앱 상세 두 쪽(`/tailbite/` · `/wilty/`)만 영어가 기본이고, 머리말의 버튼으로 한국어 · 영어를 바꾼다.
+- 한국어로 열리는 경우: 주소에 `?lang=ko`, 같은 탭에서 이미 한국어를 고름, 같은 사이트의 한국어 페이지(홈)에서 넘어옴. 인스타용 짧은 주소 `/mars` · `/spookie`는 항상 영어로 넘긴다. 규칙은 `assets/js/lang.js`.
+- 영어로 바뀌는 값(상태 · 캡션 · 진행 기록)은 `projects.json`의 `en`과 `statusCopyEn`에 있고, `sync_meta.py`가 `en-*` 마커를 채운다. 본문 문단은 페이지 안 `<div data-l="en">`에 직접 쓴다. 한국어 문단을 고치면 영어 문단도 같이 고친다.

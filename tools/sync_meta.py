@@ -42,9 +42,11 @@ def fmt(project: dict, template: str | None) -> str:
     return template.format(**{k: ("" if v is None else v) for k, v in project.items()})
 
 
-def status_copy(project: dict) -> dict:
+def status_copy(project: dict, lang: str = "ko") -> dict:
     table = DATA_JSON["statusCopy"]
     copy = dict(table.get(project["status"], {}))
+    if lang == "en":
+        copy.update(DATA_JSON.get("statusCopyEn", {}).get(project["status"], {}))
     copy.setdefault("dot", False)
     return copy
 
@@ -178,7 +180,21 @@ def render_experience() -> str:
     return software_space("\n".join(rows))
 
 
-def render_pills(p: dict, prefix: str = "../") -> str:
+def localized(p: dict, lang: str) -> dict:
+    """영어판이 있는 앱(`en` 키)은 영어 값을 덮어쓴 사본을 돌려준다.
+
+    화면 · 도면은 그림 파일(src)은 그대로 두고 대체글 · 캡션만 바꾼다.
+    """
+    if lang != "en" or "en" not in p:
+        return p
+    q = {**p, **{k: v for k, v in p["en"].items() if k not in ("screens", "blueprints")}}
+    for key in ("screens", "blueprints"):
+        if key in p["en"]:
+            q[key] = [{**base, **over} for base, over in zip(p.get(key, []), p["en"][key])]
+    return q
+
+
+def render_pills(p: dict, prefix: str = "../", lang: str = "ko") -> str:
     copy = status_copy(p)
     pills = []
     if p.get("storeUrl"):
@@ -193,7 +209,13 @@ def render_pills(p: dict, prefix: str = "../") -> str:
         )
     if p.get("figmaUrl"):
         pills.append(
-            f'<a class="link-pill" href="{p["figmaUrl"]}" target="_blank" rel="noopener">Figma 시안 <span class="link-pill__arrow" aria-hidden="true">↗</span></a>'
+            f'<a class="link-pill" href="{p["figmaUrl"]}" target="_blank" rel="noopener">{"Figma design" if lang == "en" else "Figma 시안"} <span class="link-pill__arrow" aria-hidden="true">↗</span></a>'
+        )
+    if p.get("instagram"):
+        # 사이트 → 그 앱의 인스타 계정(D123). 클릭은 channel_open으로 잰다.
+        handle = p["instagram"]
+        pills.append(
+            f'<a class="link-pill" href="https://www.instagram.com/{handle}/" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="detail" data-ga-label="instagram_{p["slug"]}">Instagram @{handle} <span class="link-pill__arrow" aria-hidden="true">↗</span></a>'
         )
     return "".join(pills)
 
@@ -243,14 +265,15 @@ def render_blueprints(p: dict, prefix: str = "../") -> str:
     return software_space("\n".join(figures))
 
 
-def detail_values(p: dict) -> dict:
-    copy = status_copy(p)
+def detail_values(p: dict, lang: str = "ko") -> dict:
+    copy = status_copy(p, lang)
+    p = localized(p, lang)
     values = {
         "date": fmt(p, copy.get("heroDate")),
         "meta": f"{p['form']}"
         + (f" · v{p['version']}" if p.get("version") else "")
         + f" · {p['roles']}",
-        "pills": render_pills(p),
+        "pills": render_pills(p, lang=lang),
         "period": fmt(p, copy.get("period")),
         "stage": fmt(p, copy.get("stage")),
         "now": fmt(p, copy.get("now")) + (f" {p['nowExtra']}" if p.get("nowExtra") else ""),
@@ -261,12 +284,20 @@ def detail_values(p: dict) -> dict:
         "blueprints": render_blueprints(p),
         "head-meta": render_head_meta(p),
     }
-    return {k: v.strip("\n") for k, v in values.items()}
+    if lang == "en":
+        values.pop("head-meta")
+        return {f"en-{k}": v.strip("\n") for k, v in values.items()}
+    out = {k: v.strip("\n") for k, v in values.items()}
+    if "en" in p:
+        # 영어가 기본인 페이지(D125): 공유 미리보기(og)는 영어, 본문은 두 언어를 모두 채운다.
+        out["head-meta"] = render_head_meta(localized(p, "en"), owner=DATA_JSON["site"].get("ownerEn")).strip("\n")
+        out.update(detail_values(p, "en"))
+    return out
 
 
-def render_head_meta(p: dict) -> str:
+def render_head_meta(p: dict, owner: str | None = None) -> str:
     url = f"{DATA_JSON['site']['url']}/{p['slug']}/"
-    title = f"{p['name']} — {DATA_JSON['site']['owner']}"
+    title = f"{p['name']} — {owner or DATA_JSON['site']['owner']}"
     desc = p["summary"].replace('"', "'")
     image = DATA_JSON["site"]["url"] + "/" + p["thumb"]["src"]
     return software_space(

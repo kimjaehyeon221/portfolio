@@ -113,6 +113,21 @@ def main() -> int:
             if p.get("figmaUrl"):
                 check(p["figmaUrl"] in body, f"{p['slug']}: Figma 링크 있음")
 
+    # 영어가 기본인 앱 상세(D125) — 두 언어 본문 · 언어 버튼 · 그 앱의 인스타 링크(D123)
+    for p in projects:
+        if "en" not in p:
+            continue
+        body = read(ROOT / p["slug"] / "index.html")
+        check('<html lang="en" data-lang="en"' in body, f"{p['slug']}: 기본 언어가 영어")
+        check('<div data-l="en" lang="en">' in body and '<div data-l="ko" lang="ko">' in body, f"{p['slug']}: 영어 · 한국어 본문이 둘 다 있음")
+        check("data-lang-toggle" in body and "assets/js/lang.js" in body, f"{p['slug']}: 언어 버튼과 스크립트 있음")
+        check(p["en"]["summary"] in body.split("</head>")[0], f"{p['slug']}: 공유 미리보기(og) 설명이 영어")
+        check(len(p["en"].get("screens", [])) == len(p.get("screens", [])), f"{p['slug']}: 영어 화면 캡션 수가 화면 수와 같음")
+        check(len(p["en"].get("progress", [])) == len(p.get("progress", [])), f"{p['slug']}: 영어 진행 기록 수가 한국어와 같음")
+        if p.get("instagram"):
+            check(body.count(f'https://www.instagram.com/{p["instagram"]}/') == 2, f"{p['slug']}: 인스타 @{p['instagram']} 링크가 두 언어에 있음")
+    check('html[data-lang="en"] [data-l="ko"]' in read(ROOT / "assets" / "css" / "site.css"), "언어에 맞는 쪽만 보이는 규칙 있음")
+
     # 홈 구조
     home = read(ROOT / "index.html")
     rank = {s: i for i, s in enumerate(data["statusRank"])}
