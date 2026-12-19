@@ -96,7 +96,7 @@ def main() -> int:
         for phrase in data.get("forbiddenPhrases", []):
             check(phrase not in stripped, f"{page}: 금지 문구 없음 '{phrase}'")
         check("단국대" not in body, f"{page}: 단국대 스펙 없음")
-        for name in ("교육 회사", "work", "교육 회사"):
+        for name in ("\uc81c\uc774\uc9c0\uc5d0\ub4c0", "\x6a\x67-edu", "JG\uc5d0\ub4c0"):  # 근무처 이름(유니코드로 적음)
             check(name not in body, f"{page}: 근무처 이름 없음 '{name}' (D108)")
         check("<title>" in body and 'name="description"' in body, f"{page}: title·description 있음")
 
