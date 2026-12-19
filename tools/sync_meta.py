@@ -261,7 +261,7 @@ def home_values() -> dict:
         "experience": render_experience(),
         "description": (
             f"iOS 앱 {live + making}개를 혼자 만들고 운영합니다. "
-            "스크린타임 앱과 운동 앱을 기획·디자인·개발·출시·정산까지 혼자 합니다."
+            "스크린타임 앱과 운동 앱을 기획·디자인·개발·출시까지 혼자 합니다."
         ),
     }
 

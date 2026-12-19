@@ -205,7 +205,7 @@
     },
     {
       "slug": "tailbite",
-      "name": "Tailbite",
+      "name": "Push to Mars",
       "kind": "app",
       "status": "building",
       "since": "2026.11",
@@ -247,7 +247,7 @@
       ],
       "cast": {
         "src": "assets/img/cast-tailbite.png",
-        "alt": "Tailbite의 픽셀 궁수 — 활과 화살을 든 2등신 캐릭터",
+        "alt": "Push to Mars의 픽셀 궁수 — 활과 화살을 든 2등신 캐릭터",
         "line": "이어 간 개수가 층이 돼요",
         "width": 295,
         "height": 410,
@@ -255,32 +255,32 @@
       },
       "thumb": {
         "src": "assets/img/thumb-tailbite.png",
-        "alt": "Tailbite 디자인 시안 — 무한의 탑 홈 화면과 23층 대장간 등반 화면",
+        "alt": "Push to Mars 디자인 시안 — 무한의 탑 홈 화면과 23층 대장간 등반 화면",
         "width": 1600,
         "height": 1000
       },
       "blueprints": [
         {
           "src": "assets/img/tailbite-blueprint-scale.png",
-          "alt": "Tailbite 사다리 도면 — 12 × √2ⁿ 열 칸, 글자·그림 크기를 칸마다 대응시킨 표",
+          "alt": "Push to Mars 사다리 도면 — 12 × √2ⁿ 열 칸, 글자·그림 크기를 칸마다 대응시킨 표",
           "caption": "사다리 — 모든 크기를 12 × √2ⁿ에서만 골라요. 12 · 17 · 24 · 34 · 48 · 68 · 96 · 136 · 192."
         },
         {
           "src": "assets/img/tailbite-blueprint-body.png",
-          "alt": "Tailbite 몸틀 도면 — 키를 8칸으로 나눠 눈·허리·발 위치를 잰 회색 몸틀과 궁수",
+          "alt": "Push to Mars 몸틀 도면 — 키를 8칸으로 나눠 눈·허리·발 위치를 잰 회색 몸틀과 궁수",
           "caption": "몸틀 — 키를 8칸으로 나눠 눈·허리·발 위치를 쟀어요. 그림이 흔들리면 이 선에 대고 다시 그려요."
         }
       ],
       "screens": [
         {
           "src": "assets/img/shot-tailbite-1.png",
-          "alt": "Tailbite 시안 — 탑 홈 화면, 최고 기록과 오늘 목표",
+          "alt": "Push to Mars 시안 — 탑 홈 화면, 최고 기록과 오늘 목표",
           "caption": "홈 — 오늘 몇 층까지 갈지",
           "state": "design"
         },
         {
           "src": "assets/img/shot-tailbite-2.png",
-          "alt": "Tailbite 시안 — 23층 대장간 등반 화면, 12/20 카운트",
+          "alt": "Push to Mars 시안 — 23층 대장간 등반 화면, 12/20 카운트",
           "caption": "등반 — 23층, 대장간 구간",
           "state": "design"
         }
@@ -288,7 +288,7 @@
     },
     {
       "slug": "wilty",
-      "name": "Wilty",
+      "name": "CUboo",
       "kind": "app",
       "status": "design",
       "since": "2026.12",
@@ -330,7 +330,7 @@
       ],
       "cast": {
         "src": "assets/img/cast-wilty.png",
-        "alt": "Wilty의 유령 강아지 숨구 — 흰색 유령 모양 강아지",
+        "alt": "CUboo의 유령 강아지 숨구 — 흰색 유령 모양 강아지",
         "line": "폰을 덜 쓰면 다시 서요",
         "width": 276,
         "height": 288,
@@ -338,20 +338,20 @@
       },
       "thumb": {
         "src": "assets/img/thumb-wilty.png",
-        "alt": "Wilty 시안 — 유령 강아지 숨구가 있는 홈 화면과 잠금 설정 화면",
+        "alt": "CUboo 시안 — 유령 강아지 숨구가 있는 홈 화면과 잠금 설정 화면",
         "width": 1600,
         "height": 1000
       },
       "screens": [
         {
           "src": "assets/img/shot-wilty-1.png",
-          "alt": "Wilty 시안 — 유령 강아지 숨구가 있는 기록 화면",
+          "alt": "CUboo 시안 — 유령 강아지 숨구가 있는 기록 화면",
           "caption": "홈 — 목표를 지킨 날, 숨구가 서 있어요",
           "state": "design"
         },
         {
           "src": "assets/img/shot-wilty-2.png",
-          "alt": "Wilty 시안 — 잠금 설정 화면, 세 가지 규칙",
+          "alt": "CUboo 시안 — 잠금 설정 화면, 세 가지 규칙",
           "caption": "잠금 — 규칙은 세 개만",
           "state": "design"
         }
@@ -368,11 +368,11 @@
       "figmaUrl": null,
       "tech": null,
       "roles": "사업 설립 · 앱 유료화 · 브랜드 운영",
-      "summary": "앱을 유료로 팔려면 사업자가 있어야 해서 직접 차린 1인 개발 스튜디오예요. 결제와 세금계산서, 정산이 모두 여기서 나와요",
-      "heroDesc": "앱을 유료로 팔려면 사업자가 있어야 해서 직접 차렸어요. 사업자등록, 판매 계약, 세금계산서, 정산이 모두 여기서 나가요.",
+      "summary": "앱을 유료로 팔려면 사업자가 있어야 해서 직접 차린 1인 개발 스튜디오예요. 결제와 세금계산서가 모두 여기서 나와요",
+      "heroDesc": "앱을 유료로 팔려면 사업자가 있어야 해서 직접 차렸어요. 사업자등록, 판매 계약, 세금계산서가 모두 여기서 나가요.",
       "form": "1인 사업자",
       "periodRole": "도트스튜디오 · 1인 사업자",
-      "expDesc": "앱을 유료로 팔려면 사업자가 있어야 해서 직접 차렸어요. 두 앱의 결제와 세금계산서, 정산이 모두 여기서 나와요.",
+      "expDesc": "앱을 유료로 팔려면 사업자가 있어야 해서 직접 차렸어요. 두 앱의 결제와 세금계산서가 모두 여기서 나와요.",
       "thumb": {
         "src": "assets/img/thumb-dotstudio.png",
         "alt": "도트스튜디오 — 앱 두 종의 아이콘",

@@ -11,8 +11,8 @@
 index.html                 메인 — 히어로(앱 캐릭터 4마리) + 작업 + 소개 + 경력 + 연락
 ghost-orchard/index.html   유령 과수원 (출시)
 pushup-dwarf/index.html    푸시업 드워프 (출시)
-tailbite/index.html        Tailbite (개발 중 · 계속 업데이트)
-wilty/index.html           Wilty (기획·디자인 중 · 계속 업데이트)
+tailbite/index.html        Push to Mars (개발 중 · 계속 업데이트)
+wilty/index.html           CUboo (기획·디자인 중 · 계속 업데이트)
 dotstudio/index.html       도트스튜디오 (1인 사업자)
 work/index.html          교육 회사 (재직)
 hundred-tower/index.html   예전 주소 → tailbite 로 이동
@@ -41,7 +41,7 @@ python3 tools/sync_meta.py --check  # 바뀔 것이 있으면 1 (배포 전 확�
 python3 tools/verify.py             # 링크 200 · 파일 · 금지 문구 · 동기화 전부 검사
 ```
 
-### Tailbite · Wilty — 계속 바뀌는 두 앱
+### Push to Mars · CUboo — 계속 바뀌는 두 앱
 
 이 둘은 버전·화면·출시 상태가 계속 움직인다. 그래서 바뀌는 값은 전부 JSON에 있고, 페이지에는 마커로 감싼 자리만 있다.
 
@@ -87,7 +87,7 @@ python3 tools/verify.py             # 링크 200 · 파일 · 금지 문구 · �
 
 - [ ] GA4 측정 ID 발급 → 각 페이지 `<head>`에 gtag 스니펫 추가 (analytics.js는 준비됨)
 - [ ] 프로젝트용 인스타그램 계정 개설 → 앱 페이지 '채널' 한 줄 (빈 자리는 만들지 않음)
-- [ ] Tailbite TestFlight 진입 시 `status: beta`, 출시 시 `live`로 JSON만 고치기
+- [ ] Push to Mars TestFlight 진입 시 `status: beta`, 출시 시 `live`로 JSON만 고치기
 
 ## 로컬에서 보기
 
