@@ -14,7 +14,6 @@ pushup-dwarf/index.html    푸시업 드워프 (출시)
 tailbite/index.html        Push to Mars (개발 중 · 계속 업데이트)
 wilty/index.html           Spookie (기획·디자인 중 · 계속 업데이트)
 dotstudio/index.html       도트스튜디오 (1인 사업자)
-work/index.html          교육 회사 (재직)
 hundred-tower/index.html   예전 주소 → tailbite 로 이동
 
 assets/data/projects.json  앱·경력의 유일한 데이터 원천
@@ -71,7 +70,7 @@ python3 tools/verify.py             # 링크 200 · 파일 · 금지 문구 · �
 
 - 폰트는 Pretendard 하나, 숫자·메타만 시스템 모노.
 - 섹션은 4개(작업·소개·경력·연락)이고 내비 항목과 1:1로 맞춘다.
-- 작업 섹션에는 앱만 둔다. 회사·사업(도트스튜디오·교육 회사)은 `경력`에 두고 상세로 링크한다.
+- 작업 섹션에는 앱만 둔다. 사업(도트스튜디오)은 `경력`에 두고 상세로 링크한다. 근무처는 이름 · 업무를 싣지 않고 `career`에 한 줄만 둔다(상세 페이지 없음).
 - 목록 순서는 상태 순서(출시 → 시험 → 개발 → 디자인)다. JSON이 정하고 코드가 정렬한다.
 - 액센트는 '지금 쓸 수 있는 것' 점과 링크 호버에만. 의미 없는 강조는 쓰지 않는다.
 - 콘텐츠 노출을 JS에 맡기지 않는다. 스크롤 등장 애니메이션 없음.

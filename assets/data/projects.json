@@ -98,6 +98,13 @@
       "stage": "다음에 만들 것"
     }
   ],
+  "career": [
+    {
+      "since": "2026",
+      "role": "교육 회사 · 재직",
+      "desc": "업무 내용은 공개하지 않아요."
+    }
+  ],
   "projects": [
     {
       "slug": "ghost-orchard",
@@ -385,12 +392,12 @@
       "storeUrl": null,
       "figmaUrl": null,
       "tech": null,
-      "roles": "사업 설립 · 앱 유료화 · 브랜드 운영",
-      "summary": "앱을 유료로 팔려면 사업자가 있어야 해서 직접 차린 1인 개발 스튜디오예요. 결제와 세금계산서가 모두 여기서 나와요",
-      "heroDesc": "앱을 유료로 팔려면 사업자가 있어야 해서 직접 차렸어요. 사업자등록, 판매 계약, 세금계산서가 모두 여기서 나가요.",
+      "roles": "사업 설립 · 브랜드 운영",
+      "summary": "앱을 유료로 팔려고 직접 차린 1인 스튜디오예요. 1월 출시를 목표로 운동 · 디지털 디톡스 앱을 만들고 있어요",
+      "heroDesc": "앱을 유료로 팔려고 직접 차렸어요. 지금은 1월 출시를 목표로 운동 앱 Push to Mars와 디지털 디톡스 앱 Spookie를 만들고 있어요.",
       "form": "1인 사업자",
       "periodRole": "도트스튜디오 · 1인 사업자",
-      "expDesc": "앱을 유료로 팔려면 사업자가 있어야 해서 직접 차렸어요. 두 앱의 결제와 세금계산서가 모두 여기서 나와요.",
+      "expDesc": "앱을 유료로 팔려고 직접 차렸어요. 1월 출시를 목표로 운동 · 디지털 디톡스 앱을 만들고 있어요.",
       "thumb": {
         "src": "assets/img/thumb-dotstudio.png",
         "alt": "도트스튜디오 — 앱 두 종의 아이콘",
@@ -400,33 +407,6 @@
       "heroImage": {
         "src": "assets/img/hero-dotstudio.png",
         "alt": "도트스튜디오 — 유령 과수원과 푸시업 드워프 아이콘"
-      }
-    },
-    {
-      "slug": "work",
-      "name": "교육 회사",
-      "kind": "work",
-      "status": "working",
-      "since": "2026",
-      "version": null,
-      "storeUrl": null,
-      "figmaUrl": null,
-      "tech": null,
-      "roles": "AI 프로덕트 기획 · 콘텐츠 자동화",
-      "summary": "교육 콘텐츠 회사에서 AI 제품을 기획해요. 콘텐츠 만들기와 검수를 자동화했고, 잘 됐는지는 직접 보고 고쳐요",
-      "heroDesc": "교육 콘텐츠 회사에서 AI 제품을 기획해요. 콘텐츠 만들기와 검수를 자동화했고, 만든 기능이 매일 쓰이는지는 직접 보고 고쳐요.",
-      "form": "실무",
-      "periodRole": "교육 회사 · AI 프로덕트 기획",
-      "expDesc": "교육 콘텐츠 회사에서 AI 제품을 기획해요. 콘텐츠 만들기와 검수를 자동화했고, 잘 됐는지는 직접 보고 고쳐요.",
-      "thumb": {
-        "src": "assets/img/thumb-work.png",
-        "alt": "교육 회사 — 기획, 프롬프트, 자동화, 검수로 이어지는 업무 흐름",
-        "width": 1600,
-        "height": 1000
-      },
-      "heroImage": {
-        "src": "assets/img/hero-work.png",
-        "alt": "교육 회사 — 기획, 프롬프트 설계, 자동화 구축, 검수·운영으로 이어지는 업무 흐름"
       }
     }
   ]

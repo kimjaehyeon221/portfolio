@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "assets" / "data" / "projects.json"
-PAGES = ["index.html"] + [f"{p}/index.html" for p in ["tailbite", "wilty", "ghost-orchard", "pushup-dwarf", "dotstudio", "work"]]
+PAGES = ["index.html"] + [f"{p}/index.html" for p in ["tailbite", "wilty", "ghost-orchard", "pushup-dwarf", "dotstudio"]]
 
 results: list[tuple[bool, str]] = []
 
@@ -96,6 +96,8 @@ def main() -> int:
         for phrase in data.get("forbiddenPhrases", []):
             check(phrase not in stripped, f"{page}: 금지 문구 없음 '{phrase}'")
         check("단국대" not in body, f"{page}: 단국대 스펙 없음")
+        for name in ("교육 회사", "work", "교육 회사"):
+            check(name not in body, f"{page}: 근무처 이름 없음 '{name}' (D108)")
         check("<title>" in body and 'name="description"' in body, f"{page}: title·description 있음")
 
     # 상세 페이지 메타

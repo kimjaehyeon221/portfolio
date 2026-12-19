@@ -163,6 +163,18 @@ def render_experience() -> str:
           <span class="exp__arrow" aria-hidden="true">→</span>
         </a>"""
         )
+    # 상세 페이지 없는 경력(회사 이름 · 업무 비공개, D108)
+    for c in DATA_JSON.get("career", []):
+        rows.append(
+            f"""
+        <div class="exp__row">
+          <span class="exp__date">{html.escape(c['since'])} —</span>
+          <div>
+            <h2 class="exp__title">{html.escape(c['role'])}</h2>
+            <p class="exp__desc">{html.escape(c['desc'])}</p>
+          </div>
+        </div>"""
+        )
     return software_space("\n".join(rows))
 
 
