@@ -131,6 +131,23 @@ def render_hero_cast() -> str:
     return software_space("\n".join(items))
 
 
+def render_game_list() -> str:
+    """게임 칸(D115). 페이지 · 그림이 아직 없어 링크 없는 한 줄로만 둔다."""
+    rows = []
+    for g in DATA_JSON.get("games", []):
+        rows.append(
+            f"""
+        <div class="exp__row">
+          <span class="exp__date">{html.escape(g['stage'])}</span>
+          <div>
+            <h2 class="exp__title">{html.escape(g['name'])}</h2>
+            <p class="exp__desc">{html.escape(g['platform'])} 게임</p>
+          </div>
+        </div>"""
+        )
+    return software_space("\n".join(rows))
+
+
 def render_experience() -> str:
     rows = []
     for p in non_apps():
@@ -259,6 +276,7 @@ def home_values() -> dict:
         "work-list": render_work_list(),
         "hero-cast": render_hero_cast(),
         "experience": render_experience(),
+        "game-list": render_game_list(),
         "description": (
             f"iOS 앱 {live + making}개를 혼자 만들고 운영합니다. "
             "스크린타임 앱과 운동 앱을 기획·디자인·개발·출시까지 혼자 합니다."

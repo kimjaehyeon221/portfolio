@@ -91,6 +91,13 @@
   "allowedPolicyPhrases": [
     "설치 수와 매출은 공개하지 않아요"
   ],
+  "games": [
+    {
+      "name": "앵무새 똥 치우기",
+      "platform": "Roblox",
+      "stage": "다음에 만들 것"
+    }
+  ],
   "projects": [
     {
       "slug": "ghost-orchard",
