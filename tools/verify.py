@@ -123,6 +123,9 @@ def main() -> int:
         check("data-lang-toggle" in body and "assets/js/lang.js" in body, f"{p['slug']}: 언어 버튼과 스크립트 있음")
         check(p["en"]["summary"] in body.split("</head>")[0], f"{p['slug']}: 공유 미리보기(og) 설명이 영어")
         check(len(p["en"].get("screens", [])) == len(p.get("screens", [])), f"{p['slug']}: 영어 화면 캡션 수가 화면 수와 같음")
+        for s in p["en"].get("screens", []):
+            if s.get("src"):
+                check((ROOT / s["src"]).is_file(), f"{p['slug']}: 영어 화면 파일 있음 {s['src']}")
         check(len(p["en"].get("progress", [])) == len(p.get("progress", [])), f"{p['slug']}: 영어 진행 기록 수가 한국어와 같음")
         if p.get("instagram"):
             check(body.count(f'https://www.instagram.com/{p["instagram"]}/') == 2, f"{p['slug']}: 인스타 @{p['instagram']} 링크가 두 언어에 있음")

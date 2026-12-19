@@ -308,7 +308,7 @@
         "summary": "A push-up game where an unbroken set becomes floors of a tower. Climb to floor 100 — your camera counts",
         "nowExtra": "204 tests pass, and it builds for iOS and Android. I keep fixing things.",
         "next": "I'll add the remaining screens (the wheel and the boss scenes) and move to TestFlight.",
-        "screensNote": "Screens for the App Store, captured from the app's web build. The text inside the screenshots is still Korean; English screenshots are coming. Numbers like floor 37 and floor 50 are examples.",
+        "screensNote": "Screens for the App Store, captured from the app's web build. Numbers like floor 37 and floor 50 are examples.",
         "progressLabel": "In progress",
         "progress": [
           {
@@ -340,16 +340,19 @@
         ],
         "screens": [
           {
-            "alt": "Push to Mars home screen — a knight and a phoenix standing inside the tower on floor 37, with a climb button (Korean UI)",
+            "src": "assets/img/shot-tailbite-en-1.png",
+            "alt": "Push to Mars home screen — a knight and a phoenix standing inside the tower on floor 37, with a Climb button",
             "caption": "Home — one push-up = one tower floor"
           },
           {
-            "alt": "Push to Mars hero screen — you became a knight, name your hero (Korean UI)",
-            "caption": "Hero — meet your own hero on floor 7"
+            "src": "assets/img/shot-tailbite-en-2.png",
+            "alt": "Push to Mars boss screen — Floor 50 cleared, a green dragon and a quote card from Meditations",
+            "caption": "Boss — beat a boss every 10 floors"
           },
           {
-            "alt": "Push to Mars boss screen — floor 50 cleared, a green dragon and a quote card from Meditations (Korean UI)",
-            "caption": "Boss — beat a boss every 10 floors"
+            "src": "assets/img/shot-tailbite-en-3.png",
+            "alt": "Push to Mars pet screen — Phoenix joined you, a small red phoenix",
+            "caption": "Pet — a pet flies by your side"
           }
         ]
       }
@@ -441,7 +444,7 @@
         "summary": "Pick the apps to lock and a daily goal. The more you use your phone, the more your ghost squishes. Finish a timer and it comes back one step",
         "nowExtra": "I drew four screens — home, lock, dress-up and daily goal — and six backgrounds, and built the start screen as a clickable prototype.",
         "next": "I'll build the lock with iOS Screen Time. The first TestFlight will check whether three rules are enough.",
-        "screensNote": "These are web prototype screens (the Screen Time connection is simulated). The text inside the screenshots is still Korean; English screenshots are coming. The name ‘두부’ (Dubu) and the times shown are examples.",
+        "screensNote": "These are web prototype screens (the Screen Time connection is simulated). The name ‘Tofu’ and the times shown are examples.",
         "progressLabel": "In progress",
         "progress": [
           {
@@ -471,15 +474,18 @@
         ],
         "screens": [
           {
-            "alt": "Spookie home screen — a half-squished white ghost Pomeranian and a row of friends’ ghosts (Korean UI)",
+            "src": "assets/img/shot-wilty-en-1.png",
+            "alt": "Spookie home screen — a half-squished white ghost Pomeranian and a row for friends’ ghosts",
             "caption": "Home — it squishes the more you use your phone"
           },
           {
-            "alt": "Spookie lock screen — a 1-hour timer and the three lock rules: when fully squished, at night, every time you open an app (Korean UI)",
+            "src": "assets/img/shot-wilty-en-2.png",
+            "alt": "Spookie lock screen — a 1-hour timer and the three lock rules: when it’s all shrivelled, at night, every time",
             "caption": "Lock — finish the timer and it comes back one step"
           },
           {
-            "alt": "Spookie dress-up screen — six characters and two bottom-edge styles (Korean UI)",
+            "src": "assets/img/shot-wilty-en-3.png",
+            "alt": "Spookie style screen — six characters and two hem styles",
             "caption": "Dress up — textures, colors, eyes and accessories for your ghost"
           }
         ]

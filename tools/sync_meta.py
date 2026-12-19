@@ -183,7 +183,7 @@ def render_experience() -> str:
 def localized(p: dict, lang: str) -> dict:
     """영어판이 있는 앱(`en` 키)은 영어 값을 덮어쓴 사본을 돌려준다.
 
-    화면 · 도면은 그림 파일(src)은 그대로 두고 대체글 · 캡션만 바꾼다.
+    화면 · 도면은 대체글 · 캡션을 바꾸고, 영어 값에 src가 있으면 그림도 그 파일로 바꾼다(없으면 그대로).
     """
     if lang != "en" or "en" not in p:
         return p
