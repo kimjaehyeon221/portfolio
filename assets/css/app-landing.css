@@ -310,8 +310,10 @@ body.theme-p2m {
 }
 
 .p2m-archer-stage img {
-  width: min(360px, 78%);
-  height: auto;
+  height: 340px;
+  width: auto;
+  max-width: 82%;
+  object-fit: contain;
   filter: drop-shadow(0 0 64px rgba(80, 160, 255, 0.35));
 }
 
@@ -632,8 +634,10 @@ body.theme-spookie {
 }
 
 .sp-hero-ghost img {
-  width: min(440px, 95%);
-  height: auto;
+  height: 360px;
+  width: auto;
+  max-width: 90%;
+  object-fit: contain;
 }
 
 /* 4-Stage Squish Grid (from Slide 2!) */
