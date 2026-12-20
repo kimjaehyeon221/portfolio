@@ -519,8 +519,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 
 /* =========================== contact =========================== */
 .contact {
-  padding-top: var(--sp-9);
-  padding-bottom: var(--sp-8);
+  padding-top: var(--sp-6);
+  padding-bottom: var(--sp-6);
 }
 
 .contact__body { max-width: 40em; }
