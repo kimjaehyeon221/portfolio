@@ -1536,3 +1536,129 @@ body.theme-spookie {
   20%  { opacity: 1; transform: translate(-50%, -6px) scale(1); }
   100% { opacity: 0; transform: translate(-50%, -32px) scale(0.95); }
 }
+
+
+/* =========================================================================
+   Design review pass — less clutter, mobile overflow, consistent controls
+   ========================================================================= */
+html { overflow-x: clip; }
+
+/* Korean labels: body font, no wide tracking (mono stays for digits / Latin) */
+.mono[data-l="ko"],
+.mono [data-l="ko"],
+html[data-lang="ko"] .p2m-kick,
+html[data-lang="ko"] .sp-eyebrow,
+html[data-lang="ko"] .p2m-hero-hint,
+html[data-lang="ko"] #sp-sim-mins {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Bottom CTA eyebrow is the only one left: quiet, not gold */
+.p2m-kick { color: #a9a4c0; }
+
+/* Buttons: one height, no UA button chrome */
+.btn {
+  font-family: inherit;
+  line-height: 1.2;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.sp-band--dark .btn--primary { background: #F5E6A8; color: #1b1a17; }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* App Store badge: not a link before launch, note always visible underneath */
+.hero-cta-bar { align-items: flex-start; }
+.store-badge { flex-direction: column; align-items: flex-start; gap: 6px; }
+span.store-badge__link { cursor: default; opacity: 1; }
+span.store-badge__link:hover { transform: none; }
+.store-badge__note {
+  position: static;
+  opacity: 1;
+  transform: none;
+  padding: 0;
+  border-radius: 0;
+  white-space: normal;
+  pointer-events: auto;
+}
+.theme-p2m .store-badge__note { background: none; border: 0; color: #a9a4c0; }
+.theme-spookie .store-badge__note { background: none; color: rgba(27, 26, 23, 0.6); }
+
+/* Copy: no orphaned last word */
+.p2m-copy-sm { max-width: 30em; }
+.p2m-sub, .sp-lead, .p2m-copy-sm, .p2m-copy-lg { text-wrap: balance; }
+.p2m-copy-lg { margin-bottom: 0; }
+
+/* Push to Mars hero: no glows, pet closer to the hero, quiet hint */
+.p2m-archer-stage img { filter: none; }
+.p2m-archer-stage .p2m-hero-rig__pet {
+  top: 34px;
+  left: -8px;
+  width: 64px;
+  height: 64px;
+  filter: none;
+}
+.p2m-hero-hint {
+  font-family: inherit;
+  font-size: 13px;
+  min-height: 44px;
+  padding: 0 14px;
+  color: #a9a4c0;
+  background: none;
+  border: 0;
+}
+.p2m-hero-hint:hover { background: none; color: #f4efe2; }
+
+/* Floor simulator */
+.sim-box__head { align-items: center; }
+.sim-box__val { white-space: nowrap; flex-shrink: 0; }
+
+/* Wheel: ring stays faintly visible at rest, fewer boxes */
+.p2m-wheel-stage { border: 0; }
+.p2m-wheel-rotor { opacity: 0.3; }
+.p2m-wheel-stage-pet {
+  top: 74px;
+  left: 22px;
+  width: 64px;
+  height: 64px;
+  filter: none;
+}
+.p2m-roster-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.p2m-roster-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.p2m-roster-btn {
+  padding: 8px 2px;
+  border-color: transparent;
+  background: none;
+  font-size: 11px;
+}
+.p2m-roster-btn img { width: 40px; height: 40px; }
+@media (max-width: 480px) {
+  .p2m-roster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+}
+
+/* Spookie */
+.sp-sim__label { font-size: 13px; font-weight: 600; color: rgba(27, 26, 23, 0.6); margin-bottom: 6px; }
+.prop-tray__count { white-space: nowrap; }
+@media (max-width: 480px) {
+  .prop-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+@media (max-width: 480px) {
+  #sp-sim-status { min-height: 2.7em; }
+}
+@media (max-width: 480px) {
+  .prop-btn { padding: 10px 2px 8px; }
+  .prop-btn span { font-size: 11px; letter-spacing: -0.03em; }
+}

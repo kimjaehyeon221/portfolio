@@ -1913,3 +1913,7 @@ html[data-app="wilty"] {
     gap: 6px;
   }
 }
+
+/* Review pass: no sideways scroll, equal-height hero buttons */
+html { overflow-x: clip; }
+.hero__cta { border: 1px solid transparent; }
