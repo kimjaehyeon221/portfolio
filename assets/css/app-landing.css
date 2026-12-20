@@ -1115,7 +1115,7 @@ body.theme-spookie {
 .p2m-archer-stage .p2m-hero-rig__pet {
   position: absolute;
   top: 4px;
-  right: -18px;
+  left: -18px;
   width: 54px;
   height: 54px;
   max-width: none;
@@ -1223,7 +1223,7 @@ body.theme-spookie {
   position: absolute;
   z-index: 4;
   top: 56px;
-  right: 30px;
+  left: 30px;
   width: 52px;
   height: 52px;
   object-fit: contain;
