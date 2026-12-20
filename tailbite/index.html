@@ -82,10 +82,8 @@
         <p class="p2m-kick mono">HOW IT COUNTS</p>
         <h2 data-l="en">Just prop up your phone.<br><span class="p2m-gold">The camera counts.</span></h2>
         <h2 data-l="ko">폰만 세워 두세요.<br><span class="p2m-gold">카메라가 세어 줘요.</span></h2>
-        <p class="p2m-copy-lg" data-l="en">It tracks six joints in real time.</p>
-        <p class="p2m-copy-lg" data-l="ko">카메라가 관절 6곳을 실시간으로 따라가요.</p>
-        <p class="p2m-copy-sm" data-l="en">No taps, no wearables. It watches your shoulders, elbows, wrists, hips, knees, and ankles right on your phone, and your video never leaves the device.</p>
-        <p class="p2m-copy-sm" data-l="ko">화면을 누를 필요도, 워치를 찰 필요도 없어요. 어깨·팔꿈치·손목·엉덩이·무릎·발목 위치만 폰 안에서 바로 읽고, 영상은 밖으로 나가지 않아요.</p>
+        <p class="p2m-copy-sm" data-l="en">Six joints tracked on-device. No taps, no wearables, and video never leaves your phone.</p>
+        <p class="p2m-copy-sm" data-l="ko">관절 6곳을 폰 안에서만 인식해요. 터치도, 워치도 필요 없고 영상은 밖으로 나가지 않아요.</p>
       </div>
       <div>
         <div class="phone-frame p2m-phone">
@@ -130,9 +128,9 @@
         <p class="p2m-kick mono">YOUR BEST SET</p>
         <div class="p2m-big-stat mono"><span class="p2m-gold" id="p2m-floor-display">37</span> <small>/ 100</small></div>
         <p class="p2m-copy-lg" data-l="en">Your unbroken set is your floor.</p>
-        <p class="p2m-copy-lg" data-l="ko">쉬지 않고 해낸 최고 기록이 내 층이에요.</p>
-        <p class="p2m-copy-sm" data-l="en">Do 20, then 15, then 12, and most apps log 47. Push to Mars only counts what you do in one go.</p>
-        <p class="p2m-copy-sm" data-l="ko">20개, 15개, 12개로 나눠 하면 다른 앱은 47개로 적어요. 화성갈끄니까는 한 번에 쉬지 않고 해낸 개수만 세요.</p>
+        <p class="p2m-copy-lg" data-l="ko">쉬지 않고 해낸 기록이 내 층이에요.</p>
+        <p class="p2m-copy-sm" data-l="en">20, 15, and 12 don't add up to 47 here. Only one unbroken set counts.</p>
+        <p class="p2m-copy-sm" data-l="ko">나눠 한 합계가 아니라, 한 번에 이어 간 개수만 인정해요.</p>
 
         <!-- Interactive Floor Simulator -->
         <div class="sim-box">
@@ -159,8 +157,8 @@
       <p class="p2m-kick mono"><span data-l="en">FLOOR 7 · WHEEL OF FORTUNE</span><span data-l="ko">7층 · 운명의 수레바퀴</span></p>
       <h2 data-l="en">Spin the Wheel.<br><span class="p2m-gold">Meet your hero at Floor 7.</span></h2>
       <h2 data-l="ko">7층에 오르면<br><span class="p2m-gold">운명의 수레바퀴가 돌아가요.</span></h2>
-      <p class="p2m-copy-sm" data-l="en">Reach Floor 7 to spin the Wheel of Fortune and meet your first hero for free. Pets arrive later at 500 total push-ups (Iron tier) and grow with you up to 10,000.</p>
-      <p class="p2m-copy-sm" data-l="ko">7층에 오르면 운명의 수레바퀴로 첫 용사를 무료로 만나요. 펫은 나중에 누적 500개(철 등급)에 처음 찾아와 10,000개까지 함께 자라요.</p>
+      <p class="p2m-copy-sm" data-l="en">Meet your first hero on the Wheel at Floor 7, and your pet at 500 total reps.</p>
+      <p class="p2m-copy-sm" data-l="ko">7층에서 수레바퀴로 첫 용사를 만나고, 누적 500개에 펫이 찾아와요.</p>
 
       <div class="p2m-wheel-grid">
         <div class="p2m-wheel-stage">
@@ -191,9 +189,7 @@
         <div>
           <p class="p2m-roster-label mono"><span data-l="en">FLOOR 7 · 7 HEROES (TAP TO PREVIEW)</span><span data-l="ko">7층 해금 · 용사 7종 (눌러서 변경)</span></p>
           <div class="p2m-roster-grid" id="p2m-hero-grid"></div>
-          <p class="p2m-roster-label mono"><span data-l="en">500 TOTAL REPS (IRON TIER) · 7 PETS</span><span data-l="ko">누적 500개(철 등급) · 펫 7종</span></p>
-          <p class="p2m-pet-note" data-l="en">Pets unlock separately at 500 cumulative push-ups and grow in stages up to 10,000.</p>
-          <p class="p2m-pet-note" data-l="ko">펫은 수레바퀴와 별개로 누적 500개에 처음 찾아오고, 10,000개까지 단계별로 자라요.</p>
+          <p class="p2m-roster-label mono"><span data-l="en">500 TOTAL REPS · 7 PETS</span><span data-l="ko">누적 500개 · 펫 7종</span></p>
           <div class="p2m-roster-grid" id="p2m-pet-grid"></div>
         </div>
       </div>
@@ -315,7 +311,7 @@
       ];
 
       function heroSrc(k, pose) {
-        return '../assets/img/p2m/heroes/' + k + '_gold_' + pose + '.png?v=2';
+        return '../assets/img/p2m/heroes/' + k + '_gold_' + pose + '.png?v=3';
       }
       function petSrc(k) {
         return '../assets/img/p2m/pets/' + k + '.png?v=2';
