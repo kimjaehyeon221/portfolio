@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-lang="ko" data-default-lang="ko" data-title-ko="Dot Studio — 오늘 하루에 마침표를 찍습니다." data-title-en="Dot Studio — End every day with a dot.">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,12 +8,13 @@
   <meta property="og:title" content="Dot Studio — 오늘 하루에 마침표를 찍습니다." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://portfolio-eight-ruddy-no3rqznign.vercel.app/" />
-  <meta property="og:description" data-meta="home:description" content="오늘 푸시업을 했다. 오늘 폰을 덜 썼다. 작은 행동이 문장이 되도록 iOS 앱(Push to Mars, Spookie)을 만드는 1인 스튜디오입니다." />
+  <meta property="og:description" data-meta="home:description" content="오늘 푸시업을 했Dot. 오늘 핸드폰을 덜 썼Dot. 작은 행동이 문장이 되는 프로덕트를 만드는 닷스튜디오입니다." />
   <meta property="og:image" content="https://portfolio-eight-ruddy-no3rqznign.vercel.app/assets/img/p2m/tower-100f.jpg" />
   <link rel="canonical" href="https://portfolio-eight-ruddy-no3rqznign.vercel.app/" />
-  <!-- meta:home:jsonld -->  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dot Studio — 김재현","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/","inLanguage":"ko"},{"@type":"Person","name":"김재현","alternateName":"Jaehyeon Kim","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/","description":"하루의 문장에 마침표를 찍는 iOS 앱 스튜디오 Dot Studio를 운영합니다.","alumniOf":{"@type":"CollegeOrUniversity","name":"연세대학교"},"owns":[{"@type":"MobileApplication","name":"Push to Mars","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/"},{"@type":"MobileApplication","name":"Spookie","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/wilty/"}]}]}</script><!-- /meta:home:jsonld -->
+  <!-- meta:home:jsonld -->  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dot Studio — 김재현","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/","inLanguage":"ko"},{"@type":"Person","name":"김재현","alternateName":"Jaehyeon Kim","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/","description":"작은 행동이 문장이 되는 프로덕트를 만드는 Dot Studio를 운영합니다.","alumniOf":{"@type":"CollegeOrUniversity","name":"연세대학교"},"owns":[{"@type":"MobileApplication","name":"Push to Mars (화성갈끄니까)","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/"},{"@type":"MobileApplication","name":"Spookie","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/wilty/"}]}]}</script><!-- /meta:home:jsonld -->
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./assets/css/site.css?v=7ca743" />
+  <link rel="stylesheet" href="./assets/css/site.css?v=7ca744" />
+  <script src="./assets/js/lang.js?v=2"></script>
   <script src="./assets/js/ga.js"></script>
   <script src="./assets/js/analytics.js" defer></script>
 </head>
@@ -25,9 +26,12 @@
         <span class="brand-logo__sub">Studio</span>
       </a>
       <nav class="site-header__nav" aria-label="주요 메뉴">
-        <a href="./tailbite/" data-ga="project_open" data-ga-place="header" data-ga-label="tailbite">Push to Mars</a>
+        <a href="./tailbite/" data-ga="project_open" data-ga-place="header" data-ga-label="tailbite"><span data-l="ko">화성갈끄니까</span><span data-l="en">Push to Mars</span></a>
         <a href="./wilty/" data-ga="project_open" data-ga-place="header" data-ga-label="wilty">Spookie</a>
-        <a class="site-header__mail" href="mailto:dot.studio.build@gmail.com" data-ga="contact_open" data-ga-place="header"><span class="mail-full">dot.studio.build@gmail.com</span><span class="mail-short">메일</span></a>
+        <a class="site-header__mail" href="mailto:dot.studio.build@gmail.com" data-ga="contact_open" data-ga-place="header"><span class="mail-full">dot.studio.build@gmail.com</span><span class="mail-short"><span data-l="ko">메일</span><span data-l="en">Mail</span></span></a>
+        <button class="site-header__lang" type="button" data-lang-toggle aria-label="Switch language">
+          <span data-l="ko">EN</span><span data-l="en">한국어</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -37,76 +41,83 @@
       <h1 class="hero__title" id="hero-title" aria-label="오늘 하루에 마침표를 찍습니다.">
         <span class="hero__typed" id="hero-typed">오늘 푸시업을 했</span><span class="hero__dot-logo" id="hero-dot-logo" aria-hidden="true"><svg viewBox="9 4 82 40" fill="currentColor"><path class="dot-logo-d" fill-rule="evenodd" d="M9 4h11a20 20 0 0 1 0 40H9zM14.5 24a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"/><circle class="dot-logo-o" cx="55" cy="34" r="10"/><path class="dot-logo-t" d="M74 4h9v12h8v9h-8v19h-9V25h-8v-9h8z"/></svg></span><span class="hero__dot" id="hero-dot" aria-hidden="true">.</span>
       </h1>
-      <p class="hero__lead">작은 행동이 문장이 되는 프로덕트를 만듭니다.</p>
-      <p class="hero__lead hero__lead--short">작은 행동이 문장이 되는 프로덕트를 만듭니다.</p>
+      <p class="hero__lead" data-l="ko">작은 행동이 문장이 되는 프로덕트를 만듭니다.</p>
+      <p class="hero__lead" data-l="en">Building small products that turn daily habits into sentences.</p>
+      <p class="hero__lead hero__lead--short" data-l="ko">작은 행동이 문장이 되는 프로덕트를 만듭니다.</p>
+      <p class="hero__lead hero__lead--short" data-l="en">Building small products that turn daily habits into sentences.</p>
 
       <div class="hero__actions">
-        <a class="hero__cta" href="#work">앱 둘러보기 ↓</a>
-        <a class="hero__cta hero__cta--ghost" href="#about">스튜디오 소개</a>
+        <a class="hero__cta" href="#work"><span data-l="ko">앱 둘러보기 ↓</span><span data-l="en">Explore apps ↓</span></a>
+        <a class="hero__cta hero__cta--ghost" href="#about"><span data-l="ko">스튜디오 소개</span><span data-l="en">About studio</span></a>
       </div>
     </section>
 
     <section class="section" id="work" aria-labelledby="work-label">
-      <p class="section__label" id="work-label">앱</p>
+      <p class="section__label" id="work-label"><span data-l="ko">앱</span><span data-l="en">Apps</span></p>
       <div class="work">
         <!-- meta:home:work-list -->        <a class="work__item" href="./tailbite/" data-ga="project_open" data-ga-place="list" data-ga-label="tailbite">
           <div class="work__thumb work__thumb--p2m">
-            <img class="work__thumb-mascot work__thumb-mascot--px" src="./assets/img/p2m/cast-archer.png" alt="Push to Mars 픽셀 궁수" loading="lazy" />
+            <img class="work__thumb-mascot work__thumb-mascot--px" src="./assets/img/p2m/cast-archer.png" alt="화성갈끄니까 (Push to Mars) 픽셀 궁수" />
           </div>
           <div>
-            <h2 class="work__title">Push to Mars</h2>
-            <p class="work__desc">쉬지 않고 이어 간 푸시업 개수가 그대로 탑의 층이 돼요. 100층까지 오르고, 개수는 카메라가 세요.</p>
-            <p class="work__meta">iOS · 2027년 1월 출시 예정</p>
+            <h2 class="work__title"><span data-l="ko">화성갈끄니까</span><span data-l="en">Push to Mars</span></h2>
+            <p class="work__desc" data-l="ko">쉬지 않고 이어 간 푸시업 개수가 그대로 탑의 층이 돼요. 100층까지 오르고, 개수는 카메라가 세요.</p>
+            <p class="work__desc" data-l="en">Your single unbroken set of push-ups becomes your floor on a 100-floor pixel tower. Hands-free camera counting.</p>
+            <p class="work__meta"><span data-l="ko">iOS · 2027년 1월 출시 예정</span><span data-l="en">iOS · Coming Jan 2027</span></p>
           </div>
           <span class="work__arrow" aria-hidden="true">→</span>
         </a>
 
         <a class="work__item" href="./wilty/" data-ga="project_open" data-ga-place="list" data-ga-label="wilty">
           <div class="work__thumb work__thumb--spookie">
-            <img class="work__thumb-mascot" src="./assets/img/spookie/ghost-s1.png" alt="Spookie 3D 유령 캐릭터" loading="lazy" />
+            <img class="work__thumb-mascot" src="./assets/img/spookie/ghost-s1.png" alt="Spookie 3D 유령 캐릭터" />
           </div>
           <div>
             <h2 class="work__title">Spookie</h2>
-            <p class="work__desc">폰을 쓸수록 유령이 납작해져요. 차단 숫자 대신 눈으로 바로 보이는 스크린타임 앱이에요.</p>
-            <p class="work__meta">iOS · 2027년 1월 출시 예정</p>
+            <p class="work__desc" data-l="ko">폰을 쓸수록 유령이 납작해져요. 차단 숫자 대신 눈으로 바로 보이는 스크린타임 앱이에요.</p>
+            <p class="work__desc" data-l="en">The more you scroll, the flatter your ghost gets. A screen-time app with 32 tactile 3D props.</p>
+            <p class="work__meta"><span data-l="ko">iOS · 2027년 1월 출시 예정</span><span data-l="en">iOS · Coming Jan 2027</span></p>
           </div>
           <span class="work__arrow" aria-hidden="true">→</span>
         </a><!-- /meta:home:work-list -->
       </div>
     </section>
 
-
     <section class="section" id="about" aria-labelledby="about-label">
-      <p class="section__label" id="about-label">소개</p>
+      <p class="section__label" id="about-label"><span data-l="ko">소개</span><span data-l="en">About</span></p>
       <div class="about">
-        <p>원래 건축가가 되고 싶었는데, 앱을 만드는 일도 건축과 닮은 점이 많다고 느껴요. 짓는 재료가 건물에서 화면으로 바뀌었을 뿐, 사람이 어디서 머물고 어떻게 움직일지를 설계하는 일은 같아서 지금은 앱을 만들고 있어요.</p>
-        <p>연세대학교 경영학과에 재학 중이에요. 낮에는 교육 컨설팅 회사에서 AX 자동화를 담당하고, 퇴근한 뒤에 앱을 만들어요.</p>
+        <p data-l="ko">원래 건축가가 되고 싶었는데, 앱을 만드는 일도 건축과 닮은 점이 많다고 느껴요. 짓는 재료가 건물에서 화면으로 바뀌었을 뿐, 사람이 어디서 머물고 어떻게 움직일지를 설계하는 일은 같아서 지금은 앱을 만들고 있어요.</p>
+        <p data-l="ko">연세대학교 경영학과에 재학 중이에요. 낮에는 교육 컨설팅 회사에서 AX 자동화를 담당하고, 퇴근한 뒤에 앱을 만들어요.</p>
+        <p data-l="en">I originally wanted to be an architect, and building apps feels surprisingly similar. The material shifted from concrete to screens, but designing where people pause and move is the exact same craft.</p>
+        <p data-l="en">I study Business at Yonsei University, lead AX automation at an education consulting firm by day, and build Dot Studio products by night.</p>
       </div>
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-label">
-      <p class="section__label" id="experience-label">경력</p>
+      <p class="section__label" id="experience-label"><span data-l="ko">경력</span><span data-l="en">Experience</span></p>
       <div class="exp">
         <!-- meta:home:experience -->        <div class="exp__row">
           <span class="exp__date">2026.11 —</span>
           <div>
-            <h2 class="exp__title">닷스튜디오 (도트스튜디오) · 1인 사업자</h2>
-            <p class="exp__desc">1월 출시를 목표로 운동 · 스크린타임 iOS 앱을 만들고 있어요.</p>
+            <h2 class="exp__title"><span data-l="ko">닷스튜디오 (도트스튜디오) · 1인 사업자</span><span data-l="en">Dot Studio · Solo Founder</span></h2>
+            <p class="exp__desc" data-l="ko">2027년 1월 출시를 목표로 운동 · 스크린타임 iOS 앱을 만들고 있어요.</p>
+            <p class="exp__desc" data-l="en">Building fitness and screen-time iOS apps targeting a January 2027 launch.</p>
           </div>
         </div>
 
         <div class="exp__row">
           <span class="exp__date">2026 —</span>
           <div>
-            <h2 class="exp__title">교육 컨설팅 회사 · 재직</h2>
-            <p class="exp__desc">AX 자동화를 담당하고 있어요.</p>
+            <h2 class="exp__title"><span data-l="ko">교육 컨설팅 회사 · 재직</span><span data-l="en">Education Consulting Firm · AX Automation</span></h2>
+            <p class="exp__desc" data-l="ko">AX 자동화를 담당하고 있어요.</p>
+            <p class="exp__desc" data-l="en">Leading internal AI transformation and workflow automation.</p>
           </div>
         </div><!-- /meta:home:experience -->
       </div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-label">
-      <p class="section__label" id="contact-label">연락</p>
+      <p class="section__label" id="contact-label"><span data-l="ko">연락</span><span data-l="en">Contact</span></p>
       <div class="contact__body">
         <a class="contact__mail" href="mailto:dot.studio.build@gmail.com" data-ga="contact_open" data-ga-place="footer">dot.studio.build@gmail.com</a>
       </div>
@@ -119,21 +130,46 @@
       <span><a href="https://github.com/kimjaehyeon221" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:dot.studio.build@gmail.com" data-ga="contact_open" data-ga-place="footer">dot.studio.build@gmail.com</a></span>
     </div>
   </footer>
+
   <script>
     (function () {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var typed = document.getElementById('hero-typed');
       var dotLogo = document.getElementById('hero-dot-logo');
       var dot = document.getElementById('hero-dot');
       if (!typed || !dotLogo || !dot) return;
-      var phrases = [
+      var phrasesKo = [
         { text: '오늘 푸시업을 했', useLogo: true },
         { text: '오늘 핸드폰을 덜 썼', useLogo: true },
         { text: '오늘 하루에 마침표를 찍습니다', useLogo: false }
       ];
+      var phrasesEn = [
+        { text: 'Did push-ups today ', useLogo: true },
+        { text: 'Scrolled less today ', useLogo: true },
+        { text: 'End every day with a dot', useLogo: false }
+      ];
+      var timerIds = [];
+      function clearTimers() {
+        while (timerIds.length) clearTimeout(timerIds.pop());
+      }
+      function schedule(fn, ms) {
+        var id = setTimeout(fn, ms);
+        timerIds.push(id);
+      }
       var pIdx = 0;
+      function getPhrases() {
+        return document.documentElement.getAttribute('data-lang') === 'en' ? phrasesEn : phrasesKo;
+      }
       function runPhrase() {
-        var item = phrases[pIdx];
+        clearTimers();
+        var list = getPhrases();
+        var item = list[pIdx % list.length];
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          typed.textContent = list[2].text;
+          dotLogo.style.display = 'none';
+          dot.style.display = 'inline-block';
+          dot.classList.remove('is-hidden');
+          return;
+        }
         var i = 0;
         typed.textContent = '';
         dotLogo.classList.remove('is-popping');
@@ -146,22 +182,22 @@
           i += 1;
           typed.innerHTML = item.text.slice(0, i).replace('\n', '<br />');
           if (i < item.text.length) {
-            setTimeout(step, item.text[i - 1] === '\n' ? 130 : 52);
+            schedule(step, 50);
           } else {
-            setTimeout(function () {
+            schedule(function () {
               if (item.useLogo) {
                 dotLogo.classList.remove('is-hidden');
                 void dotLogo.offsetWidth;
                 dotLogo.classList.add('is-popping');
-                setTimeout(function () {
-                  pIdx = (pIdx + 1) % phrases.length;
+                schedule(function () {
+                  pIdx = (pIdx + 1) % list.length;
                   runPhrase();
                 }, 2400);
               } else {
                 dot.classList.remove('is-hidden');
                 dot.classList.add('is-dropping');
-                setTimeout(function () {
-                  pIdx = (pIdx + 1) % phrases.length;
+                schedule(function () {
+                  pIdx = (pIdx + 1) % list.length;
                   runPhrase();
                 }, 2400);
               }
@@ -170,7 +206,13 @@
         }
         step();
       }
-      setTimeout(runPhrase, 180);
+      document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[data-lang-toggle]')) {
+          pIdx = 0;
+          schedule(runPhrase, 20);
+        }
+      });
+      schedule(runPhrase, 160);
     })();
   </script>
 </body>

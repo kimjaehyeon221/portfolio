@@ -82,6 +82,20 @@ html[data-lang="ko"] [data-l="en"] { display: none !important; }
 
 .nav__links a:hover { opacity: 1; }
 
+.nav__mail {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 1 !important;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.nav__active {
+  opacity: 1 !important;
+  font-weight: 700;
+}
+
 .lang-btn {
   cursor: pointer;
   font: inherit;
@@ -218,11 +232,13 @@ body.theme-p2m {
 .theme-p2m .nav__brand,
 .theme-p2m .nav__links a { color: #f4efe2; }
 .theme-p2m .nav__brand-dot { background: #f0bd4a; }
-.theme-p2m .lang-btn {
+.theme-p2m .lang-btn,
+.theme-p2m .nav__mail {
   color: #f4efe2;
   border: 1px solid rgba(244, 239, 226, 0.24);
 }
-.theme-p2m .lang-btn:hover { border-color: #f0bd4a; }
+.theme-p2m .lang-btn:hover,
+.theme-p2m .nav__mail:hover { border-color: #f0bd4a; }
 
 .p2m-gold { color: #f0bd4a; }
 .p2m-muted { color: #a9a4c0; }
@@ -523,11 +539,13 @@ body.theme-spookie {
 .theme-spookie .nav__brand,
 .theme-spookie .nav__links a { color: #1b1a17; }
 .theme-spookie .nav__brand-dot { background: #1b1a17; }
-.theme-spookie .lang-btn {
+.theme-spookie .lang-btn,
+.theme-spookie .nav__mail {
   color: #1b1a17;
   border: 1px solid rgba(27, 26, 23, 0.22);
 }
-.theme-spookie .lang-btn:hover { background: rgba(27, 26, 23, 0.06); }
+.theme-spookie .lang-btn:hover,
+.theme-spookie .nav__mail:hover { background: rgba(27, 26, 23, 0.06); }
 
 .sp-band { padding: 88px 0; }
 .sp-band--yellow { background: #F5E6A8; color: #1b1a17; }

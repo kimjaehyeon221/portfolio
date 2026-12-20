@@ -22,7 +22,7 @@
       // /mars · /spookie 는 인스타용 짧은 주소라 같은 사이트여도 영어로 둔다
       if (ref && ref.host === window.location.host && !/\/(mars|spookie)\/?$/.test(ref.pathname)) return 'ko';
     } catch (e) { /* 옛 브라우저 */ }
-    return 'en';
+    return root.getAttribute('data-default-lang') || 'en';
   }
 
   function apply(lang) {
