@@ -1544,3 +1544,33 @@ html[data-app="wilty"] {
     grid-template-columns: 1fr;
   }
 }
+
+/* Home 2-card custom studio stages (matches Push to Mars & Spookie palettes) */
+.work__thumb--p2m {
+  background: radial-gradient(circle at 50% 62%, #2a2550 0%, #0c0b16 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.work__thumb--spookie {
+  background: #F5E6A8;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 18px 20px 0;
+}
+
+.work__thumb img.work__thumb-mascot {
+  width: auto;
+  height: 86%;
+  max-width: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.22));
+}
+
+.work__thumb img.work__thumb-mascot--px {
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 36px rgba(80, 160, 255, 0.35));
+}

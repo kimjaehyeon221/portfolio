@@ -1,227 +1,241 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-app="wilty">
+<html lang="en" data-lang="en" data-title-en="Spookie — It's scared of your phone." data-title-ko="Spookie — 스크롤할수록 유령이 납작해집니다.">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spookie — Dot Studio</title>
-  <meta name="description" content="A screen-time app for iOS with a ghost. The more you scroll, the flatter it gets. Back to normal when you wake up." />
-  <meta property="og:title" content="Spookie — Dot Studio" />
+  <title>Spookie — It's scared of your phone.</title>
+  <meta name="description" content="Meet Spookie, a screen-time app for iOS. The more you scroll, the flatter the ghost gets. Finish a timer and it bounces back." />
+  <meta property="og:title" content="Spookie — It's scared of your phone." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://portfolio-eight-ruddy-no3rqznign.vercel.app/wilty/" />
-  <meta property="og:description" content="A screen-time app for iOS with a ghost. The more you scroll, the flatter it gets. Back to normal when you wake up." />
-  <meta property="og:image" content="https://portfolio-eight-ruddy-no3rqznign.vercel.app/assets/img/thumb-wilty.png" />
+  <meta property="og:description" content="Meet Spookie, a screen-time app for iOS. The more you scroll, the flatter the ghost gets. Finish a timer and it bounces back." />
+  <meta property="og:image" content="https://portfolio-eight-ruddy-no3rqznign.vercel.app/assets/img/spookie/hello-cover.png" />
   <link rel="canonical" href="https://portfolio-eight-ruddy-no3rqznign.vercel.app/wilty/" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=7ca736" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="../assets/css/app-landing.css?v=2" />
   <script src="../assets/js/lang.js"></script>
   <script src="../assets/js/ga.js"></script>
   <script src="../assets/js/analytics.js" defer></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="site-header__brand" href="../" data-ga="project_open" data-ga-place="header" data-ga-label="home">
-        <span data-lang-en>Dot Studio</span>
-        <span data-lang-ko>Dot Studio</span>
+<body class="theme-spookie">
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="nav__brand" href="../" data-ga="project_open" data-ga-place="header" data-ga-label="home">
+        <span class="nav__brand-dot" aria-hidden="true"></span>Dot Studio
       </a>
-      <nav class="site-header__nav" aria-label="Main navigation">
-        <a href="../tailbite/" data-ga="project_open" data-ga-place="header" data-ga-label="tailbite">Push to Mars</a>
-        <a href="../dotstudio/" data-ga="project_open" data-ga-place="header" data-ga-label="dotstudio"><span data-lang-en>Studio</span><span data-lang-ko>스튜디오</span></a>
-        <a class="site-header__mail" href="mailto:upendjh@gmail.com" data-ga="contact_open" data-ga-place="header"><span class="mail-full">upendjh@gmail.com</span><span class="mail-short"><span data-lang-en>Mail</span><span data-lang-ko>메일</span></span></a>
-        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language">한국어</button>
+      <nav class="nav__links" aria-label="Main navigation">
+        <a class="nav__keep" href="../tailbite/" data-ga="project_open" data-ga-place="header" data-ga-label="tailbite">Push to Mars</a>
+        <a href="../dotstudio/" data-ga="project_open" data-ga-place="header" data-ga-label="dotstudio"><span data-l="en">Studio</span><span data-l="ko">스튜디오</span></a>
+        <a href="mailto:upendjh@gmail.com" data-ga="contact_open" data-ga-place="header">upendjh@gmail.com</a>
+        <button class="lang-btn" type="button" data-lang-toggle aria-label="Switch language">
+          <span data-l="en">한국어</span><span data-l="ko">EN</span>
+        </button>
       </nav>
     </div>
   </header>
 
-  <main class="container" data-lang-en>
-    <section class="app-hero">
+  <!-- 1. HERO (Butter Yellow #F5E6A8) -->
+  <section class="sp-band sp-band--yellow">
+    <div class="wrap sp-split">
       <div>
-        <div class="app-hero__badges">
-          <span class="app-badge">iOS · Coming Jan 2027</span>
-          <span class="app-badge app-badge--muted">Spookie</span>
-        </div>
-        <h1 class="app-hero__title">The more you scroll, the flatter it gets.</h1>
-        <p class="app-hero__desc">Instead of cold block counts, Spookie shows a little ghost on your screen. Put your phone down, and it bounces back to normal tomorrow.</p>
-        <div class="app-hero__actions">
-          <a class="app-cta--primary" href="#how-en">See how it works ↓</a>
-          <a class="link-pill" href="https://www.instagram.com/spookie.app/" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="detail" data-ga-label="instagram_wilty"><svg class="link-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@spookie.app <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
-          <a class="link-pill" href="https://www.threads.com/@spookie.app" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="detail" data-ga-label="threads_wilty"><svg class="link-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-3.2 5.9"/><path d="M15.5 11.5c0 2.5-1.5 4-3.5 4s-3.5-1.2-3.5-3 1.5-3 3.5-3c1.8 0 3.2 1 3.5 2.5v1.5c0 1.4.8 2.2 2 2.2 1.2 0 2-1.2 2-3.7"/></svg>@spookie.app <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="app-hero__visual">
-        <img src="../assets/img/shot-wilty-en-1.png" alt="Spookie iOS app home screen with ghost character" />
-      </div>
-    </section>
-
-    <section class="section" id="how-en">
-      <h2 class="section__label">How it works</h2>
-      <div class="loop-grid">
-        <div class="loop-card">
-          <span class="loop-card__num">01</span>
-          <h3 class="loop-card__title">Pick your limit</h3>
-          <p class="loop-card__body">Choose the apps that drain your time and set a gentle daily budget using Apple's native Screen Time API.</p>
-        </div>
-        <div class="loop-card">
-          <span class="loop-card__num">02</span>
-          <h3 class="loop-card__title">Watch the ghost squish</h3>
-          <p class="loop-card__body">As you keep scrolling, your ghost gets flatter stage by stage — an instant visual cue you actually feel.</p>
-        </div>
-        <div class="loop-card">
-          <span class="loop-card__num">03</span>
-          <h3 class="loop-card__title">Fresh start every morning</h3>
-          <p class="loop-card__body">No guilt streaks or harsh lockouts. Wake up tomorrow and your ghost is back to normal.</p>
+        <p class="sp-eyebrow mono">iOS SCREEN-TIME APP · COMING JAN 2027</p>
+        <h1 data-l="en">Meet Spookie.</h1>
+        <h1 data-l="ko">Spookie를 만나 보세요.</h1>
+        <p class="sp-lead" data-l="en">It's scared of your phone. The more you scroll, the flatter it gets.</p>
+        <p class="sp-lead" data-l="ko">당신의 폰을 무서워하는 작은 유령. 스크롤할수록 점점 납작해집니다.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#squish"><span data-l="en">Try squishing it ↓</span><span data-l="ko">직접 눌러 보기 ↓</span></a>
+          <a class="btn btn--ghost" href="https://www.instagram.com/spookie.app/" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="detail" data-ga-label="instagram_wilty">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@spookie.app ↗
+          </a>
+          <a class="btn btn--ghost" href="https://www.threads.com/@spookie.app" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="detail" data-ga-label="threads_wilty">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-3.2 5.9"/><path d="M15.5 11.5c0 2.5-1.5 4-3.5 4s-3.5-1.2-3.5-3 1.5-3 3.5-3c1.8 0 3.2 1 3.5 2.5v1.5c0 1.4.8 2.2 2 2.2 1.2 0 2-1.2 2-3.7"/></svg>@spookie.app ↗
+          </a>
         </div>
       </div>
-    </section>
-
-    <section class="section" id="case-wilty-1" data-ga-view="case_read">
-      <h2 class="section__label">Screens</h2>
-      <div class="screens">
-        <figure class="screen">
-          <div class="screen__frame"><img src="../assets/img/shot-wilty-en-1.png" alt="Spookie home screen" loading="lazy" /></div>
-          <figcaption class="screen__cap">Home — live ghost state</figcaption>
-        </figure>
-        <figure class="screen">
-          <div class="screen__frame"><img src="../assets/img/shot-wilty-en-2.png" alt="Spookie character customization" loading="lazy" /></div>
-          <figcaption class="screen__cap">Customize your ghost & room</figcaption>
-        </figure>
-        <figure class="screen">
-          <div class="screen__frame"><img src="../assets/img/shot-wilty-en-3.png" alt="Spookie focus timer screen" loading="lazy" /></div>
-          <figcaption class="screen__cap">Focus timer to perk your ghost back up</figcaption>
-        </figure>
+      <div class="sp-hero-ghost">
+        <img src="../assets/img/spookie/hello-cover.png" alt="Spookie 3D ghost mascot" />
       </div>
-    </section>
-
-    <section class="section">
-      <h2 class="section__label">Why I made it</h2>
-      <div>
-        <p class="section__lead">Most detox apps just show a block count, and you quickly forget why you wanted to cut down. Spookie turns your screen time into a character you don't want to squish.</p>
-        <details class="dev-notes">
-          <summary>Behind the build (Solo dev notes)</summary>
-          <div class="dev-notes__content">
-            <p class="loop-card__body">Built for iOS using Apple's native Screen Time API with zero third-party tracking or VPNs. Currently in design & prototyping under Dot Studio for a January 2027 launch.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2 class="section__label">Follow</h2>
-      <div class="app-footer-cta">
-        <div>
-          <h3 class="app-footer-cta__title">Would a squished ghost make you put your phone down?</h3>
-          <p class="app-footer-cta__sub">Follow @spookie.app for launch updates and previews.</p>
-        </div>
-        <div class="app-hero__actions">
-          <a class="link-pill" href="https://www.instagram.com/spookie.app/" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="footer" data-ga-label="instagram_wilty"><svg class="link-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
-          <a class="link-pill" href="https://www.threads.com/@spookie.app" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="footer" data-ga-label="threads_wilty"><svg class="link-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-3.2 5.9"/><path d="M15.5 11.5c0 2.5-1.5 4-3.5 4s-3.5-1.2-3.5-3 1.5-3 3.5-3c1.8 0 3.2 1 3.5 2.5v1.5c0 1.4.8 2.2 2 2.2 1.2 0 2-1.2 2-3.7"/></svg>Threads <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <nav class="page-nav" aria-label="Other apps">
-      <a class="page-nav__link" href="../tailbite/" data-ga="project_open" data-ga-place="pagenav" data-ga-label="tailbite"><span class="nav-arrow nav-arrow--left" aria-hidden="true">←</span> Prev · Push to Mars</a>
-      <a class="page-nav__link" href="../" data-ga="project_open" data-ga-place="pagenav" data-ga-label="home">Dot Studio Home <span class="nav-arrow nav-arrow--right" aria-hidden="true">→</span></a>
-    </nav>
-  </main>
-
-  <main class="container" data-lang-ko>
-    <section class="app-hero">
-      <div>
-        <div class="app-hero__badges">
-          <span class="app-badge">iOS · 1월 출시 예정</span>
-          <span class="app-badge app-badge--muted">Spookie</span>
-        </div>
-        <h1 class="app-hero__title">스크롤할수록 유령이 납작해집니다.</h1>
-        <p class="app-hero__desc">차단 숫자 대신, 내 폰 사용량을 바로 보여주는 유령 하나. 폰을 내려놓고 자고 일어나면 다음 날 아침 다시 원래대로 돌아옵니다.</p>
-        <div class="app-hero__actions">
-          <a class="app-cta--primary" href="#how-ko">작동 방식 보기 ↓</a>
-          <a class="link-pill" href="https://www.instagram.com/spookie.app/" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="detail" data-ga-label="instagram_wilty"><svg class="link-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@spookie.app <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
-          <a class="link-pill" href="https://www.threads.com/@spookie.app" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="detail" data-ga-label="threads_wilty"><svg class="link-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-3.2 5.9"/><path d="M15.5 11.5c0 2.5-1.5 4-3.5 4s-3.5-1.2-3.5-3 1.5-3 3.5-3c1.8 0 3.2 1 3.5 2.5v1.5c0 1.4.8 2.2 2 2.2 1.2 0 2-1.2 2-3.7"/></svg>@spookie.app <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="app-hero__visual">
-        <img src="../assets/img/shot-wilty-1.png" alt="Spookie 유령 홈 화면" />
-      </div>
-    </section>
-
-    <section class="section" id="how-ko">
-      <h2 class="section__label">작동 방식</h2>
-      <div class="loop-grid">
-        <div class="loop-card">
-          <span class="loop-card__num">01</span>
-          <h3 class="loop-card__title">하루 목표 정하기</h3>
-          <p class="loop-card__body">줄이고 싶은 앱과 하루 목표 시간을 설정합니다. Apple 기본 Screen Time API로 기기 안에서만 안전하게 작동합니다.</p>
-        </div>
-        <div class="loop-card">
-          <span class="loop-card__num">02</span>
-          <h3 class="loop-card__title">쓸수록 납작해지는 유령</h3>
-          <p class="loop-card__body">스크롤이 길어질수록 유령이 단계별로 납작해집니다. 딱딱한 그래프 대신 눈으로 바로 체감되는 피드백을 줍니다.</p>
-        </div>
-        <div class="loop-card">
-          <span class="loop-card__num">03</span>
-          <h3 class="loop-card__title">아침마다 새로 시작</h3>
-          <p class="loop-card__body">죄책감을 주는 강제 차단 대신, 자고 일어나면 유령이 다시 원래 모습으로 회복됩니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="case-wilty-2" data-ga-view="case_read">
-      <h2 class="section__label">화면</h2>
-      <div class="screens">
-        <figure class="screen">
-          <div class="screen__frame"><img src="../assets/img/shot-wilty-1.png" alt="Spookie 홈 화면" loading="lazy" /></div>
-          <figcaption class="screen__cap">홈 — 실시간 유령 상태</figcaption>
-        </figure>
-        <figure class="screen">
-          <div class="screen__frame"><img src="../assets/img/shot-wilty-2.png" alt="Spookie 캐릭터 꾸미기 화면" loading="lazy" /></div>
-          <figcaption class="screen__cap">유령과 방 꾸미기</figcaption>
-        </figure>
-        <figure class="screen">
-          <div class="screen__frame"><img src="../assets/img/shot-wilty-3.png" alt="Spookie 집중 타이머 화면" loading="lazy" /></div>
-          <figcaption class="screen__cap">유령을 다시 세우는 집중 타이머</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2 class="section__label">만든 이유</h2>
-      <div>
-        <p class="section__lead">대부분의 디톡스 앱은 차단 횟수만 보여 주고, 곧 왜 줄이려 했는지 잊게 됩니다. Spookie는 스크린타임을 내가 아끼고 싶은 작은 유령의 상태로 바꿔 보여 줍니다.</p>
-        <details class="dev-notes">
-          <summary>개발 노트 보기</summary>
-          <div class="dev-notes__content">
-            <p class="loop-card__body">VPN이나 외부 서버 전송 없이 Apple 기본 Screen Time API로 기기 내에서만 처리하도록 설계했습니다. 도트스튜디오에서 1월 출시를 목표로 디자인·개발 중입니다.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2 class="section__label">소식</h2>
-      <div class="app-footer-cta">
-        <div>
-          <h3 class="app-footer-cta__title">납작해진 유령을 보면 폰을 내려놓게 될까요?</h3>
-          <p class="app-footer-cta__sub">@spookie.app에서 출시 소식과 미리보기를 확인해 보세요.</p>
-        </div>
-        <div class="app-hero__actions">
-          <a class="link-pill" href="https://www.instagram.com/spookie.app/" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="footer" data-ga-label="instagram_wilty"><svg class="link-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
-          <a class="link-pill" href="https://www.threads.com/@spookie.app" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="footer" data-ga-label="threads_wilty"><svg class="link-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-3.2 5.9"/><path d="M15.5 11.5c0 2.5-1.5 4-3.5 4s-3.5-1.2-3.5-3 1.5-3 3.5-3c1.8 0 3.2 1 3.5 2.5v1.5c0 1.4.8 2.2 2 2.2 1.2 0 2-1.2 2-3.7"/></svg>Threads <span class="link-pill__arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <nav class="page-nav" aria-label="다른 앱 이동">
-      <a class="page-nav__link" href="../tailbite/" data-ga="project_open" data-ga-place="pagenav" data-ga-label="tailbite"><span class="nav-arrow nav-arrow--left" aria-hidden="true">←</span> 이전 · Push to Mars</a>
-      <a class="page-nav__link" href="../" data-ga="project_open" data-ga-place="pagenav" data-ga-label="home">Dot Studio 홈 <span class="nav-arrow nav-arrow--right" aria-hidden="true">→</span></a>
-    </nav>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <span>© 2026 Dot Studio</span>
-      <span><a href="../" data-ga="project_open" data-ga-place="footer" data-ga-label="home">Home</a> · <a href="mailto:upendjh@gmail.com" data-ga="contact_open" data-ga-place="footer">upendjh@gmail.com</a></span>
     </div>
-  </footer>
+  </section>
+
+  <!-- 2. 4-STAGE SQUISH + INTERACTIVE SIMULATOR (Soft Lavender #E6DDF3) -->
+  <section class="sp-band sp-band--lavender" id="squish">
+    <div class="wrap">
+      <h2 data-l="en">The more you scroll,<br>the flatter it gets.</h2>
+      <h2 data-l="ko">스크롤할수록<br>유령이 납작해집니다.</h2>
+
+      <div class="squish-grid">
+        <div class="squish-card">
+          <span class="squish-card__label mono" data-l="en">morning</span>
+          <span class="squish-card__label mono" data-l="ko">아침</span>
+          <img src="../assets/img/spookie/ghost-s1.png" alt="Spookie stage 1 morning" loading="lazy" />
+        </div>
+        <div class="squish-card">
+          <span class="squish-card__label mono" data-l="en">a bit of scrolling</span>
+          <span class="squish-card__label mono" data-l="ko">조금 스크롤</span>
+          <img src="../assets/img/spookie/ghost-s2.png" alt="Spookie stage 2 a bit of scrolling" loading="lazy" />
+        </div>
+        <div class="squish-card">
+          <span class="squish-card__label mono" data-l="en">a lot of scrolling</span>
+          <span class="squish-card__label mono" data-l="ko">많이 스크롤</span>
+          <img src="../assets/img/spookie/ghost-s3.png" alt="Spookie stage 3 a lot of scrolling" loading="lazy" />
+        </div>
+        <div class="squish-card">
+          <span class="squish-card__label mono" data-l="en">daily goal reached</span>
+          <span class="squish-card__label mono" data-l="ko">목표 시간 초과</span>
+          <img src="../assets/img/spookie/ghost-s4.png" alt="Spookie stage 4 completely flat" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- Interactive Scroll Simulator -->
+      <div class="sp-sim">
+        <div class="sp-sim__stage">
+          <img id="sp-sim-img" src="../assets/img/spookie/ghost-s1.png" alt="Interactive Spookie ghost" />
+        </div>
+        <div>
+          <p class="mono" style="font-size:12px; color:#6f6590; margin-bottom:6px;" data-l="en">INTERACTIVE PREVIEW</p>
+          <p class="mono" style="font-size:12px; color:#6f6590; margin-bottom:6px;" data-l="ko">직접 체험해 보기</p>
+          <strong style="font-size:20px; display:block;" id="sp-sim-status">0m scrolled — Fresh &amp; fluffy!</strong>
+          <input class="sp-sim__slider" id="sp-sim-slider" type="range" min="0" max="180" value="0" aria-label="Minutes scrolled" />
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <span class="mono" style="font-size:13px; color:#6f6590;" id="sp-sim-mins">0 min / 180 min limit</span>
+            <button class="sp-sim__btn" type="button" id="sp-bounce-btn"><span data-l="en">Finish a focus timer (+1 stage)</span><span data-l="ko">집중 타이머 완료 (+1단계 회복)</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BOUNCE BACK + AUTOPLAY REEL VIDEO (Warm Cream #F4EFE6) -->
+  <section class="sp-band sp-band--cream" id="case-wilty-1" data-ga-view="case_read">
+    <div class="wrap sp-split">
+      <div>
+        <h2 data-l="en">Finish a timer.<br>It bounces back.</h2>
+        <h2 data-l="ko">타이머를 끝내면<br>다시 일어납니다.</h2>
+        <p class="sp-lead" data-l="en">One step per timer. Fresh again every morning — no guilt streaks or harsh lockouts.</p>
+        <p class="sp-lead" data-l="ko">집중 타이머 한 번에 한 단계 회복. 자고 일어나면 다음 날 아침 다시 원래대로 돌아옵니다.</p>
+        <div class="bounce-pair">
+          <img src="../assets/img/spookie/ghost-s3.png" alt="Squished Spookie" loading="lazy" />
+          <span class="bounce-pair__arrow" aria-hidden="true">→</span>
+          <img src="../assets/img/spookie/ghost-s2.png" alt="Recovering Spookie" loading="lazy" />
+        </div>
+      </div>
+      <div>
+        <div class="phone-frame sp-phone">
+          <video autoplay muted loop playsinline poster="../assets/img/spookie/shot-wilty-1.png">
+            <source src="../assets/img/spookie/spookie-reel.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MAKE IT YOURS (Soft Mint #DDEBDD) -->
+  <section class="sp-band sp-band--mint">
+    <div class="wrap sp-split">
+      <div>
+        <h2 data-l="en">Make it yours.</h2>
+        <h2 data-l="ko">내 취향대로 꾸미세요.</h2>
+        <p class="sp-lead" data-l="en">Pick your favorite ghost shape, plush texture, and eyes. Powered by Apple's native Screen Time API — 100% on-device.</p>
+        <p class="sp-lead" data-l="ko">유령 모양, 질감, 눈 스타일을 자유롭게 고를 수 있습니다. Apple 기본 Screen Time API로 기기 안에서만 안전하게 작동합니다.</p>
+        <div class="sp-chips">
+          <span class="sp-chip" data-l="en">6 ghosts</span><span class="sp-chip" data-l="ko">유령 6종</span>
+          <span class="sp-chip" data-l="en">8 textures</span><span class="sp-chip" data-l="ko">질감 8종</span>
+          <span class="sp-chip" data-l="en">7 eye styles</span><span class="sp-chip" data-l="ko">눈 스타일 7종</span>
+        </div>
+      </div>
+      <div>
+        <div class="phone-frame sp-phone">
+          <img src="../assets/img/spookie/shot-wilty-3.png" alt="Spookie customization screen" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DARK FOOTER CTA (#17151c) -->
+  <section class="sp-band sp-band--dark" style="padding-bottom:44px;">
+    <div class="wrap">
+      <div class="sp-split">
+        <div>
+          <p class="sp-eyebrow mono">IN THE WORKS FOR iOS · JAN 2027</p>
+          <h2 data-l="en">Would a squished ghost make you put your phone down?</h2>
+          <h2 data-l="ko">납작해진 유령을 보면 폰을 내려놓게 될까요?</h2>
+          <p class="sp-lead" data-l="en">Solo dev building Spookie under Dot Studio. Follow @spookie.app for launch news.</p>
+          <p class="sp-lead" data-l="ko">도트스튜디오에서 1인 개발 중입니다. @spookie.app에서 출시 소식을 받아 보세요.</p>
+          <div class="btn-row">
+            <a class="btn btn--ghost" href="https://www.instagram.com/spookie.app/" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="footer" data-ga-label="instagram_wilty">
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram @spookie.app ↗
+            </a>
+            <a class="btn btn--ghost" href="https://www.threads.com/@spookie.app" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="footer" data-ga-label="threads_wilty">
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-3.2 5.9"/><path d="M15.5 11.5c0 2.5-1.5 4-3.5 4s-3.5-1.2-3.5-3 1.5-3 3.5-3c1.8 0 3.2 1 3.5 2.5v1.5c0 1.4.8 2.2 2 2.2 1.2 0 2-1.2 2-3.7"/></svg>Threads @spookie.app ↗
+            </a>
+          </div>
+        </div>
+        <div class="sp-hero-ghost">
+          <img src="../assets/img/spookie/ghost-hello.png" style="max-width:260px;" alt="Spookie waving goodbye" loading="lazy" />
+        </div>
+      </div>
+
+      <details class="dev-notes">
+        <summary><span data-l="en">Why I made it & solo dev notes</span><span data-l="ko">만든 이유 & 개발 노트</span></summary>
+        <p data-l="en">Most detox apps just give you a block count, and you quickly forget why you even wanted to cut down. Spookie turns screen time into a 3D companion you actually want to protect, built natively with Apple's Screen Time API with zero third-party tracking.</p>
+        <p data-l="ko">대부분의 디톡스 앱은 차단 횟수만 보여 주고 금방 왜 줄이려 했는지 잊게 됩니다. Spookie는 스크린타임을 내가 아끼고 싶은 유령의 상태로 바꿔 보여 주며, VPN이나 외부 서버 없이 Apple Screen Time API로 기기 내에서만 처리합니다.</p>
+      </details>
+
+      <nav class="cross-nav" aria-label="App navigation">
+        <a href="../tailbite/" data-ga="project_open" data-ga-place="pagenav" data-ga-label="tailbite">← <span data-l="en">Prev App · Push to Mars</span><span data-l="ko">이전 앱 · Push to Mars</span></a>
+        <a href="../" data-ga="project_open" data-ga-place="pagenav" data-ga-label="home"><span data-l="en">Dot Studio Home</span><span data-l="ko">Dot Studio 홈</span> →</a>
+      </nav>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var slider = document.getElementById('sp-sim-slider');
+      var img = document.getElementById('sp-sim-img');
+      var status = document.getElementById('sp-sim-status');
+      var mins = document.getElementById('sp-sim-mins');
+      var btn = document.getElementById('sp-bounce-btn');
+      if (!slider) return;
+      var imgs = [
+        '../assets/img/spookie/ghost-s1.png',
+        '../assets/img/spookie/ghost-s2.png',
+        '../assets/img/spookie/ghost-s3.png',
+        '../assets/img/spookie/ghost-s4.png'
+      ];
+      function update() {
+        var m = parseInt(slider.value, 10);
+        var isKo = document.documentElement.getAttribute('data-lang') === 'ko';
+        var stage = m < 35 ? 0 : m < 90 ? 1 : m < 150 ? 2 : 3;
+        img.src = imgs[stage];
+        mins.textContent = isKo ? (m + '분 / 180분 목표') : (m + ' min / 180 min limit');
+        var labelsEn = [
+          m + 'm scrolled — Fresh & fluffy!',
+          m + 'm scrolled — Starting to feel heavy...',
+          m + 'm scrolled — Getting pretty flat!',
+          m + 'm scrolled — Completely squished!'
+        ];
+        var labelsKo = [
+          m + '분 사용 — 아직 뽀송뽀송해요!',
+          m + '분 사용 — 슬슬 무거워지고 있어요...',
+          m + '분 사용 — 꽤 많이 납작해졌어요!',
+          m + '분 사용 — 완전히 납작해졌어요!'
+        ];
+        status.textContent = isKo ? labelsKo[stage] : labelsEn[stage];
+      }
+      slider.addEventListener('input', update);
+      btn.addEventListener('click', function () {
+        var m = parseInt(slider.value, 10);
+        slider.value = Math.max(0, m - 55);
+        update();
+      });
+      document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[data-lang-toggle]')) setTimeout(update, 10);
+      });
+      update();
+    })();
+  </script>
 </body>
 </html>
