@@ -23,11 +23,16 @@ html[data-lang="ko"] [data-l="en"] { display: none !important; }
 .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
 .px { image-rendering: pixelated; }
 
+:root {
+  --max: 1080px;
+  --gutter: clamp(20px, 4vw, 40px);
+}
+
 .wrap {
   width: 100%;
-  max-width: 1120px;
+  max-width: calc(var(--max) + var(--gutter) * 2);
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 var(--gutter);
 }
 
 /* ---------- Header ---------- */
@@ -35,7 +40,7 @@ html[data-lang="ko"] [data-l="en"] { display: none !important; }
   position: sticky;
   top: 0;
   z-index: 40;
-  height: 64px;
+  height: 60px;
   display: flex;
   align-items: center;
   backdrop-filter: blur(14px);
@@ -50,13 +55,13 @@ html[data-lang="ko"] [data-l="en"] { display: none !important; }
 }
 
 .nav__brand {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .nav__brand-dot {
