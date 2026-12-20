@@ -431,7 +431,6 @@
         btn.addEventListener('click', function () {
           curHero = idx;
           renderWheelMeta(false);
-          animateWheelPushup(1);
         });
         heroGrid.appendChild(btn);
       });
@@ -462,13 +461,12 @@
           clearInterval(iv);
           curHero = Math.floor(Math.random() * HEROES.length);
           renderWheelMeta(true);
-          animateWheelPushup(2);
           wheelBusy = false;
         }, 1650);
       });
 
-      pushBtn.addEventListener('click', function () { animateWheelPushup(2); });
-      wHero.addEventListener('click', function () { animateWheelPushup(1); });
+      pushBtn.addEventListener('click', function () { animateWheelPushup(3); });
+      wHero.addEventListener('click', function () { animateWheelPushup(3); });
 
       document.addEventListener('click', function (e) {
         if (e.target.closest && e.target.closest('[data-lang-toggle]')) setTimeout(function () { renderWheelMeta(false); }, 15);
