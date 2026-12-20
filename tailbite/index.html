@@ -17,7 +17,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Push to Mars","alternateName":"화성갈끄니까","operatingSystem":"iOS","applicationCategory":"HealthApplication","author":{"@type":"Person","name":"Jaehyeon Kim","alternateName":"김재현"},"publisher":{"@type":"Organization","name":"Dot Studio","email":"dot.studio.build@gmail.com","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/"},"url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/","sameAs":["https://www.instagram.com/push.to.mars/","https://www.threads.com/@push.to.mars"],"description":"One unbroken set of push-ups sets your floor on a 100-floor pixel tower, counted automatically by your iPhone camera."}</script>
   <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="../assets/css/app-landing.css?v=12" />
+  <link rel="stylesheet" href="../assets/css/app-landing.css?v=13" />
   <script src="../assets/js/lang.js"></script>
   <script src="../assets/js/ga.js"></script>
   <script src="../assets/js/analytics.js" defer></script>
@@ -69,7 +69,14 @@
         </div>
       </div>
       <div class="p2m-archer-stage">
-        <img class="px" src="../assets/img/p2m/cast-archer.png" alt="Push to Mars pixel archer" />
+        <div class="p2m-hero-rig" id="p2m-hero-rig" role="button" tabindex="0" aria-label="Tap archer to do a push-up">
+          <img class="p2m-hero-rig__char px" id="p2m-hero-char" src="../assets/img/p2m/heroes/archer_gold_stand.png" alt="Push to Mars pixel archer" />
+          <img class="p2m-hero-rig__pet px" src="../assets/img/p2m/pets/phoenix.png" alt="Phoenix pet flying beside hero" />
+        </div>
+        <button class="p2m-hero-hint mono" id="p2m-hero-push-btn" type="button">
+          <span data-l="en">Tap hero · Do a push-up (<strong id="p2m-hero-count-en">0</strong>F)</span>
+          <span data-l="ko">눌러서 푸쉬업 해보기 (<strong id="p2m-hero-count-ko">0</strong>층)</span>
+        </button>
       </div>
     </div>
   </section>
@@ -152,7 +159,43 @@
     </div>
   </section>
 
-  <!-- 4. TOWER & GODDESS ARTWORK CARDS -->
+  <!-- 4. WHEEL OF FORTUNE · 7 HEROES & 7 PETS -->
+  <section class="p2m-band" id="heroes">
+    <div class="wrap">
+      <p class="p2m-kick mono"><span data-l="en">WHEEL OF FORTUNE · 7 HEROES &amp; 7 PETS</span><span data-l="ko">운명의 수레바퀴 · 7명의 용사와 7종의 펫</span></p>
+      <h2 data-l="en">Spin the Wheel.<br><span class="p2m-gold">Meet your hero &amp; pet.</span></h2>
+      <h2 data-l="ko">운명의 수레바퀴를 돌려<br><span class="p2m-gold">용사와 펫을 만나요.</span></h2>
+      <p class="p2m-copy-sm" data-l="en">Unlock your first hero at Floor 7 with a free spin of the Wheel of Fortune. Seven pixel heroes climb and push up with you, and seven bird pets fly by your side.</p>
+      <p class="p2m-copy-sm" data-l="ko">7층에 오르면 운명의 수레바퀴로 첫 용사를 무료로 뽑아요. 7명의 용사가 함께 푸쉬업을 하고, 7종의 펫이 곁에서 같이 날아다녀요.</p>
+
+      <div class="p2m-wheel-grid">
+        <div class="p2m-wheel-stage">
+          <div class="p2m-wheel-box" id="p2m-wheel-box">
+            <img class="p2m-wheel-ring px" id="p2m-wheel-ring" src="../assets/img/p2m/wheel_ring.png" alt="Wheel of Fortune" />
+            <img class="p2m-wheel-hero px" id="p2m-wheel-hero" src="../assets/img/p2m/heroes/archer_gold_stand.png" alt="Selected hero" />
+            <img class="p2m-wheel-pet px" id="p2m-wheel-pet" src="../assets/img/p2m/pets/phoenix.png" alt="Selected pet" />
+          </div>
+          <div class="p2m-wheel-meta">
+            <div class="p2m-wheel-name" id="p2m-wheel-name">Archer + Phoenix</div>
+            <div class="p2m-wheel-sub" id="p2m-wheel-sub">Tap the wheel or pick any hero &amp; pet below.</div>
+          </div>
+          <div class="p2m-wheel-btns">
+            <button class="btn btn--primary" type="button" id="p2m-spin-btn"><span data-l="en">Spin the Wheel</span><span data-l="ko">운명의 수레바퀴 돌리기</span></button>
+            <button class="btn btn--ghost" type="button" id="p2m-demo-push-btn"><span data-l="en">Animate push-up</span><span data-l="ko">푸쉬업 동작 보기</span></button>
+          </div>
+        </div>
+
+        <div>
+          <p class="p2m-roster-label mono"><span data-l="en">7 HEROES (TAP TO SWITCH)</span><span data-l="ko">용사 7종 (눌러서 변경)</span></p>
+          <div class="p2m-roster-grid" id="p2m-hero-grid"></div>
+          <p class="p2m-roster-label mono"><span data-l="en">7 PETS (FLY BY YOUR SIDE)</span><span data-l="ko">펫 7종 (곁에서 함께 비행)</span></p>
+          <div class="p2m-roster-grid" id="p2m-pet-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TOWER & GODDESS ARTWORK CARDS -->
   <section class="p2m-band">
     <div class="wrap">
       <div class="p2m-art-grid">
@@ -244,6 +287,184 @@
         if (e.target.closest && e.target.closest('[data-lang-toggle]')) setTimeout(update, 10);
       });
       update();
+    })();
+
+    (function () {
+      var HEROES = [
+        { k: 'archer', en: 'Archer', ko: '궁수' },
+        { k: 'alch', en: 'Alchemist', ko: '연금술사' },
+        { k: 'bard', en: 'Bard', ko: '음유시인' },
+        { k: 'knight', en: 'Knight', ko: '기사' },
+        { k: 'monk', en: 'Monk', ko: '수도승' },
+        { k: 'priest', en: 'Priest', ko: '사제' },
+        { k: 'shield', en: 'Shield', ko: '방패병' }
+      ];
+      var PETS = [
+        { k: 'phoenix', en: 'Phoenix', ko: '불사조' },
+        { k: 'owl', en: 'Owl', ko: '올빼미' },
+        { k: 'eagle', en: 'Eagle', ko: '독수리' },
+        { k: 'crow', en: 'Crow', ko: '까마귀' },
+        { k: 'peacock', en: 'Peacock', ko: '공작' },
+        { k: 'silver', en: 'Silver Bird', ko: '은빛새' },
+        { k: 'swan', en: 'Swan', ko: '백조' }
+      ];
+
+      function heroSrc(k, pose) {
+        return '../assets/img/p2m/heroes/' + k + '_gold_' + pose + '.png';
+      }
+      function petSrc(k) {
+        return '../assets/img/p2m/pets/' + k + '.png';
+      }
+
+      /* 1. Hero interactive push-up */
+      var rig = document.getElementById('p2m-hero-rig');
+      var heroChar = document.getElementById('p2m-hero-char');
+      var heroBtn = document.getElementById('p2m-hero-push-btn');
+      var cntEn = document.getElementById('p2m-hero-count-en');
+      var cntKo = document.getElementById('p2m-hero-count-ko');
+      var reps = 0;
+      var heroBusy = false;
+
+      function doHeroPushup() {
+        if (heroBusy || !heroChar) return;
+        heroBusy = true;
+        rig.classList.add('is-pushing');
+        heroChar.src = heroSrc('archer', 'frontup');
+        setTimeout(function () {
+          heroChar.src = heroSrc('archer', 'frontdown');
+        }, 140);
+        setTimeout(function () {
+          heroChar.src = heroSrc('archer', 'frontup');
+          reps += 1;
+          if (cntEn) cntEn.textContent = reps;
+          if (cntKo) cntKo.textContent = reps;
+          var pop = document.createElement('span');
+          pop.className = 'p2m-pop mono';
+          pop.textContent = '+' + reps + 'F';
+          rig.appendChild(pop);
+          setTimeout(function () { pop.remove(); }, 750);
+        }, 360);
+        setTimeout(function () {
+          heroChar.src = heroSrc('archer', 'stand');
+          rig.classList.remove('is-pushing');
+          heroBusy = false;
+        }, 620);
+      }
+
+      if (rig) {
+        rig.addEventListener('click', doHeroPushup);
+        rig.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doHeroPushup(); }
+        });
+      }
+      if (heroBtn) heroBtn.addEventListener('click', doHeroPushup);
+
+      /* 2. Wheel of Fortune + 7 Heroes & 7 Pets */
+      var ring = document.getElementById('p2m-wheel-ring');
+      var wHero = document.getElementById('p2m-wheel-hero');
+      var wPet = document.getElementById('p2m-wheel-pet');
+      var wName = document.getElementById('p2m-wheel-name');
+      var wSub = document.getElementById('p2m-wheel-sub');
+      var spinBtn = document.getElementById('p2m-spin-btn');
+      var pushBtn = document.getElementById('p2m-demo-push-btn');
+      var heroGrid = document.getElementById('p2m-hero-grid');
+      var petGrid = document.getElementById('p2m-pet-grid');
+      if (!ring || !heroGrid || !petGrid) return;
+
+      var curHero = 0;
+      var curPet = 0;
+      var deg = 0;
+      var wheelBusy = false;
+
+      function isKo() { return document.documentElement.getAttribute('data-lang') === 'ko'; }
+
+      function renderWheelMeta(justSpun) {
+        var h = HEROES[curHero];
+        var p = PETS[curPet];
+        wHero.src = heroSrc(h.k, 'stand');
+        wPet.src = petSrc(p.k);
+        wName.textContent = isKo() ? (h.ko + ' + ' + p.ko) : (h.en + ' + ' + p.en);
+        wSub.textContent = justSpun
+          ? (isKo() ? '운명의 수레바퀴가 뽑아 준 조합이에요!' : 'The Wheel of Fortune chose your pair!')
+          : (isKo() ? '수레바퀴를 돌리거나 아래에서 용사·펫을 직접 골라 보세요.' : 'Spin the wheel or pick any hero and pet below.');
+        heroGrid.querySelectorAll('.p2m-roster-btn').forEach(function (b, idx) {
+          b.classList.toggle('is-active', idx === curHero);
+        });
+        petGrid.querySelectorAll('.p2m-roster-btn').forEach(function (b, idx) {
+          b.classList.toggle('is-active', idx === curPet);
+        });
+      }
+
+      function animateWheelPushup(cycles) {
+        var h = HEROES[curHero];
+        var count = cycles || 2;
+        var step = 0;
+        function next() {
+          if (step >= count * 2) {
+            wHero.src = heroSrc(h.k, 'stand');
+            return;
+          }
+          wHero.src = heroSrc(h.k, step % 2 === 0 ? 'frontdown' : 'frontup');
+          step += 1;
+          setTimeout(next, 210);
+        }
+        wHero.src = heroSrc(h.k, 'frontup');
+        setTimeout(next, 120);
+      }
+
+      HEROES.forEach(function (h, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'p2m-roster-btn' + (idx === 0 ? ' is-active' : '');
+        btn.innerHTML = '<img class="px" src="' + heroSrc(h.k, 'stand') + '" alt="' + h.en + '" /><span data-l="en">' + h.en + '</span><span data-l="ko">' + h.ko + '</span>';
+        btn.addEventListener('click', function () {
+          curHero = idx;
+          renderWheelMeta(false);
+          animateWheelPushup(1);
+        });
+        heroGrid.appendChild(btn);
+      });
+
+      PETS.forEach(function (p, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'p2m-roster-btn' + (idx === 0 ? ' is-active' : '');
+        btn.innerHTML = '<img class="px" src="' + petSrc(p.k) + '" alt="' + p.en + '" /><span data-l="en">' + p.en + '</span><span data-l="ko">' + p.ko + '</span>';
+        btn.addEventListener('click', function () {
+          curPet = idx;
+          renderWheelMeta(false);
+        });
+        petGrid.appendChild(btn);
+      });
+
+      spinBtn.addEventListener('click', function () {
+        if (wheelBusy) return;
+        wheelBusy = true;
+        deg += 720 + Math.floor(Math.random() * 360);
+        ring.style.transform = 'rotate(' + deg + 'deg)';
+        var tick = 0;
+        var iv = setInterval(function () {
+          tick += 1;
+          wHero.src = heroSrc(HEROES[tick % HEROES.length].k, 'stand');
+          wPet.src = petSrc(PETS[tick % PETS.length].k);
+        }, 120);
+        setTimeout(function () {
+          clearInterval(iv);
+          curHero = Math.floor(Math.random() * HEROES.length);
+          curPet = Math.floor(Math.random() * PETS.length);
+          renderWheelMeta(true);
+          animateWheelPushup(2);
+          wheelBusy = false;
+        }, 1650);
+      });
+
+      pushBtn.addEventListener('click', function () { animateWheelPushup(2); });
+      wHero.addEventListener('click', function () { animateWheelPushup(1); });
+
+      document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[data-lang-toggle]')) setTimeout(function () { renderWheelMeta(false); }, 15);
+      });
+      renderWheelMeta(false);
     })();
   </script>
 </body>

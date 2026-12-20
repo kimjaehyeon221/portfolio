@@ -1077,6 +1077,247 @@ body.theme-spookie {
   border-color: rgba(27, 26, 23, 0.3);
 }
 
+/* Push to Mars Animated Hero + Wheel of Fortune + 7 Heroes & 7 Pets */
+.p2m-archer-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.p2m-hero-rig {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.p2m-hero-rig__char {
+  width: 210px;
+  height: 210px;
+  object-fit: contain;
+  animation: p2mBreathe 2.6s ease-in-out infinite;
+  transition: transform 140ms ease;
+}
+
+.p2m-hero-rig.is-pushing .p2m-hero-rig__char {
+  animation: none;
+}
+
+.p2m-hero-rig__pet {
+  position: absolute;
+  top: 10px;
+  right: 4px;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  animation: p2mFloat 2.8s ease-in-out infinite;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(240, 189, 74, 0.35));
+}
+
+.p2m-hero-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f0bd4a;
+  background: rgba(240, 189, 74, 0.1);
+  border: 1px solid rgba(240, 189, 74, 0.28);
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+.p2m-hero-hint:hover {
+  background: rgba(240, 189, 74, 0.18);
+  transform: translateY(-1px);
+}
+
+.p2m-pop {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 800;
+  font-size: 15px;
+  color: #f0bd4a;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  animation: p2mPopUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes p2mBreathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-5px) scaleY(1.02); }
+}
+
+@keyframes p2mFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(4deg); }
+}
+
+@keyframes p2mPopUp {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.85); }
+  25% { opacity: 1; transform: translate(-50%, -8px) scale(1.1); }
+  100% { opacity: 0; transform: translate(-50%, -34px) scale(1); }
+}
+
+/* Wheel of Fortune + 7 Heroes & 7 Pets */
+.p2m-wheel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 36px;
+  align-items: center;
+  margin-top: 28px;
+}
+
+.p2m-wheel-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 48%, rgba(240, 189, 74, 0.12), rgba(255, 255, 255, 0.02) 65%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.p2m-wheel-box {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.p2m-wheel-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.92;
+  transition: transform 1.65s cubic-bezier(0.14, 0.92, 0.24, 1);
+  filter: drop-shadow(0 0 22px rgba(240, 189, 74, 0.25));
+}
+
+.p2m-wheel-hero {
+  position: relative;
+  z-index: 2;
+  width: 132px;
+  height: 132px;
+  object-fit: contain;
+  cursor: pointer;
+  animation: p2mBreathe 2.4s ease-in-out infinite;
+}
+
+.p2m-wheel-pet {
+  position: absolute;
+  z-index: 3;
+  top: 24px;
+  right: 26px;
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  animation: p2mFloat 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 6px 12px rgba(90, 214, 208, 0.3));
+}
+
+.p2m-wheel-meta {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.p2m-wheel-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f4efe6;
+}
+
+.p2m-wheel-sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: rgba(244, 239, 230, 0.68);
+}
+
+.p2m-wheel-btns {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.p2m-roster-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 230, 0.56);
+  margin: 0 0 10px;
+}
+
+.p2m-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.p2m-roster-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f4efe6;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.p2m-roster-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(240, 189, 74, 0.5);
+  background: rgba(240, 189, 74, 0.08);
+}
+
+.p2m-roster-btn.is-active {
+  border-color: #f0bd4a;
+  background: rgba(240, 189, 74, 0.14);
+}
+
+.p2m-roster-btn img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+@media (max-width: 860px) {
+  .p2m-wheel-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+@media (max-width: 480px) {
+  .p2m-roster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .p2m-roster-btn img { width: 40px; height: 40px; }
+}
+
 /* Tactile jelly squish-bounce on Spookie tap */
 .sp-squishable {
   cursor: pointer;
