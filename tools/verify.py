@@ -156,6 +156,13 @@ def main() -> int:
     check("2028" in home, "소개에 졸업 예정 한 줄 있음")
 
     # 첫 화면 캐릭터 — 네 앱 대표 캐릭터가 접힘선 위에 있고, 목록 썸네일과 같은 그림을 쓰지 않는가
+    # GA4 — 모든 쪽에 ga.js(측정 ID)가 analytics.js보다 먼저 붙어 있는가 (D77)
+    ga_src = read(ROOT / "assets/js/ga.js")
+    check("G-NEMT8REKHH" in ga_src, "ga.js에 GA4 측정 ID 있음")
+    for page in ["index.html", "tailbite/index.html", "wilty/index.html", "ghost-orchard/index.html", "pushup-dwarf/index.html", "dotstudio/index.html"]:
+        src = read(ROOT / page)
+        ok = "assets/js/ga.js" in src and "assets/js/analytics.js" in src and src.index("assets/js/ga.js") < src.index("assets/js/analytics.js")
+        check(ok, f"{page}: ga.js → analytics.js 순서로 붙음")
     check("meta:home:hero-cast" in home, "홈 첫 화면 캐릭터 마커 있음")
     for p in app_list:
         check(
