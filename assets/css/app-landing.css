@@ -1099,9 +1099,10 @@ body.theme-spookie {
   -webkit-tap-highlight-color: transparent;
 }
 
-.p2m-hero-rig__char {
-  width: 210px;
-  height: 210px;
+.p2m-archer-stage .p2m-hero-rig__char {
+  width: 204px;
+  height: 204px;
+  max-width: none;
   object-fit: contain;
   animation: p2mBreathe 2.6s ease-in-out infinite;
   transition: transform 140ms ease;
@@ -1111,12 +1112,13 @@ body.theme-spookie {
   animation: none;
 }
 
-.p2m-hero-rig__pet {
+.p2m-archer-stage .p2m-hero-rig__pet {
   position: absolute;
-  top: 10px;
-  right: 4px;
-  width: 72px;
-  height: 72px;
+  top: -8px;
+  right: -28px;
+  width: 68px;
+  height: 68px;
+  max-width: none;
   object-fit: contain;
   animation: p2mFloat 2.8s ease-in-out infinite;
   pointer-events: none;
