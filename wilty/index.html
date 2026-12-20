@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://portfolio-eight-ruddy-no3rqznign.vercel.app/wilty/" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="../assets/css/app-landing.css?v=4" />
+  <link rel="stylesheet" href="../assets/css/app-landing.css?v=5" />
   <script src="../assets/js/lang.js"></script>
   <script src="../assets/js/ga.js"></script>
   <script src="../assets/js/analytics.js" defer></script>
@@ -54,8 +54,8 @@
           </a>
         </div>
       </div>
-      <div class="sp-hero-ghost">
-        <img src="../assets/img/spookie/hello-cover.png" alt="Spookie 3D ghost mascot" />
+      <div class="sp-hero-ghost" style="position:relative;">
+        <img class="sp-squishable" src="../assets/img/spookie/hello-cover.png" alt="Spookie 3D ghost mascot" />
       </div>
     </div>
   </section>
@@ -153,7 +153,7 @@
           <span class="prop-stage__hint mono" data-l="en">Drag props anywhere</span>
           <span class="prop-stage__hint mono" data-l="ko">소품을 끌어 옮겨 보세요</span>
           <button class="prop-stage__reset" type="button" id="prop-reset"><span data-l="en">Reset</span><span data-l="ko">초기화</span></button>
-          <img class="prop-stage__ghost" src="../assets/img/spookie/ghost-s1.png" alt="Spookie ready for props" />
+          <img class="prop-stage__ghost sp-squishable" id="prop-ghost" src="../assets/img/spookie/ghost-s1.png" alt="Spookie ready for props" />
         </div>
 
         <div class="prop-tray">
@@ -347,6 +347,28 @@
 
       document.addEventListener('click', function (e) {
         if (e.target.closest && e.target.closest('[data-lang-toggle]')) setTimeout(renderTray, 10);
+      });
+
+      /* Tap-to-squish jelly bounce on Spookie */
+      var linesEn = ['boo! 👻', 'squishy!', 'put your phone down 👀', 'so soft ✨'];
+      var linesKo = ['말랑! 👻', '꾸욱~', '폰 내려놓을 시간 👀', '폭신폭신 ✨'];
+      var tapIdx = 0;
+      document.querySelectorAll('.sp-squishable').forEach(function (el) {
+        el.addEventListener('click', function () {
+          el.classList.remove('is-boing');
+          void el.offsetWidth;
+          el.classList.add('is-boing');
+          var host = el.parentElement;
+          if (!host) return;
+          var isKo = document.documentElement.getAttribute('data-lang') === 'ko';
+          var pool = isKo ? linesKo : linesEn;
+          var note = document.createElement('span');
+          note.className = 'sp-pop-note';
+          note.textContent = pool[tapIdx % pool.length];
+          tapIdx += 1;
+          host.appendChild(note);
+          setTimeout(function () { note.remove(); }, 920);
+        });
       });
     })();
   </script>
