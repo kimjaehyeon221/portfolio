@@ -1917,3 +1917,28 @@ html[data-app="wilty"] {
 /* Review pass: no sideways scroll, equal-height hero buttons */
 html { overflow-x: clip; }
 .hero__cta { border: 1px solid transparent; }
+
+/* Home hero uses the same type spec as the app pages (h1 / lead) */
+.home-page .hero { padding: 88px 0 56px; }
+.home-page .hero h1 {
+  font-size: clamp(40px, 5.8vw, 68px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  min-height: 1.08em;
+  word-break: keep-all;
+  text-wrap: wrap;
+}
+.home-page .hero__lead {
+  margin-top: 20px;
+  font-size: clamp(17px, 1.9vw, 20px);
+  line-height: 1.55;
+}
+.home-page .section__label [data-l="ko"] { font-family: var(--font); letter-spacing: 0; }
+@media (max-width: 820px) {
+  .home-page .hero { padding: 56px 0 40px; }
+}
+@media (max-width: 620px) {
+  /* the longest typed line wraps to two lines here: reserve both so nothing jumps */
+  .home-page .hero h1 { min-height: 2.16em; }
+}

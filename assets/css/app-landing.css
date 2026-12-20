@@ -1571,22 +1571,30 @@ html[data-lang="ko"] #sp-sim-mins {
 
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
-/* App Store badge: not a link before launch, note always visible underneath */
-.hero-cta-bar { align-items: flex-start; }
-.store-badge { flex-direction: column; align-items: flex-start; gap: 6px; }
-span.store-badge__link { cursor: default; opacity: 1; }
-span.store-badge__link:hover { transform: none; }
+/* App Store badge: tap it before launch and a note pops up right under it */
+.store-badge__link { cursor: pointer; opacity: 1; }
 .store-badge__note {
-  position: static;
-  opacity: 1;
-  transform: none;
-  padding: 0;
-  border-radius: 0;
-  white-space: normal;
-  pointer-events: auto;
+  left: 50%;
+  top: calc(100% + 10px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -4px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
 }
-.theme-p2m .store-badge__note { background: none; border: 0; color: #a9a4c0; }
-.theme-spookie .store-badge__note { background: none; color: rgba(27, 26, 23, 0.6); }
+.store-badge.is-noted .store-badge__note {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.theme-p2m .store-badge__note { background: #f4efe2; color: #0c0b16; border: 0; }
+.theme-spookie .store-badge__note { background: #1b1a17; color: #F5E6A8; }
 
 /* Copy: no orphaned last word */
 .p2m-copy-sm { max-width: 30em; }
@@ -1662,3 +1670,80 @@ span.store-badge__link:hover { transform: none; }
   .prop-btn span { font-size: 11px; letter-spacing: -0.03em; }
 }
 .p2m-art-card__box h3 { text-wrap: balance; }
+
+/* =========================================================================
+   One hero spec for both app pages (same padding, grid, type, art box)
+   ========================================================================= */
+.nb { white-space: nowrap; }
+
+.p2m-hero,
+.sp-band--yellow { padding: 72px 0; }
+
+.p2m-hero .p2m-split,
+.sp-band--yellow .sp-split {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 56px;
+}
+
+.p2m-hero h1,
+.sp-band h1 {
+  font-size: clamp(40px, 5.8vw, 68px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin-bottom: 20px;
+}
+
+.p2m-sub,
+.sp-lead {
+  font-size: clamp(17px, 1.9vw, 20px);
+  font-weight: 400;
+  line-height: 1.55;
+  max-width: 30em;
+  margin-bottom: 32px;
+}
+.p2m-hero .p2m-sub,
+.sp-band--yellow .sp-lead { margin-bottom: 0; }
+.hero-cta-bar { margin-top: 32px; }
+
+/* Art column: same 460px box on both pages */
+.p2m-archer-stage,
+.sp-band--yellow .sp-hero-ghost { min-height: 460px; }
+.sp-band--yellow .sp-hero-ghost { align-items: center; }
+.sp-band--yellow .sp-hero-ghost img { height: 400px; max-width: 100%; }
+.p2m-hero-rig { width: 400px; height: 400px; max-width: 100%; }
+.p2m-archer-stage .p2m-hero-rig__char { width: 400px; height: 400px; }   /* 200px sprite at exactly 2x */
+.p2m-archer-stage .p2m-hero-rig__pet { width: 128px; height: 128px; top: 46px; left: -34px; }   /* 128px sprite at 1x */
+
+/* Sections below the hero share one rhythm too */
+.sp-band { padding: 96px 0; }
+.sp-band--yellow { padding: 72px 0; }
+.p2m-band h2,
+.sp-band h2 { font-size: clamp(32px, 4.4vw, 52px); margin-bottom: 20px; }
+.lang-btn { line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .p2m-band,
+  .sp-band { padding: 64px 0; }
+  .p2m-hero,
+  .sp-band--yellow { padding: 56px 0 64px; }
+  .p2m-hero .p2m-split,
+  .sp-band--yellow .sp-split {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .p2m-archer-stage,
+  .sp-band--yellow .sp-hero-ghost { min-height: 300px; }
+  .sp-band--yellow .sp-hero-ghost img { height: 280px; }
+  .p2m-hero-rig { width: 240px; height: 200px; }
+  .p2m-archer-stage .p2m-hero-rig__char { width: 200px; height: 200px; }
+  .p2m-archer-stage .p2m-hero-rig__pet { width: 64px; height: 64px; top: 14px; left: -6px; }
+}
+
+/* Hero ghost render has the band colour baked in: feather its edges so no box can show */
+.sp-band--yellow .sp-hero-ghost img {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 8%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 8%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+}

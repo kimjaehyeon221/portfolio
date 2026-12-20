@@ -1,4 +1,4 @@
-/* App Store 링크 — 출시 전에는 배지 아래에 출시 예정 안내를 항상 보여 준다. */
+/* App Store 링크 — 출시 전에는 배지를 누르면 출시 예정 안내를 띄운다. */
 window.STORE_LINKS = {
   tailbite: '', // Push to Mars
   wilty: ''     // Spookie
@@ -30,7 +30,19 @@ window.STORE_LINKS = {
           for (var j = 0; j < notes.length; j++) notes[j].parentNode.removeChild(notes[j]);
           return;
         }
-        /* 출시 전: 배지는 누를 수 없고, 출시 예정 안내는 배지 아래에 항상 보인다. */
+        /* 출시 전: 배지를 누르면 배지 아래에 출시 예정 안내가 잠깐 뜬다. */
+        badge.setAttribute('role', 'button');
+        badge.setAttribute('tabindex', '0');
+        var hideTimer = null;
+        function showToast() {
+          box.classList.add('is-noted');
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(function () { box.classList.remove('is-noted'); }, 3200);
+        }
+        badge.addEventListener('click', showToast);
+        badge.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showToast(); }
+        });
       })(nodes[i]);
     }
   }
