@@ -1644,46 +1644,68 @@ html[data-app="wilty"] {
   opacity: 1;
 }
 
-/* Hero inline Dot logo drop animation */
+/* Hero inline Dot logo: circle pops out from inside D to form Dot */
 .hero__dot-logo {
   display: inline-flex;
   align-items: baseline;
   vertical-align: baseline;
   margin-left: 0.08em;
-  margin-right: 0.02em;
-  will-change: transform, opacity;
+  overflow: visible;
+  transition: opacity 180ms ease;
 }
 
 .hero__dot-logo svg {
   height: 0.72em;
   width: auto;
   display: block;
+  overflow: visible;
   transform: translateY(0.04em);
 }
 
 .hero__dot-logo.is-hidden {
   opacity: 0;
-  transform: translateY(-48px) rotate(-6deg);
 }
 
-.hero__dot-logo.is-dropping {
-  animation: heroLogoDrop 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+.hero__dot-logo .dot-logo-o {
+  transform: translate(-30.5px, -10px);
+  will-change: transform;
 }
 
-@keyframes heroLogoDrop {
+.hero__dot-logo .dot-logo-t {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.hero__dot-logo.is-popping .dot-logo-o {
+  animation: dotPopOut 0.68s cubic-bezier(0.22, 1.35, 0.36, 1) 0.14s forwards;
+}
+
+.hero__dot-logo.is-popping .dot-logo-t {
+  animation: dotTReveal 0.32s ease-out 0.42s forwards;
+}
+
+@keyframes dotPopOut {
+  0% {
+    transform: translate(-30.5px, -10px);
+  }
+  45% {
+    transform: translate(-12px, -18px);
+  }
+  78% {
+    transform: translate(2px, 1px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes dotTReveal {
   0% {
     opacity: 0;
-    transform: translateY(-48px) rotate(-6deg) scale(1.12);
-  }
-  58% {
-    opacity: 1;
-    transform: translateY(4px) rotate(1deg) scale(0.96);
-  }
-  82% {
-    transform: translateY(-3px) rotate(0deg) scale(1.02);
+    transform: translateX(-8px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) rotate(0deg) scale(1);
+    transform: translateX(0);
   }
 }
