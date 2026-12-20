@@ -1751,3 +1751,18 @@ html[data-lang="ko"] #sp-sim-mins {
 /* Two store badges side by side (App Store first), same 44px height */
 .hero-cta-bar { gap: 12px; }
 .store-badge__link img { height: 44px; width: auto; }
+
+/* Hero push-up demo: the last 3 seconds before the count resets are counted down in the hint */
+.p2m-hero-hint [hidden] { display: none !important; }
+.p2m-hero-hint strong { font-variant-numeric: tabular-nums; }
+.p2m-hero-hint.is-counting,
+.p2m-hero-hint.is-counting:hover { color: #f0bd4a; }
+
+/* English headline "37 in a row = Floor 37." is 9.52em wide: size it so it stays on one line like the Korean one */
+html[data-lang="en"] .p2m-hero h1 { font-size: min(4.6vw, 56px); }
+@media (max-width: 900px) {
+  html[data-lang="en"] .p2m-hero h1 { font-size: min(calc((100vw - 40px) / 9.95), 9vw, 56px); }
+}
+@media (max-width: 340px) {
+  html[data-lang="ko"] .p2m-hero h1 { font-size: 36px; }
+}
