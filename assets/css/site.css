@@ -1643,3 +1643,47 @@ html[data-app="wilty"] {
   border-color: var(--ink);
   opacity: 1;
 }
+
+/* Hero inline Dot logo drop animation */
+.hero__dot-logo {
+  display: inline-flex;
+  align-items: baseline;
+  vertical-align: baseline;
+  margin-left: 0.08em;
+  margin-right: 0.02em;
+  will-change: transform, opacity;
+}
+
+.hero__dot-logo svg {
+  height: 0.72em;
+  width: auto;
+  display: block;
+  transform: translateY(0.04em);
+}
+
+.hero__dot-logo.is-hidden {
+  opacity: 0;
+  transform: translateY(-48px) rotate(-6deg);
+}
+
+.hero__dot-logo.is-dropping {
+  animation: heroLogoDrop 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes heroLogoDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-48px) rotate(-6deg) scale(1.12);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(4px) rotate(1deg) scale(0.96);
+  }
+  82% {
+    transform: translateY(-3px) rotate(0deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}

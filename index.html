@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://portfolio-eight-ruddy-no3rqznign.vercel.app/" />
   <!-- meta:home:jsonld -->  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dot Studio — 김재현","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/","inLanguage":"ko"},{"@type":"Person","name":"김재현","alternateName":"Jaehyeon Kim","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/","description":"하루의 문장에 마침표를 찍는 iOS 앱 스튜디오 Dot Studio를 운영합니다.","alumniOf":{"@type":"CollegeOrUniversity","name":"연세대학교"},"owns":[{"@type":"MobileApplication","name":"Push to Mars","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/"},{"@type":"MobileApplication","name":"Spookie","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/wilty/"}]}]}</script><!-- /meta:home:jsonld -->
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./assets/css/site.css?v=7ca739" />
+  <link rel="stylesheet" href="./assets/css/site.css?v=7ca740" />
   <script src="./assets/js/ga.js"></script>
   <script src="./assets/js/analytics.js" defer></script>
 </head>
@@ -37,7 +37,7 @@
     <section class="hero">
       <p class="hero__tag">DOT STUDIO · iOS APP STUDIO</p>
       <h1 class="hero__title" id="hero-title" aria-label="하루의 문장을 마무리 짓습니다.">
-        <span class="hero__typed" id="hero-typed">오늘 푸시업을 했다</span><span class="hero__dot" id="hero-dot" aria-hidden="true">.</span>
+        <span class="hero__typed" id="hero-typed">오늘 푸시업을 했</span><span class="hero__dot-logo" id="hero-dot-logo" aria-hidden="true"><svg viewBox="9 4 82 40" fill="currentColor"><path fill-rule="evenodd" d="M9 4h11a20 20 0 0 1 0 40H9zM14.5 24a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"/><circle cx="55" cy="34" r="10"/><path d="M74 4h9v12h8v9h-8v19h-9V25h-8v-9h8z"/></svg></span><span class="hero__dot" id="hero-dot" aria-hidden="true">.</span>
       </h1>
       <p class="hero__lead">작은 행동이 문장이 되도록 iOS 앱을 만듭니다.</p>
       <p class="hero__lead hero__lead--short">작은 행동이 문장이 되도록 iOS 앱을 만듭니다.</p>
@@ -125,34 +125,51 @@
     (function () {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var typed = document.getElementById('hero-typed');
+      var dotLogo = document.getElementById('hero-dot-logo');
       var dot = document.getElementById('hero-dot');
-      if (!typed || !dot) return;
+      if (!typed || !dotLogo || !dot) return;
       var phrases = [
-        '오늘 푸시업을 했다',
-        '오늘 폰을 덜 썼다',
-        '하루의 문장을\n마무리 짓습니다'
+        { text: '오늘 푸시업을 했', useLogo: true },
+        { text: '오늘 핸드폰을 덜 썼', useLogo: true },
+        { text: '하루의 문장을\n마무리 짓습니다', useLogo: false }
       ];
       var pIdx = 0;
       function runPhrase() {
-        var text = phrases[pIdx];
+        var item = phrases[pIdx];
         var i = 0;
         typed.textContent = '';
+        dotLogo.classList.remove('is-dropping');
+        dotLogo.classList.add('is-hidden');
+        dotLogo.style.display = item.useLogo ? 'inline-flex' : 'none';
         dot.classList.remove('is-dropping');
         dot.classList.add('is-hidden');
         function step() {
           i += 1;
-          typed.innerHTML = text.slice(0, i).replace('\n', '<br />');
-          if (i < text.length) {
-            setTimeout(step, text[i - 1] === '\n' ? 130 : 52);
+          typed.innerHTML = item.text.slice(0, i).replace('\n', '<br />');
+          if (i < item.text.length) {
+            setTimeout(step, item.text[i - 1] === '\n' ? 130 : 52);
           } else {
             setTimeout(function () {
-              dot.classList.remove('is-hidden');
-              dot.classList.add('is-dropping');
-              setTimeout(function () {
-                pIdx = (pIdx + 1) % phrases.length;
-                runPhrase();
-              }, 2200);
-            }, 120);
+              if (item.useLogo) {
+                dotLogo.classList.remove('is-hidden');
+                dotLogo.classList.add('is-dropping');
+                setTimeout(function () {
+                  dot.classList.remove('is-hidden');
+                  dot.classList.add('is-dropping');
+                  setTimeout(function () {
+                    pIdx = (pIdx + 1) % phrases.length;
+                    runPhrase();
+                  }, 2200);
+                }, 220);
+              } else {
+                dot.classList.remove('is-hidden');
+                dot.classList.add('is-dropping');
+                setTimeout(function () {
+                  pIdx = (pIdx + 1) % phrases.length;
+                  runPhrase();
+                }, 2400);
+              }
+            }, 110);
           }
         }
         step();
