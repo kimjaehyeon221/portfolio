@@ -165,7 +165,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 }
 
 .hero__tag {
-  grid-column: 1 / 8;
+  grid-column: 1 / 12;
   grid-row: 1;
   font-size: var(--fs-12);
   letter-spacing: 0.04em;
@@ -173,7 +173,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 }
 
 .hero h1 {
-  grid-column: 1 / 8;
+  grid-column: 1 / 12;
   grid-row: 2;
   font-size: var(--fs-64);
   line-height: var(--lh-tight);
@@ -219,7 +219,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 }
 
 .hero__lead {
-  grid-column: 1 / 8;
+  grid-column: 1 / 12;
   grid-row: 3;
   margin-top: var(--sp-4);
   font-size: var(--fs-16);
