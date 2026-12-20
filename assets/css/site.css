@@ -1742,3 +1742,48 @@ html[data-app="wilty"] {
     transform: translateX(0);
   }
 }
+
+/* Unified Tapbots-style Dot Studio Footer */
+.site-footer--studio {
+  margin-top: var(--sp-7);
+  padding: var(--sp-7) 0 var(--sp-8);
+  border-top: 1px solid var(--line);
+  background: #fbfaf7;
+}
+
+.site-footer__studio-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-5);
+}
+
+.site-footer__brand {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.site-footer__sub {
+  font-size: 14px;
+  color: var(--ink-2);
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-footer__mail {
+  color: var(--ink) !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-footer__copy {
+  font-size: 12px;
+  color: var(--muted);
+}
