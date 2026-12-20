@@ -209,7 +209,7 @@ def render_pills(p: dict, prefix: str = "../", lang: str = "ko") -> str:
         )
     if p.get("figmaUrl"):
         pills.append(
-            f'<a class="link-pill" href="{p["figmaUrl"]}" target="_blank" rel="noopener">{"Figma design" if lang == "en" else "Figma 시안"} <span class="link-pill__arrow" aria-hidden="true">↗</span></a>'
+            f'<a class="link-pill" href="{p["figmaUrl"]}" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="detail" data-ga-label="figma_{p["slug"]}">{"Figma design" if lang == "en" else "Figma 시안"} <span class="link-pill__arrow" aria-hidden="true">↗</span></a>'
         )
     if p.get("instagram"):
         # 사이트 → 그 앱의 인스타 계정(D123). 클릭은 channel_open으로 잰다.

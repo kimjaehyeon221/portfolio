@@ -9,22 +9,31 @@
  *
  * 이벤트 이름 (기획 A · B의 KPI와 1:1)
  *   contact_open  : 메일 문의 열기 (주 행동)
- *   channel_open  : Threads · 앱 페이지 · 인스타로 이동 (보조)
+ *   channel_open  : 인스타 · 스레드 · Figma로 이동 (보조, label = instagram_<slug> 등)
+ *   lang_switch   : 앱 상세의 한국어 · 영어 버튼
  *   project_open  : 프로젝트 상세로 이동
- *   case_read     : '고친 사례' 또는 측정 표 영역이 화면에 50% 이상 보임
+ *   case_read     : 앱 상세의 '정한 것' 칸이 화면에 50% 이상 보임 (data-ga-view)
  *
  * 규칙
  *   - 내부 이동(같은 사이트 안 앵커 · 페이지)에는 UTM을 붙이지 않는다. 위 이벤트로만 잰다.
  *   - 유입은 링크 쪽에서 UTM으로 구분한다.
- *       인스타 프로필  ?utm_source=instagram&utm_medium=bio
- *       인스타 게시물  ?utm_source=instagram&utm_medium=post&utm_content=<게시물 id>
- *       스레드         ?utm_source=threads&utm_campaign=tailbite|wilty
+ *       인스타 프로필  /mars · /spookie → ?utm_source=instagram&utm_medium=bio&utm_campaign=pushtomars_prelaunch|spookie_prelaunch&utm_content=bio
+ *       스레드 프로필  /mars?utm_source=threads&utm_medium=bio&utm_campaign=<앱>_prelaunch&utm_content=bio
+ *       스레드 글      /mars?utm_source=threads&utm_medium=post&utm_campaign=<앱>_prelaunch&utm_content=post_01, post_02 …
  *       네이버 블로그  ?utm_source=naver_blog
  *       직접 보낸 링크 ?utm_source=direct_share
  *   - 내 기기에서 확인할 때만 ?internal=1 을 붙인다. 아래 코드가 그 접속을 이벤트에서 뺀다.
  */
 (function () {
-  var isInternal = /(?:\?|&)internal=1(?:&|$)/.test(window.location.search);
+  // ?internal=1 로 한 번 열면 이 기기 · 브라우저는 계속 본인 접속으로 본다(?internal=0 으로 해제)
+  var isInternal = false;
+  try {
+    var m = /(?:\?|&)internal=([01])(?:&|$)/.exec(window.location.search);
+    if (m) window.localStorage.setItem('ga-internal', m[1]);
+    isInternal = window.localStorage.getItem('ga-internal') === '1';
+  } catch (e) {
+    isInternal = /(?:\?|&)internal=1(?:&|$)/.test(window.location.search);
+  }
 
   function send(name, params) {
     if (isInternal) return;

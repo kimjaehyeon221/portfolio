@@ -9,7 +9,8 @@
   <!-- 인스타 · 스레드 프로필에 거는 짧은 주소. 측정 표시(UTM)를 붙여 앱 상세 페이지로 넘긴다.
        주소에 이미 ?utm_... 이 붙어 오면 그 값을 그대로 넘긴다. -->
   <script>
-    var q = window.location.search || '?utm_source=instagram&utm_medium=bio&utm_campaign=pushtomars_prelaunch&utm_content=bio';
+    var q = window.location.search;
+    if (!/[?&]utm_source=/.test(q)) q = (q ? q + '&' : '?') + 'utm_source=instagram&utm_medium=bio&utm_campaign=pushtomars_prelaunch&utm_content=bio';
     if (!/[?&]lang=/.test(q)) q += '&lang=en';
     window.location.replace('../tailbite/' + q);
   </script>
