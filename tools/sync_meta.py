@@ -295,7 +295,7 @@ def detail_values(p: dict, lang: str = "ko") -> dict:
     out = {k: v.strip("\n") for k, v in values.items()}
     if "en" in p:
         # 영어가 기본인 페이지(D125): 공유 미리보기(og)는 영어, 본문은 두 언어를 모두 채운다.
-        out["head-meta"] = render_head_meta(localized(p, "en"), owner=DATA_JSON["site"].get("ownerEn"), bilingual=True).strip("\n")
+        out["head-meta"] = render_head_meta(localized(p, "en"), owner=DATA_JSON["site"].get("studioEn", "Dot Studio"), bilingual=True).strip("\n")
         out.update(detail_values(p, "en"))
     return out
 
@@ -317,8 +317,11 @@ def project_ld(p: dict, url: str, desc: str) -> dict:
         return {"@type": "Organization", "name": p["name"], "url": url, "description": desc, "founder": person_ld()}
     same = [x for x in [p.get("storeUrl"), p.get("instagram") and f"https://www.instagram.com/{p['instagram']}/",
                         p.get("threads") and f"https://www.threads.com/@{p['threads']}"] if x]
+    studio = {"@type": "Organization", "name": DATA_JSON["site"].get("studioEn", "Dot Studio"), "alternateName": "도트스튜디오",
+              "url": DATA_JSON["site"]["url"] + "/dotstudio/"}
+    # 영어 기본인 출시 전 두 앱은 도트스튜디오의 앱으로 보인다(개인 이름 대신). 출시한 앱은 App Store 판매자와 같게 개인.
     ld = {"@type": "MobileApplication", "name": p["name"], "operatingSystem": "iOS", "url": url,
-          "description": desc, "author": person_ld()}
+          "description": desc, "author": studio if "en" in p else person_ld()}
     if p.get("version"):
         ld["softwareVersion"] = p["version"]
     if p.get("releasedAt"):

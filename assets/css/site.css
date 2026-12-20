@@ -578,6 +578,27 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   padding: var(--sp-9) 0 var(--sp-7);
 }
 
+.project-hero__cast {
+  display: block;
+  width: auto;
+  height: 136px;
+  margin-bottom: var(--sp-5);
+}
+
+.project-hero__cast--pixel {
+  image-rendering: pixelated;
+}
+
+.project-hero__by {
+  font-family: var(--mono);
+  font-size: var(--fs-12);
+  margin-bottom: var(--sp-2);
+}
+
+.project-hero__by a {
+  color: var(--ink-2);
+}
+
 .project-hero__date {
   font-family: var(--mono);
   font-size: var(--fs-12);
