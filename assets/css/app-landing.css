@@ -1752,11 +1752,13 @@ html[data-lang="ko"] #sp-sim-mins {
 .hero-cta-bar { gap: 12px; }
 .store-badge__link img { height: 44px; width: auto; }
 
-/* Hero push-up demo: the last 3 seconds before the count resets are counted down in the hint */
+/* Hero push-up demo: resting 5 s locks the set in; the last 3 seconds are counted down in the hint */
 .p2m-hero-hint [hidden] { display: none !important; }
 .p2m-hero-hint strong { font-variant-numeric: tabular-nums; }
 .p2m-hero-hint.is-counting,
-.p2m-hero-hint.is-counting:hover { color: #f0bd4a; }
+.p2m-hero-hint.is-counting:hover,
+.p2m-hero-hint.is-done,
+.p2m-hero-hint.is-done:hover { color: #f0bd4a; }
 
 /* English headline "37 in a row = Floor 37." is 9.52em wide: size it so it stays on one line like the Korean one */
 html[data-lang="en"] .p2m-hero h1 { font-size: min(4.6vw, 56px); }

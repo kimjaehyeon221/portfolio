@@ -17,7 +17,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Push to Mars","alternateName":"화성갈끄니까","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","author":{"@type":"Person","name":"Jaehyeon Kim","alternateName":"김재현"},"publisher":{"@type":"Organization","name":"Dot Studio","email":"dot.studio.build@gmail.com","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/"},"url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/","sameAs":["https://www.instagram.com/push.to.mars/","https://www.threads.com/@push.to.mars"],"description":"One unbroken set of push-ups sets your floor on a 100-floor pixel tower, counted automatically by your iPhone camera."}</script>
   <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="../assets/css/app-landing.css?v=27" />
+  <link rel="stylesheet" href="../assets/css/app-landing.css?v=28" />
   <script src="../assets/js/lang.js?v=3"></script>
   <script src="../assets/js/ga.js"></script>
   <script src="../assets/js/analytics.js" defer></script>
@@ -79,12 +79,12 @@
             <span data-l="ko">눌러서 푸시업 해보기 (<strong id="p2m-hero-count-ko">0</strong>층)</span>
           </span>
           <span id="p2m-hint-count" hidden>
-            <span data-l="en">Floor <strong class="js-hero-floor">0</strong> · back to 0 in <strong class="js-hero-sec">3</strong>s</span>
-            <span data-l="ko"><strong class="js-hero-floor">0</strong>층 · <strong class="js-hero-sec">3</strong>초 뒤 0층으로 돌아가요</span>
+            <span data-l="en">Locks in at Floor <strong class="js-hero-floor">0</strong> in <strong class="js-hero-sec">3</strong>s</span>
+            <span data-l="ko"><strong class="js-hero-sec">3</strong>초 뒤 <strong class="js-hero-floor">0</strong>층으로 확정돼요</span>
           </span>
-          <span id="p2m-hint-reset" hidden>
-            <span data-l="en">Set broken. Back to Floor 0.</span>
-            <span data-l="ko">끊겼어요. 다시 0층부터예요.</span>
+          <span id="p2m-hint-done" hidden>
+            <span data-l="en">Floor <strong class="js-hero-floor">0</strong> locked in! Tap to go again</span>
+            <span data-l="ko"><strong class="js-hero-floor">0</strong>층 확정! 눌러서 다시 도전</span>
           </span>
         </button>
       </div>
@@ -336,8 +336,9 @@
       var heroBusy = false;
       var hintIdle = document.getElementById('p2m-hint-idle');
       var hintCount = document.getElementById('p2m-hint-count');
-      var hintReset = document.getElementById('p2m-hint-reset');
+      var hintDone = document.getElementById('p2m-hint-done');
       var heroTimers = [];
+      var setDone = false;
 
       function setText(sel, v) {
         var els = document.querySelectorAll(sel);
@@ -350,31 +351,34 @@
         setText('.js-hero-floor', reps);
       }
       function showHint(which) {
-        if (!hintIdle || !hintCount || !hintReset) return;
+        if (!hintIdle || !hintCount || !hintDone) return;
         hintIdle.hidden = which !== 'idle';
         hintCount.hidden = which !== 'count';
-        hintReset.hidden = which !== 'reset';
-        if (heroBtn) heroBtn.classList.toggle('is-counting', which === 'count');
+        hintDone.hidden = which !== 'done';
+        if (heroBtn) {
+          heroBtn.classList.toggle('is-counting', which === 'count');
+          heroBtn.classList.toggle('is-done', which === 'done');
+        }
       }
       function clearHeroTimers() {
         for (var i = 0; i < heroTimers.length; i++) clearTimeout(heroTimers[i]);
         heroTimers = [];
       }
       function later(fn, ms) { heroTimers.push(setTimeout(fn, ms)); }
-      /* 끊기면 처음부터: 5초 동안 안 하면 0으로 돌아가고, 마지막 3초는 3·2·1로 세어 준다. */
-      function armHeroReset() {
+      /* 5초 쉬면 그 개수로 세트가 확정된다. 마지막 3초는 3·2·1로 세어 주고, 확정 뒤에 다시 누르면 새 세트가 1부터 시작한다. */
+      function armHeroConfirm() {
         clearHeroTimers();
         later(function () { setText('.js-hero-sec', 3); showHint('count'); }, 2000);
         later(function () { setText('.js-hero-sec', 2); }, 3000);
         later(function () { setText('.js-hero-sec', 1); }, 4000);
-        later(function () { setHeroReps(0); showHint('reset'); }, 5000);
-        later(function () { showHint('idle'); }, 6800);
+        later(function () { setDone = true; showHint('done'); }, 5000);
       }
 
       function doHeroPushup() {
         if (heroBusy || !heroChar) return;
         heroBusy = true;
         clearHeroTimers();
+        if (setDone) { setDone = false; setHeroReps(0); }
         showHint('idle');
         rig.classList.add('is-pushing');
         heroChar.src = heroSrc('archer', 'frontup');
@@ -384,7 +388,7 @@
         setTimeout(function () {
           heroChar.src = heroSrc('archer', 'frontup');
           setHeroReps(reps + 1);
-          armHeroReset();
+          armHeroConfirm();
           var pop = document.createElement('span');
           pop.className = 'p2m-pop mono';
           pop.textContent = document.documentElement.getAttribute('data-lang') === 'ko' ? (reps + '층!') : ('Floor ' + reps + '!');
