@@ -1051,7 +1051,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
     --fs-20: 18px;
     --rail: 0px;
     --rail-gap: 0px;
-    --header-h: 56px;
+    --header-h: 60px;
   }
 
   .site-header__nav { gap: var(--sp-4); }
@@ -1892,6 +1892,10 @@ html[data-app="wilty"] {
 @media (max-width: 820px) {
   .home-page .hero {
     padding: 56px 0 40px;
+  }
+  .home-page .hero__actions {
+    order: 5;
+    margin-top: 16px;
   }
   .home-page .section {
     padding: 40px 0;
