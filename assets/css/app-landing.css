@@ -1255,6 +1255,29 @@ body.theme-spookie {
   animation: p2mBreathe 2.4s ease-in-out infinite;
 }
 
+.p2m-pet-corner {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(244, 239, 230, 0.85);
+}
+
+.p2m-pet-corner img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  animation: p2mFloat 2.6s ease-in-out infinite;
+}
+
 .p2m-pet-note {
   margin: -4px 0 12px;
   font-size: 13px;
