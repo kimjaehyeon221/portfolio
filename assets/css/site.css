@@ -131,13 +131,14 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .site-header__nav {
   display: flex;
   align-items: center;
-  gap: var(--sp-5);
-  font-size: var(--fs-12);
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--ink-2);
 }
 
 .site-header__nav a {
-  padding: var(--sp-1) 0;
+  padding: 4px 0;
   transition: color var(--dur) var(--ease);
 }
 
@@ -145,9 +146,14 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 
 .site-header__mail {
   color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  text-decoration: none;
+  padding: 6px 12px !important;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.site-header__mail:hover {
+  border-color: var(--ink);
 }
 
 .mail-short { display: none; }
@@ -1579,4 +1585,61 @@ html[data-app="wilty"] {
 .work__thumb img.work__thumb-mascot--px {
   image-rendering: pixelated;
   filter: drop-shadow(0 0 36px rgba(80, 160, 255, 0.35));
+}
+
+/* Official Dot Studio SVG Logo & Studio Hero CTAs */
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.brand-logo {
+  height: 20px;
+  width: auto;
+  display: block;
+}
+
+.brand-logo__sub {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
+.hero__actions {
+  grid-column: 1 / 12;
+  grid-row: 4;
+  margin-top: var(--sp-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.hero__cta:hover { transform: translateY(-1px); opacity: 0.88; }
+
+.hero__cta--ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.hero__cta--ghost:hover {
+  border-color: var(--ink);
+  opacity: 1;
 }
