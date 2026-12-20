@@ -17,7 +17,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Push to Mars","alternateName":"화성갈끄니까","operatingSystem":"iOS","applicationCategory":"HealthApplication","author":{"@type":"Person","name":"Jaehyeon Kim","alternateName":"김재현"},"publisher":{"@type":"Organization","name":"Dot Studio","email":"dot.studio.build@gmail.com","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/"},"url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/","sameAs":["https://www.instagram.com/push.to.mars/","https://www.threads.com/@push.to.mars"],"description":"One unbroken set of push-ups sets your floor on a 100-floor pixel tower, counted automatically by your iPhone camera."}</script>
   <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="../assets/css/app-landing.css?v=18" />
+  <link rel="stylesheet" href="../assets/css/app-landing.css?v=19" />
   <script src="../assets/js/lang.js"></script>
   <script src="../assets/js/ga.js"></script>
   <script src="../assets/js/analytics.js" defer></script>
@@ -164,10 +164,6 @@
 
       <div class="p2m-wheel-grid">
         <div class="p2m-wheel-stage">
-          <div class="p2m-pet-corner" id="p2m-pet-corner">
-            <img class="px" id="p2m-corner-pet-img" src="../assets/img/p2m/pets/phoenix.png" alt="Selected pet" />
-            <span class="mono" id="p2m-corner-pet-name">Phoenix</span>
-          </div>
           <div class="p2m-wheel-box" id="p2m-wheel-box">
             <div class="p2m-wheel-rotor" id="p2m-wheel-rotor">
               <img class="p2m-wheel-socket px" data-sock="0" style="left:49.95%;top:92.36%;" src="../assets/img/p2m/faces/archer_face.png?v=2" alt="Archer face" />
@@ -179,7 +175,8 @@
               <img class="p2m-wheel-socket px" data-sock="6" style="left:81.16%;top:78.84%;" src="../assets/img/p2m/faces/shield_face.png?v=2" alt="Shield face" />
               <img class="p2m-wheel-ring px" src="../assets/img/p2m/wheel_ring.png" alt="Wheel of Fortune" />
             </div>
-            <img class="p2m-wheel-hero px" id="p2m-wheel-hero" src="../assets/img/p2m/heroes/archer_gold_stand.png" alt="Selected hero" />
+            <img class="p2m-wheel-hero px" id="p2m-wheel-hero" src="../assets/img/p2m/heroes/archer_gold_stand.png?v=2" alt="Selected hero" />
+            <img class="p2m-wheel-stage-pet px" id="p2m-stage-pet" src="../assets/img/p2m/pets/phoenix.png?v=2" alt="Selected pet" />
           </div>
           <div class="p2m-wheel-meta">
             <div class="p2m-wheel-name" id="p2m-wheel-name">Archer</div>
@@ -367,13 +364,13 @@
       }
       if (heroBtn) heroBtn.addEventListener('click', doHeroPushup);
 
-      /* 2. Wheel of Fortune (Floor 7 Heroes only) & Separate Iron-Tier Pets */
+      /* 2. Wheel of Fortune (appears on spin) & Companion Pet beside Hero */
+      var wheelBox = document.getElementById('p2m-wheel-box');
       var rotor = document.getElementById('p2m-wheel-rotor');
       var sockets = rotor ? rotor.querySelectorAll('.p2m-wheel-socket') : [];
       var wHero = document.getElementById('p2m-wheel-hero');
+      var stagePet = document.getElementById('p2m-stage-pet');
       var heroPet = document.getElementById('p2m-hero-pet');
-      var cornerPetImg = document.getElementById('p2m-corner-pet-img');
-      var cornerPetName = document.getElementById('p2m-corner-pet-name');
       var wName = document.getElementById('p2m-wheel-name');
       var wSub = document.getElementById('p2m-wheel-sub');
       var spinBtn = document.getElementById('p2m-spin-btn');
@@ -394,9 +391,8 @@
         var p = PETS[curPet];
         wHero.src = heroSrc(h.k, 'stand');
         if (heroPet) heroPet.src = petSrc(p.k);
-        if (cornerPetImg) cornerPetImg.src = petSrc(p.k);
-        if (cornerPetName) cornerPetName.textContent = isKo() ? ('펫 · ' + p.ko) : ('Pet · ' + p.en);
-        wName.textContent = isKo() ? h.ko : h.en;
+        if (stagePet) stagePet.src = petSrc(p.k);
+        wName.textContent = isKo() ? (h.ko + ' · ' + p.ko) : (h.en + ' · ' + p.en);
         wSub.textContent = justSpun
           ? (isKo() ? ('7명 중 ' + h.ko + '가 뽑혔어요!') : ('The Wheel of Fortune chose ' + h.en + '!'))
           : (isKo() ? '수레바퀴를 돌리거나 오른쪽에서 용사를 골라 보세요.' : 'Spin the wheel or pick any hero to preview.');
@@ -456,6 +452,7 @@
       spinBtn.addEventListener('click', function () {
         if (wheelBusy) return;
         wheelBusy = true;
+        if (wheelBox) wheelBox.classList.add('is-spinning');
         deg += 720 + Math.floor(Math.random() * 360);
         rotor.style.setProperty('--wdeg', deg + 'deg');
         var tick = 0;
@@ -467,7 +464,10 @@
           clearInterval(iv);
           curHero = Math.floor(Math.random() * HEROES.length);
           renderWheelMeta(true);
-          wheelBusy = false;
+          setTimeout(function () {
+            if (wheelBox) wheelBox.classList.remove('is-spinning');
+            wheelBusy = false;
+          }, 750);
         }, 1650);
       });
 
