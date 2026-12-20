@@ -1,7 +1,8 @@
-/* App Store 링크 — 출시 전에는 배지를 누르면 출시 예정 안내를 띄운다. */
+/* 스토어 링크 — 출시 전에는 배지를 누르면 출시 예정 안내를 띄운다.
+   출시하면 아래 주소만 채우면 배지가 스토어 링크로 바뀐다. */
 window.STORE_LINKS = {
-  tailbite: '', // Push to Mars
-  wilty: ''     // Spookie
+  tailbite: { appstore: '', play: '' }, // Push to Mars
+  wilty: { appstore: '', play: '' }     // Spookie
 };
 
 (function () {
@@ -10,7 +11,8 @@ window.STORE_LINKS = {
     for (var i = 0; i < nodes.length; i++) {
       (function (box) {
         var slug = box.getAttribute('data-store-badge');
-        var url = window.STORE_LINKS[slug];
+        var store = box.getAttribute('data-store') || 'appstore';
+        var url = (window.STORE_LINKS[slug] || {})[store];
         var badge = box.querySelector('.store-badge__link');
         if (!badge) return;
         if (url) {
@@ -21,7 +23,7 @@ window.STORE_LINKS = {
           a.rel = 'noopener';
           a.setAttribute('data-ga', 'store_open');
           a.setAttribute('data-ga-place', 'detail');
-          a.setAttribute('data-ga-label', 'appstore_' + slug);
+          a.setAttribute('data-ga-label', store + '_' + slug);
           while (badge.firstChild) a.appendChild(badge.firstChild);
           var imgs = a.querySelectorAll('img');
           for (var k = 0; k < imgs.length; k++) imgs[k].alt = imgs[k].alt.replace(/\s*\((coming soon|추후 공개)\)$/, '');
@@ -35,6 +37,8 @@ window.STORE_LINKS = {
         badge.setAttribute('tabindex', '0');
         var hideTimer = null;
         function showToast() {
+          var open = document.querySelectorAll('.store-badge.is-noted');
+          for (var n = 0; n < open.length; n++) if (open[n] !== box) open[n].classList.remove('is-noted');
           box.classList.add('is-noted');
           clearTimeout(hideTimer);
           hideTimer = setTimeout(function () { box.classList.remove('is-noted'); }, 3200);

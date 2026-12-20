@@ -4,10 +4,10 @@
 
 Last updated: 2026-12-20
 
-## Products (Coming Jan 2027 · iOS)
+## Products (Coming Jan 2027 · iOS · Android)
 
-- [Push to Mars (화성갈끄니까)](https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/): One unbroken set of push-ups sets your floor on a 100-floor pixel tower. Prop up your phone—the iPhone camera counts every rep with 6-joint pose tracking. Instagram: https://www.instagram.com/push.to.mars/ · Threads: https://www.threads.com/@push.to.mars
-- [Spookie](https://portfolio-eight-ruddy-no3rqznign.vercel.app/wilty/): A playful iOS screen-time companion. The more you scroll, the flatter your 3D ghost gets; finish a focus timer and it bounces back. Features 32 tactile 3D props. Instagram: https://www.instagram.com/spookie.app/ · Threads: https://www.threads.com/@spookie.app
+- [Push to Mars (화성갈끄니까)](https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/): One unbroken set of push-ups sets your floor on a 100-floor pixel tower. Prop up your phone—the phone camera counts every rep with 6-joint pose tracking. Instagram: https://www.instagram.com/push.to.mars/ · Threads: https://www.threads.com/@push.to.mars
+- [Spookie](https://portfolio-eight-ruddy-no3rqznign.vercel.app/wilty/): A playful screen-time companion for iOS and Android. The more you scroll, the flatter your 3D ghost gets; finish a focus timer and it bounces back. Features 32 tactile 3D props. Instagram: https://www.instagram.com/spookie.app/ · Threads: https://www.threads.com/@spookie.app
 
 ## Maker
 
