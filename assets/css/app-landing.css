@@ -1617,9 +1617,8 @@ span.store-badge__link:hover { transform: none; }
 .sim-box__head { align-items: center; }
 .sim-box__val { white-space: nowrap; flex-shrink: 0; }
 
-/* Wheel: ring stays faintly visible at rest, fewer boxes */
+/* Wheel: ring shows only while spinning; fewer boxes */
 .p2m-wheel-stage { border: 0; }
-.p2m-wheel-rotor { opacity: 0.3; }
 .p2m-wheel-stage-pet {
   top: 74px;
   left: 22px;
