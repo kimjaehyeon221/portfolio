@@ -1166,3 +1166,9 @@ html[data-lang="ko"] [data-l="en"] { display: none !important; }
 
 .lang-toggle:hover { border-color: var(--ink); }
 .lang-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* 홈 연락 칸: 앱마다 인스타 · 스레드 계정 (D123) */
+.contact__note--channels { margin-top: var(--sp-6); }
+.contact__channels { list-style: none; margin: var(--sp-2) 0 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--fs-14); }
+.contact__channels a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.contact__app { display: inline-block; min-width: 8.5em; font-weight: 600; }

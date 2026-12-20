@@ -217,6 +217,11 @@ def render_pills(p: dict, prefix: str = "../", lang: str = "ko") -> str:
         pills.append(
             f'<a class="link-pill" href="https://www.instagram.com/{handle}/" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="detail" data-ga-label="instagram_{p["slug"]}">Instagram @{handle} <span class="link-pill__arrow" aria-hidden="true">↗</span></a>'
         )
+    if p.get("threads"):
+        handle = p["threads"]
+        pills.append(
+            f'<a class="link-pill" href="https://www.threads.com/@{handle}" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="detail" data-ga-label="threads_{p["slug"]}">Threads @{handle} <span class="link-pill__arrow" aria-hidden="true">↗</span></a>'
+        )
     return "".join(pills)
 
 
@@ -311,6 +316,20 @@ def render_head_meta(p: dict, owner: str | None = None) -> str:
     )
 
 
+def render_channels() -> str:
+    """홈 연락 칸: 앱마다 연 인스타 · 스레드 계정(D123). 사이트 → 인스타 연결."""
+    rows = []
+    for p in apps():
+        if not p.get("instagram"):
+            continue
+        ig, th, slug = p["instagram"], p.get("threads"), p["slug"]
+        links = [f'<a href="https://www.instagram.com/{ig}/" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="home" data-ga-label="instagram_{slug}">Instagram @{ig}</a>']
+        if th:
+            links.append(f'<a href="https://www.threads.com/@{th}" target="_blank" rel="noopener" data-ga="channel_open" data-ga-place="home" data-ga-label="threads_{slug}">Threads @{th}</a>')
+        rows.append(f'<li><span class="contact__app">{p["name"]}</span> ' + ' · '.join(links) + '</li>')
+    return '<ul class="contact__channels">' + ''.join(rows) + '</ul>'
+
+
 def home_values() -> dict:
     live, making = counts()
     updated = DATA_JSON.get("updated", "")
@@ -320,6 +339,7 @@ def home_values() -> dict:
         "hero-cast": render_hero_cast(),
         "experience": render_experience(),
         "game-list": render_game_list(),
+        "channels": render_channels(),
         "description": (
             f"iOS 앱 {live + making}개를 혼자 만들고 운영합니다. "
             "스크린타임 앱과 운동 앱을 기획·디자인·개발·출시까지 혼자 합니다."

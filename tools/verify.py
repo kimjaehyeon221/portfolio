@@ -130,6 +130,13 @@ def main() -> int:
         if p.get("instagram"):
             check(body.count(f'https://www.instagram.com/{p["instagram"]}/') == 2, f"{p['slug']}: 인스타 @{p['instagram']} 링크가 두 언어에 있음")
     check('html[data-lang="en"] [data-l="ko"]' in read(ROOT / "assets" / "css" / "site.css"), "언어에 맞는 쪽만 보이는 규칙 있음")
+    home_body = read(ROOT / "index.html")
+    for p in projects:
+        if p.get("instagram"):
+            check(f'https://www.instagram.com/{p["instagram"]}/' in home_body, f"홈 연락 칸에 {p['slug']} 인스타 링크 있음")
+        if p.get("threads"):
+            check(f'https://www.threads.com/@{p["threads"]}' in home_body, f"홈 연락 칸에 {p['slug']} 스레드 링크 있음")
+            check(read(ROOT / p["slug"] / "index.html").count(f'https://www.threads.com/@{p["threads"]}') == 2, f"{p['slug']}: 스레드 링크가 두 언어에 있음")
 
     # 홈 구조
     home = read(ROOT / "index.html")

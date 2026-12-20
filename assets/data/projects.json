@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-20",
   "site": {
     "owner": "김재현",
     "url": "https://portfolio-eight-ruddy-no3rqznign.vercel.app",
@@ -355,7 +355,8 @@
             "caption": "Pet — a pet flies by your side"
           }
         ]
-      }
+      },
+      "threads": "push.to.mars"
     },
     {
       "slug": "wilty",
@@ -489,7 +490,8 @@
             "caption": "Dress up — textures, colors, eyes and accessories for your ghost"
           }
         ]
-      }
+      },
+      "threads": "spookie.app"
     },
     {
       "slug": "dotstudio",
