@@ -810,3 +810,154 @@ body.theme-spookie {
 @media (max-width: 680px) {
   .sp-sim { grid-template-columns: 1fr; text-align: center; }
 }
+
+/* ---------- Spookie Interactive Prop Dress-Up Studio ---------- */
+.prop-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+.prop-stage {
+  position: relative;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 32px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 28px 24px 36px;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  box-shadow: 0 20px 44px rgba(27, 26, 23, 0.08);
+}
+
+.prop-stage__hint {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  font-size: 12px;
+  color: rgba(27, 26, 23, 0.55);
+  pointer-events: none;
+}
+
+.prop-stage__reset {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(27, 26, 23, 0.14);
+  background: rgba(255, 255, 255, 0.85);
+  color: #1b1a17;
+}
+.prop-stage__reset:hover { background: #fff; }
+
+.prop-stage__ghost {
+  width: 64%;
+  max-width: 240px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 20px rgba(27, 26, 23, 0.14));
+}
+
+.placed-prop {
+  position: absolute;
+  cursor: grab;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 8px 12px rgba(27, 26, 23, 0.18));
+  transition: filter 140ms ease;
+  touch-action: none;
+}
+
+.placed-prop:active {
+  cursor: grabbing;
+  filter: drop-shadow(0 14px 20px rgba(27, 26, 23, 0.28));
+}
+
+.prop-tray {
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 28px;
+  padding: 22px;
+}
+
+.prop-tray__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.prop-tray__title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.prop-tray__count {
+  font-size: 12px;
+  color: rgba(27, 26, 23, 0.6);
+}
+
+.prop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.prop-btn {
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.82);
+  border: 2px solid transparent;
+  border-radius: 18px;
+  padding: 10px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.prop-btn:hover {
+  transform: translateY(-2px);
+  background: #fff;
+}
+
+.prop-btn.is-on {
+  border-color: #1b1a17;
+  background: #fff;
+}
+
+.prop-btn img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.prop-btn span {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(27, 26, 23, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+@media (max-width: 860px) {
+  .prop-studio { grid-template-columns: 1fr; }
+  .prop-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .prop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://portfolio-eight-ruddy-no3rqznign.vercel.app/wilty/" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="../assets/css/app-landing.css?v=3" />
+  <link rel="stylesheet" href="../assets/css/app-landing.css?v=4" />
   <script src="../assets/js/lang.js"></script>
   <script src="../assets/js/ga.js"></script>
   <script src="../assets/js/analytics.js" defer></script>
@@ -26,7 +26,6 @@
       </a>
       <nav class="nav__links" aria-label="Main navigation">
         <a class="nav__keep" href="../tailbite/" data-ga="project_open" data-ga-place="header" data-ga-label="tailbite">Push to Mars</a>
-        <a href="../dotstudio/" data-ga="project_open" data-ga-place="header" data-ga-label="dotstudio"><span data-l="en">Studio</span><span data-l="ko">스튜디오</span></a>
         <a href="mailto:upendjh@gmail.com" data-ga="contact_open" data-ga-place="header">upendjh@gmail.com</a>
         <button class="lang-btn" type="button" data-lang-toggle aria-label="Switch language">
           <span data-l="en">한국어</span><span data-l="ko">EN</span>
@@ -132,23 +131,37 @@
     </div>
   </section>
 
-  <!-- 4. MAKE IT YOURS (Soft Mint #DDEBDD) -->
-  <section class="sp-band sp-band--mint">
-    <div class="wrap sp-split">
-      <div>
-        <h2 data-l="en">Make it yours.</h2>
-        <h2 data-l="ko">내 취향대로 꾸미세요.</h2>
-        <p class="sp-lead" data-l="en">Pick your favorite ghost shape, plush texture, and eyes. Powered by Apple's native Screen Time API — 100% on-device.</p>
-        <p class="sp-lead" data-l="ko">유령 모양, 질감, 눈 스타일을 자유롭게 고를 수 있습니다. Apple 기본 Screen Time API로 기기 안에서만 안전하게 작동합니다.</p>
-        <div class="sp-chips">
-          <span class="sp-chip" data-l="en">6 ghosts</span><span class="sp-chip" data-l="ko">유령 6종</span>
-          <span class="sp-chip" data-l="en">8 textures</span><span class="sp-chip" data-l="ko">질감 8종</span>
-          <span class="sp-chip" data-l="en">7 eye styles</span><span class="sp-chip" data-l="ko">눈 스타일 7종</span>
-        </div>
+  <!-- 4. MAKE IT YOURS: INTERACTIVE 3D PROP DRESS-UP STUDIO (Soft Mint #DDEBDD) -->
+  <section class="sp-band sp-band--mint" id="props">
+    <div class="wrap">
+      <p class="sp-eyebrow mono">32 TACTILE 3D PROPS · DRAG &amp; DROP</p>
+      <h2 data-l="en">Make it yours.<br>Dress up your ghost.</h2>
+      <h2 data-l="ko">소품 32종으로<br>내 유령을 꾸미세요.</h2>
+      <p class="sp-lead" data-l="en">Earn and collect 3D props — tangerines, headphones, Korean gat, bungeoppang, sunglasses, and more. Tap to place, drag anywhere on your ghost.</p>
+      <p class="sp-lead" data-l="ko">귤, 헤드폰, 갓, 붕어빵, 하트 선글라스까지 32가지 3D 소품을 모으세요. 누르면 얹히고, 끌어서 원하는 곳에 자유롭게 붙일 수 있습니다.</p>
+
+      <div class="sp-chips" style="margin-top:0; margin-bottom:8px;">
+        <span class="sp-chip" data-l="en">32 3D props</span><span class="sp-chip" data-l="ko">3D 소품 32종</span>
+        <span class="sp-chip" data-l="en">6 ghosts</span><span class="sp-chip" data-l="ko">유령 6종</span>
+        <span class="sp-chip" data-l="en">8 textures</span><span class="sp-chip" data-l="ko">질감 8종</span>
+        <span class="sp-chip" data-l="en">7 eye styles</span><span class="sp-chip" data-l="ko">눈 스타일 7종</span>
       </div>
-      <div>
-        <div class="phone-frame sp-phone">
-          <img src="../assets/img/spookie/shot-wilty-3.png" alt="Spookie customization screen" />
+
+      <div class="prop-studio">
+        <div class="prop-stage" id="prop-stage">
+          <span class="prop-stage__hint mono" data-l="en">Drag props anywhere</span>
+          <span class="prop-stage__hint mono" data-l="ko">소품을 끌어 옮겨 보세요</span>
+          <button class="prop-stage__reset" type="button" id="prop-reset"><span data-l="en">Reset</span><span data-l="ko">초기화</span></button>
+          <img class="prop-stage__ghost" src="../assets/img/spookie/ghost-s1.png" alt="Spookie ready for props" />
+        </div>
+
+        <div class="prop-tray">
+          <div class="prop-tray__head">
+            <span class="prop-tray__title" data-l="en">Tap to put on Spookie</span>
+            <span class="prop-tray__title" data-l="ko">눌러서 유령에 얹어 보기</span>
+            <span class="prop-tray__count mono">16 / 32 preview</span>
+          </div>
+          <div class="prop-grid" id="prop-grid"></div>
         </div>
       </div>
     </div>
@@ -235,6 +248,105 @@
         if (e.target.closest && e.target.closest('[data-lang-toggle]')) setTimeout(update, 10);
       });
       update();
+    })();
+
+    /* Interactive 3D Prop Dress-Up Studio */
+    (function () {
+      var stage = document.getElementById('prop-stage');
+      var grid = document.getElementById('prop-grid');
+      var resetBtn = document.getElementById('prop-reset');
+      if (!stage || !grid) return;
+
+      var catalog = [
+        { k: 'tangerine', en: 'Tangerine', ko: '귤', x: 50, y: 24, w: 72 },
+        { k: 'ribbon-pin', en: 'Ribbon', ko: '리본핀', x: 37, y: 27, w: 76 },
+        { k: 'headphones', en: 'Headphones', ko: '헤드폰', x: 50, y: 31, w: 158 },
+        { k: 'gat', en: 'Korean Gat', ko: '갓', x: 50, y: 20, w: 168 },
+        { k: 'witch-hat', en: 'Witch Hat', ko: '마녀 모자', x: 50, y: 19, w: 148 },
+        { k: 'flower-crown', en: 'Flower Crown', ko: '꽃 화관', x: 50, y: 27, w: 136 },
+        { k: 'nightcap', en: 'Nightcap', ko: '수면 모자', x: 52, y: 21, w: 130 },
+        { k: 'santa-hat', en: 'Santa Hat', ko: '산타 모자', x: 52, y: 20, w: 136 },
+        { k: 'round-glasses', en: 'Glasses', ko: '안경', x: 50, y: 49, w: 112 },
+        { k: 'heart-sunglasses', en: 'Heart Shades', ko: '하트 선글라스', x: 50, y: 49, w: 118 },
+        { k: 'sleep-mask', en: 'Sleep Mask', ko: '수면 안대', x: 50, y: 44, w: 114 },
+        { k: 'star-sticker', en: 'Star Sticker', ko: '별 스티커', x: 64, y: 63, w: 48 },
+        { k: 'bungeoppang', en: 'Bungeoppang', ko: '붕어빵', x: 80, y: 78, w: 86 },
+        { k: 'bokjumeoni', en: 'Lucky Pouch', ko: '복주머니', x: 20, y: 78, w: 82 },
+        { k: 'candle', en: 'Candle', ko: '촛불', x: 82, y: 76, w: 72 },
+        { k: 'teacup', en: 'Teacup', ko: '찻잔', x: 20, y: 80, w: 84 }
+      ];
+
+      var active = {};
+
+      function makeDraggable(el) {
+        var dragging = false;
+        function move(clientX, clientY) {
+          var rect = stage.getBoundingClientRect();
+          var px = ((clientX - rect.left) / rect.width) * 100;
+          var py = ((clientY - rect.top) / rect.height) * 100;
+          el.style.left = Math.max(8, Math.min(92, px)) + '%';
+          el.style.top = Math.max(8, Math.min(92, py)) + '%';
+        }
+        el.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          el.setPointerCapture(e.pointerId);
+          e.preventDefault();
+        });
+        el.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          move(e.clientX, e.clientY);
+        });
+        el.addEventListener('pointerup', function () { dragging = false; });
+        el.addEventListener('pointercancel', function () { dragging = false; });
+      }
+
+      function toggleProp(item, btn) {
+        if (active[item.k]) {
+          active[item.k].remove();
+          delete active[item.k];
+          btn.classList.remove('is-on');
+        } else {
+          var img = document.createElement('img');
+          img.src = '../assets/img/spookie/props/' + item.k + '.webp';
+          img.alt = item.en;
+          img.className = 'placed-prop';
+          img.style.left = item.x + '%';
+          img.style.top = item.y + '%';
+          img.style.width = item.w + 'px';
+          makeDraggable(img);
+          stage.appendChild(img);
+          active[item.k] = img;
+          btn.classList.add('is-on');
+        }
+      }
+
+      function renderTray() {
+        var isKo = document.documentElement.getAttribute('data-lang') === 'ko';
+        grid.innerHTML = '';
+        catalog.forEach(function (item) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'prop-btn' + (active[item.k] ? ' is-on' : '');
+          btn.innerHTML = '<img src="../assets/img/spookie/props/' + item.k + '.webp" alt="" /><span>' + (isKo ? item.ko : item.en) + '</span>';
+          btn.addEventListener('click', function () { toggleProp(item, btn); });
+          grid.appendChild(btn);
+        });
+      }
+
+      resetBtn.addEventListener('click', function () {
+        Object.keys(active).forEach(function (k) { active[k].remove(); delete active[k]; });
+        renderTray();
+      });
+
+      renderTray();
+      // Start with tangerine + bungeoppang already placed so visitors see props immediately
+      var initBtns = grid.querySelectorAll('.prop-btn');
+      toggleProp(catalog[0], initBtns[0]);
+      toggleProp(catalog[12], initBtns[12]);
+
+      document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[data-lang-toggle]')) setTimeout(renderTray, 10);
+      });
     })();
   </script>
 </body>
