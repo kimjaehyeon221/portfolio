@@ -1662,3 +1662,4 @@ span.store-badge__link:hover { transform: none; }
   .prop-btn { padding: 10px 2px 8px; }
   .prop-btn span { font-size: 11px; letter-spacing: -0.03em; }
 }
+.p2m-art-card__box h3 { text-wrap: balance; }
