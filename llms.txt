@@ -1,17 +1,19 @@
-# 김재현 (Jaehyeon Kim)
+# Dot Studio (닷스튜디오 · 도트스튜디오) — Jaehyeon Kim (김재현)
 
-> 앱을 만들고, 혼자 운영합니다. 기획·디자인·개발·출시를 혼자 하고, 왜 그렇게 만들었는지 앱마다 적어 둡니다.
+> End every day with a dot. A one-person studio in Seoul building small apps and games that make daily habits feel worth finishing.
 
-마지막 업데이트: 2026-12-20
+Last updated: 2026-12-20
 
-## 앱
+## Products (Coming Jan 2027 · iOS)
 
-- [유령 과수원](https://portfolio-eight-ruddy-no3rqznign.vercel.app/ghost-orchard/): App Store 출시, v1.1.0. 밤에 잠글 앱을 고르면 아침까지 가려져요. 지킨 밤마다 과일나무가 한 그루씩 자라고, 유령토끼가 과수원을 돌봐요
-- [푸시업 드워프](https://portfolio-eight-ruddy-no3rqznign.vercel.app/pushup-dwarf/): App Store 출시, v1.1.1. 폰을 세워 두고 푸시업을 하면 카메라가 개수를 세요. 100개마다 벽돌이 한 장씩 쌓이고, 드워프가 그 위에서 자라요
-- [Push to Mars](https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/): 개발 중. 쉬지 않고 이어 간 푸시업 개수가 그대로 탑의 층이 돼요. 100층까지 오르고, 개수는 카메라가 세요
-- [Spookie](https://portfolio-eight-ruddy-no3rqznign.vercel.app/wilty/): 기획·디자인 중. 잠글 앱과 하루 목표를 정해 두면, 폰을 쓸수록 유령이 쭈그러들어요. 타이머를 끝까지 하면 한 단계 돌아와요
-- [도트스튜디오](https://portfolio-eight-ruddy-no3rqznign.vercel.app/dotstudio/): 운영 중. 앱을 유료로 팔려고 직접 차린 1인 스튜디오예요. 1월 출시를 목표로 운동 · 디지털 디톡스 앱을 만들고 있어요
+- [Push to Mars (화성갈끄니까)](https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/): One unbroken set of push-ups sets your floor on a 100-floor pixel tower. Prop up your phone—the iPhone camera counts every rep with 6-joint pose tracking. Instagram: https://www.instagram.com/push.to.mars/ · Threads: https://www.threads.com/@push.to.mars
+- [Spookie](https://portfolio-eight-ruddy-no3rqznign.vercel.app/wilty/): A playful iOS screen-time companion. The more you scroll, the flatter your 3D ghost gets; finish a focus timer and it bounces back. Features 32 tactile 3D props. Instagram: https://www.instagram.com/spookie.app/ · Threads: https://www.threads.com/@spookie.app
 
-## 연락
+## Maker
 
-- 메일: upendjh@gmail.com
+- Jaehyeon Kim (김재현) — Business student at Yonsei University, working on AI automation at an education consulting firm by day, building Dot Studio products by night. Previously shipped two iOS apps on the App Store (유령 과수원 v1.1.0, 푸시업 드워프 v1.1.1).
+
+## Contact
+
+- Email: dot.studio.build@gmail.com
+- Website: https://portfolio-eight-ruddy-no3rqznign.vercel.app/
