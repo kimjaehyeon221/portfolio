@@ -1760,10 +1760,13 @@ html[data-lang="ko"] #sp-sim-mins {
 .p2m-hero-hint.is-done,
 .p2m-hero-hint.is-done:hover { color: #f0bd4a; }
 
-/* English headline "37 in a row = Floor 37." is 9.52em wide: size it so it stays on one line like the Korean one */
-html[data-lang="en"] .p2m-hero h1 { font-size: min(4.6vw, 56px); }
+/* English headlines are longer than the Korean ones ("37 in a row = Floor 37." 9.52em, "A ghost that squishes" 9.75em):
+   one shared size on both app pages so they keep the same line count as Korean (1 line / 2 lines) */
+html[data-lang="en"] .p2m-hero h1,
+html[data-lang="en"] .sp-band--yellow h1 { font-size: min(4.6vw, 56px); }
 @media (max-width: 900px) {
-  html[data-lang="en"] .p2m-hero h1 { font-size: min(calc((100vw - 40px) / 9.95), 9vw, 56px); }
+  html[data-lang="en"] .p2m-hero h1,
+  html[data-lang="en"] .sp-band--yellow h1 { font-size: min(calc((100vw - 40px) / 10.2), 9vw, 56px); }
 }
 @media (max-width: 340px) {
   html[data-lang="ko"] .p2m-hero h1 { font-size: 36px; }
