@@ -151,7 +151,7 @@ def main() -> int:
     live = sum(1 for p in app_list if p["status"] in ("live", "beta"))
     making = sum(1 for p in app_list if p["status"] in ("building", "design"))
     total = live + making
-    check(f"iOS 앱 {total}개를 혼자 만들고 운영" in home, "홈 메타 설명의 앱 개수가 데이터와 같음")
+    check(f"iOS 앱 {live}개 출시, {making}개 개발 중" in home, "홈 메타 설명의 출시 · 개발 중 앱 개수가 데이터와 같음")
     check("마지막 업데이트" in home and data["updated"].replace("-", ".") in home, "홈의 마지막 업데이트 날짜가 데이터와 같음")
     check("2028" in home, "소개에 졸업 예정 한 줄 있음")
 

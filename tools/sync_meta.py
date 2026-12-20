@@ -341,8 +341,8 @@ def home_values() -> dict:
         "game-list": render_game_list(),
         "channels": render_channels(),
         "description": (
-            f"iOS 앱 {live + making}개를 혼자 만들고 운영합니다. "
-            "스크린타임 앱과 운동 앱을 기획·디자인·개발·출시까지 혼자 합니다."
+            f"앱을 만들고, 혼자 운영합니다. iOS 앱 {live}개 출시, {making}개 개발 중. "
+            "기획·디자인·개발·출시를 혼자 하고, 왜 그렇게 만들었는지 앱마다 적어 둡니다."
         ),
     }
 
