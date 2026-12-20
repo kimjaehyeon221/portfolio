@@ -17,11 +17,11 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Push to Mars","alternateName":"화성갈끄니까","operatingSystem":"iOS","applicationCategory":"HealthApplication","author":{"@type":"Person","name":"Jaehyeon Kim","alternateName":"김재현"},"publisher":{"@type":"Organization","name":"Dot Studio","email":"dot.studio.build@gmail.com","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/"},"url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/","sameAs":["https://www.instagram.com/push.to.mars/","https://www.threads.com/@push.to.mars"],"description":"One unbroken set of push-ups sets your floor on a 100-floor pixel tower, counted automatically by your iPhone camera."}</script>
   <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="../assets/css/app-landing.css?v=15" />
+  <link rel="stylesheet" href="../assets/css/app-landing.css?v=17" />
   <script src="../assets/js/lang.js"></script>
   <script src="../assets/js/ga.js"></script>
   <script src="../assets/js/analytics.js" defer></script>
-  <script src="../assets/js/store-links.js" defer></script>
+  <script src="../assets/js/store-links.js?v=2" defer></script>
 </head>
 <body class="theme-p2m">
   <header class="nav">
@@ -50,28 +50,22 @@
         <h1 data-l="ko">연속 37개<br>= <span class="p2m-gold">37층.</span></h1>
         <p class="p2m-sub" data-l="en">A 100-floor tower you climb in one push-up set. Prop up your iPhone and see how high you go without stopping.</p>
         <p class="p2m-sub" data-l="ko">푸쉬업 한 세트로 오르는 100층 탑이에요. 폰을 바닥에 세워 두고, 쉬지 않고 몇 층까지 갈 수 있는지 도전해 보세요.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="#how"><span data-l="en">See how it counts ↓</span><span data-l="ko">작동 방식 보기 ↓</span></a>
-          <a class="btn btn--icon-only" href="https://www.instagram.com/push.to.mars/" target="_blank" rel="noopener" title="Instagram @push.to.mars" aria-label="Instagram @push.to.mars" data-ga="channel_open" data-ga-place="detail" data-ga-label="instagram_tailbite">
-            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          </a>
-          <a class="btn btn--icon-only" href="https://www.threads.com/@push.to.mars" target="_blank" rel="noopener" title="Threads @push.to.mars" aria-label="Threads @push.to.mars" data-ga="channel_open" data-ga-place="detail" data-ga-label="threads_tailbite">
-            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-3.2 5.9"/><path d="M15.5 11.5c0 2.5-1.5 4-3.5 4s-3.5-1.2-3.5-3 1.5-3 3.5-3c1.8 0 3.2 1 3.5 2.5v1.5c0 1.4.8 2.2 2 2.2 1.2 0 2-1.2 2-3.7"/></svg>
-          </a>
-        </div>
-        <div class="store-badge" data-store-badge="tailbite">
-          <span class="store-badge__link" aria-disabled="true">
-            <img data-l="en" src="../assets/img/badges/app-store-black-en-us.svg" width="120" height="40" alt="Download on the App Store (coming soon)" />
-            <img data-l="ko" src="../assets/img/badges/app-store-black-ko-kr.svg" width="130" height="40" alt="App Store에서 다운로드 (추후 공개)" />
-          </span>
-          <span class="store-badge__note mono" data-l="en">Coming Jan 2027 · Link soon</span>
-          <span class="store-badge__note mono" data-l="ko">2027년 1월 출시 예정 · 링크 추후 공개</span>
+        <div class="hero-cta-bar">
+          <a class="btn btn--primary" href="#how"><span data-l="en">See how it works ↓</span><span data-l="ko">어떻게 세는지 보기 ↓</span></a>
+          <div class="store-badge" data-store-badge="tailbite">
+            <span class="store-badge__link">
+              <img data-l="en" src="../assets/img/badges/app-store-black-en-us.svg" width="132" height="44" alt="Download on the App Store (coming soon)" />
+              <img data-l="ko" src="../assets/img/badges/app-store-black-ko-kr.svg" width="143" height="44" alt="App Store에서 다운로드 (추후 공개)" />
+            </span>
+            <span class="store-badge__note" data-l="en">Coming Jan 2027</span>
+            <span class="store-badge__note" data-l="ko">2027년 1월 출시 예정이에요</span>
+          </div>
         </div>
       </div>
       <div class="p2m-archer-stage">
         <div class="p2m-hero-rig" id="p2m-hero-rig" role="button" tabindex="0" aria-label="Tap archer to do a push-up">
           <img class="p2m-hero-rig__char px" id="p2m-hero-char" src="../assets/img/p2m/heroes/archer_gold_stand.png" alt="Push to Mars pixel archer" />
-          <img class="p2m-hero-rig__pet px" src="../assets/img/p2m/pets/phoenix.png" alt="Phoenix pet flying beside hero" />
+          <img class="p2m-hero-rig__pet px" id="p2m-hero-pet" src="../assets/img/p2m/pets/phoenix.png" alt="Phoenix pet flying beside hero" />
         </div>
         <button class="p2m-hero-hint mono" id="p2m-hero-push-btn" type="button">
           <span data-l="en">Tap hero · Do a push-up (<strong id="p2m-hero-count-en">0</strong>F)</span>
@@ -159,34 +153,33 @@
     </div>
   </section>
 
-  <!-- 4. WHEEL OF FORTUNE · 7 HEROES & 7 PETS -->
+  <!-- 4. WHEEL OF FORTUNE (FLOOR 7 HEROES) & IRON TIER PETS -->
   <section class="p2m-band" id="heroes">
     <div class="wrap">
-      <p class="p2m-kick mono"><span data-l="en">WHEEL OF FORTUNE · 7 HEROES &amp; 7 PETS</span><span data-l="ko">운명의 수레바퀴 · 7명의 용사와 7종의 펫</span></p>
-      <h2 data-l="en">Spin the Wheel.<br><span class="p2m-gold">Meet your hero &amp; pet.</span></h2>
-      <h2 data-l="ko">운명의 수레바퀴를 돌려<br><span class="p2m-gold">용사와 펫을 만나요.</span></h2>
-      <p class="p2m-copy-sm" data-l="en">Unlock your first hero at Floor 7 with a free spin of the Wheel of Fortune. Seven pixel heroes climb and push up with you, and seven bird pets fly by your side.</p>
-      <p class="p2m-copy-sm" data-l="ko">7층에 오르면 운명의 수레바퀴로 첫 용사를 무료로 뽑아요. 7명의 용사가 함께 푸쉬업을 하고, 7종의 펫이 곁에서 같이 날아다녀요.</p>
+      <p class="p2m-kick mono"><span data-l="en">FLOOR 7 · WHEEL OF FORTUNE</span><span data-l="ko">7층 · 운명의 수레바퀴</span></p>
+      <h2 data-l="en">Spin the Wheel.<br><span class="p2m-gold">Meet your hero at Floor 7.</span></h2>
+      <h2 data-l="ko">7층에 오르면<br><span class="p2m-gold">운명의 수레바퀴가 돌아가요.</span></h2>
+      <p class="p2m-copy-sm" data-l="en">Reach Floor 7 to spin the Wheel of Fortune and meet your first hero for free. Pets arrive later at 500 total push-ups (Iron tier) and grow with you up to 10,000.</p>
+      <p class="p2m-copy-sm" data-l="ko">7층에 오르면 운명의 수레바퀴로 첫 용사를 무료로 만나요. 펫은 나중에 누적 500개(철 등급)에 처음 찾아와 10,000개까지 함께 자라요.</p>
 
       <div class="p2m-wheel-grid">
         <div class="p2m-wheel-stage">
           <div class="p2m-wheel-box" id="p2m-wheel-box">
             <div class="p2m-wheel-rotor" id="p2m-wheel-rotor">
+              <img class="p2m-wheel-socket px" data-sock="0" style="left:49.95%;top:92.36%;" src="../assets/img/p2m/faces/archer_face.png?v=2" alt="Archer face" />
+              <img class="p2m-wheel-socket px" data-sock="1" style="left:18.73%;top:78.84%;" src="../assets/img/p2m/faces/alch_face.png?v=2" alt="Alchemist face" />
+              <img class="p2m-wheel-socket px" data-sock="2" style="left:7.94%;top:52.71%;" src="../assets/img/p2m/faces/bard_face.png?v=2" alt="Bard face" />
+              <img class="p2m-wheel-socket px" data-sock="3" style="left:18.73%;top:27.39%;" src="../assets/img/p2m/faces/knight_face.png?v=2" alt="Knight face" />
+              <img class="p2m-wheel-socket px" data-sock="4" style="left:81.16%;top:27.44%;" src="../assets/img/p2m/faces/monk_face.png?v=2" alt="Monk face" />
+              <img class="p2m-wheel-socket px" data-sock="5" style="left:91.90%;top:52.71%;" src="../assets/img/p2m/faces/priest_face.png?v=2" alt="Priest face" />
+              <img class="p2m-wheel-socket px" data-sock="6" style="left:81.16%;top:78.84%;" src="../assets/img/p2m/faces/shield_face.png?v=2" alt="Shield face" />
               <img class="p2m-wheel-ring px" src="../assets/img/p2m/wheel_ring.png" alt="Wheel of Fortune" />
-              <img class="p2m-wheel-socket px" data-sock="0" style="left:49.95%;top:92.36%;" src="../assets/img/p2m/faces/archer_face.png" alt="Archer face" />
-              <img class="p2m-wheel-socket px" data-sock="1" style="left:18.73%;top:78.84%;" src="../assets/img/p2m/faces/alch_face.png" alt="Alchemist face" />
-              <img class="p2m-wheel-socket px" data-sock="2" style="left:7.94%;top:52.71%;" src="../assets/img/p2m/faces/bard_face.png" alt="Bard face" />
-              <img class="p2m-wheel-socket px" data-sock="3" style="left:18.73%;top:27.39%;" src="../assets/img/p2m/faces/knight_face.png" alt="Knight face" />
-              <img class="p2m-wheel-socket px" data-sock="4" style="left:81.16%;top:27.44%;" src="../assets/img/p2m/faces/monk_face.png" alt="Monk face" />
-              <img class="p2m-wheel-socket px" data-sock="5" style="left:91.90%;top:52.71%;" src="../assets/img/p2m/faces/priest_face.png" alt="Priest face" />
-              <img class="p2m-wheel-socket px" data-sock="6" style="left:81.16%;top:78.84%;" src="../assets/img/p2m/faces/shield_face.png" alt="Shield face" />
             </div>
             <img class="p2m-wheel-hero px" id="p2m-wheel-hero" src="../assets/img/p2m/heroes/archer_gold_stand.png" alt="Selected hero" />
-            <img class="p2m-wheel-pet px" id="p2m-wheel-pet" src="../assets/img/p2m/pets/phoenix.png" alt="Selected pet" />
           </div>
           <div class="p2m-wheel-meta">
-            <div class="p2m-wheel-name" id="p2m-wheel-name">Archer + Phoenix</div>
-            <div class="p2m-wheel-sub" id="p2m-wheel-sub">Tap the wheel or pick any hero &amp; pet below.</div>
+            <div class="p2m-wheel-name" id="p2m-wheel-name">Archer</div>
+            <div class="p2m-wheel-sub" id="p2m-wheel-sub">Spin the wheel or pick any hero below.</div>
           </div>
           <div class="p2m-wheel-btns">
             <button class="btn btn--primary" type="button" id="p2m-spin-btn"><span data-l="en">Spin the Wheel</span><span data-l="ko">운명의 수레바퀴 돌리기</span></button>
@@ -195,9 +188,11 @@
         </div>
 
         <div>
-          <p class="p2m-roster-label mono"><span data-l="en">7 HEROES (TAP TO SWITCH)</span><span data-l="ko">용사 7종 (눌러서 변경)</span></p>
+          <p class="p2m-roster-label mono"><span data-l="en">FLOOR 7 · 7 HEROES (TAP TO PREVIEW)</span><span data-l="ko">7층 해금 · 용사 7종 (눌러서 변경)</span></p>
           <div class="p2m-roster-grid" id="p2m-hero-grid"></div>
-          <p class="p2m-roster-label mono"><span data-l="en">7 PETS (FLY BY YOUR SIDE)</span><span data-l="ko">펫 7종 (곁에서 함께 비행)</span></p>
+          <p class="p2m-roster-label mono"><span data-l="en">500 TOTAL REPS (IRON TIER) · 7 PETS</span><span data-l="ko">누적 500개(철 등급) · 펫 7종</span></p>
+          <p class="p2m-pet-note" data-l="en">Pets unlock separately at 500 cumulative push-ups and grow in stages up to 10,000.</p>
+          <p class="p2m-pet-note" data-l="ko">펫은 수레바퀴와 별개로 누적 500개에 처음 찾아오고, 10,000개까지 단계별로 자라요.</p>
           <div class="p2m-roster-grid" id="p2m-pet-grid"></div>
         </div>
       </div>
@@ -224,6 +219,8 @@
             <p class="p2m-kick mono">BEFORE EVERY BOSS</p>
             <h3 data-l="en">Before each boss, the goddess hands you <span class="p2m-gold">a light.</span></h3>
             <h3 data-l="ko">보스 앞에서 여신이 빛을 건네며 <span class="p2m-gold">힘을 보태 줘요.</span></h3>
+            <p class="p2m-art-card__sub" data-l="en">She's your companion along the climb.</p>
+            <p class="p2m-art-card__sub" data-l="ko">여신은 당신의 동반자예요.</p>
           </div>
         </article>
       </div>
@@ -249,8 +246,8 @@
 
       <details class="dev-notes">
         <summary><span data-l="en">Why I made it & solo dev notes</span><span data-l="ko">만든 이유 & 개발 노트</span></summary>
-        <p data-l="en">Do 20, then 15, then 12, and most apps log 47, never telling you how many you could do without stopping. Push to Mars is built with Expo, React Native, and on-device pose tracking so your single unbroken set becomes the whole 100-floor climb.</p>
-        <p data-l="ko">푸쉬업을 나눠 하면 총합은 쌓이지만, 정작 쉬지 않고 한 번에 몇 개까지 할 수 있는지는 남지 않아요. Expo와 React Native, 온디바이스 자세 인식을 바탕으로 끊기지 않은 한 세트가 그대로 100층 탑 규칙이 되도록 만들고 있어요.</p>
+        <p data-l="en">I always loved the classic 100 consecutive push-ups challenge (hundredpushups.com), and missed having a living hall of fame where unbroken 100-rep finishes actually get celebrated. Most modern workout apps just add up split sets, never tracking how far you can go in one go. Push to Mars is built with Expo, React Native, and on-device pose tracking so your single unbroken set becomes a 100-floor climb worth finishing.</p>
+        <p data-l="ko">2008년부터 이어져 온 유명한 푸쉬업 100개 챌린지 사이트(hundredpushups.com)의 완주자 명예의 전당이 예전처럼 활발하게 운영되지 않는 게 늘 아쉬웠어요. 요즘 운동 앱들도 나눠 한 총합만 쌓아 줄 뿐, 쉬지 않고 한 번에 몇 개까지 해냈는지는 남겨 주지 않더라고요. 그래서 Expo와 React Native, 온디바이스 자세 인식으로 끊기지 않은 한 세트가 그대로 100층 탑이 되고 100층 완주 기록까지 남길 수 있는 앱을 만들고 있어요.</p>
       </details>
 
       <nav class="cross-nav" aria-label="App navigation">
@@ -368,11 +365,11 @@
       }
       if (heroBtn) heroBtn.addEventListener('click', doHeroPushup);
 
-      /* 2. Wheel of Fortune + 7 Heroes & 7 Pets */
+      /* 2. Wheel of Fortune (Floor 7 Heroes only) & Separate Iron-Tier Pets */
       var rotor = document.getElementById('p2m-wheel-rotor');
       var sockets = rotor ? rotor.querySelectorAll('.p2m-wheel-socket') : [];
       var wHero = document.getElementById('p2m-wheel-hero');
-      var wPet = document.getElementById('p2m-wheel-pet');
+      var heroPet = document.getElementById('p2m-hero-pet');
       var wName = document.getElementById('p2m-wheel-name');
       var wSub = document.getElementById('p2m-wheel-sub');
       var spinBtn = document.getElementById('p2m-spin-btn');
@@ -392,11 +389,11 @@
         var h = HEROES[curHero];
         var p = PETS[curPet];
         wHero.src = heroSrc(h.k, 'stand');
-        wPet.src = petSrc(p.k);
-        wName.textContent = isKo() ? (h.ko + ' + ' + p.ko) : (h.en + ' + ' + p.en);
+        if (heroPet) heroPet.src = petSrc(p.k);
+        wName.textContent = isKo() ? h.ko : h.en;
         wSub.textContent = justSpun
-          ? (isKo() ? '운명의 수레바퀴가 뽑아 준 조합이에요!' : 'The Wheel of Fortune chose your pair!')
-          : (isKo() ? '수레바퀴를 돌리거나 아래에서 용사·펫을 직접 골라 보세요.' : 'Spin the wheel or pick any hero and pet below.');
+          ? (isKo() ? ('7명 중 ' + h.ko + '가 뽑혔어요!') : ('The Wheel of Fortune chose ' + h.en + '!'))
+          : (isKo() ? '수레바퀴를 돌리거나 오른쪽에서 용사를 골라 보세요.' : 'Spin the wheel or pick any hero to preview.');
         heroGrid.querySelectorAll('.p2m-roster-btn').forEach(function (b, idx) {
           b.classList.toggle('is-active', idx === curHero);
         });
@@ -460,12 +457,10 @@
         var iv = setInterval(function () {
           tick += 1;
           wHero.src = heroSrc(HEROES[tick % HEROES.length].k, 'stand');
-          wPet.src = petSrc(PETS[tick % PETS.length].k);
         }, 120);
         setTimeout(function () {
           clearInterval(iv);
           curHero = Math.floor(Math.random() * HEROES.length);
-          curPet = Math.floor(Math.random() * PETS.length);
           renderWheelMeta(true);
           animateWheelPushup(2);
           wheelBusy = false;

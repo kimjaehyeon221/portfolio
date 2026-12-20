@@ -1215,55 +1215,58 @@ body.theme-spookie {
 .p2m-wheel-ring {
   position: absolute;
   inset: 0;
+  z-index: 2;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  opacity: 0.96;
+  opacity: 1;
+  pointer-events: none;
   filter: drop-shadow(0 0 22px rgba(240, 189, 74, 0.25));
 }
 
 .p2m-wheel-socket {
   position: absolute;
-  width: 14.6%;
+  z-index: 1;
+  width: 13.4%;
   aspect-ratio: 1;
   border-radius: 50%;
   transform: translate(-50%, -50%) rotate(calc(-1 * var(--wdeg, 0deg)));
-  transition: transform 1.65s cubic-bezier(0.14, 0.92, 0.24, 1), filter 220ms ease, box-shadow 220ms ease;
+  transition: transform 1.65s cubic-bezier(0.14, 0.92, 0.24, 1), filter 220ms ease;
   object-fit: cover;
   pointer-events: none;
 }
 
 .p2m-wheel-socket.is-dim {
-  filter: brightness(0.45);
+  filter: brightness(0.55);
 }
 
 .p2m-wheel-socket.is-lit {
-  filter: brightness(1.1);
-  box-shadow: 0 0 0 2px #f0bd4a, 0 0 14px rgba(240, 189, 74, 0.75);
+  filter: brightness(1.15);
 }
 
 .p2m-wheel-hero {
   position: relative;
-  z-index: 2;
-  width: 112px;
-  height: 112px;
-  margin-top: 16px;
+  z-index: 3;
+  width: 118px;
+  height: 118px;
+  margin-top: 14px;
   object-fit: contain;
   cursor: pointer;
   animation: p2mBreathe 2.4s ease-in-out infinite;
 }
 
-.p2m-wheel-pet {
-  position: absolute;
-  z-index: 3;
-  top: 84px;
-  right: 54px;
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-  animation: p2mFloat 2.6s ease-in-out infinite;
-  pointer-events: none;
-  filter: drop-shadow(0 4px 10px rgba(90, 214, 208, 0.35));
+.p2m-pet-note {
+  margin: -4px 0 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(244, 239, 230, 0.68);
+}
+
+.p2m-art-card__sub {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(244, 239, 230, 0.8);
 }
 
 .p2m-wheel-meta {
@@ -1347,6 +1350,79 @@ body.theme-spookie {
 @media (max-width: 480px) {
   .p2m-roster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .p2m-roster-btn img { width: 40px; height: 40px; }
+}
+
+.hero-cta-bar {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-cta-bar .btn-row {
+  margin-top: 0;
+}
+
+.store-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+}
+
+.store-badge__link {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  opacity: 0.94;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.store-badge__link:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.store-badge__link img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.store-badge__note {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(-50%) translateX(-6px);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.store-badge.is-noted .store-badge__note {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.theme-p2m .store-badge__note {
+  background: rgba(240, 189, 74, 0.16);
+  color: #f0bd4a;
+  border: 1px solid rgba(240, 189, 74, 0.32);
+}
+
+.theme-spookie .store-badge__note {
+  background: rgba(27, 26, 23, 0.9);
+  color: #F5E6A8;
 }
 
 /* Tactile jelly squish-bounce on Spookie tap */
