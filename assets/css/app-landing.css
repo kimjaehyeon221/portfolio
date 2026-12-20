@@ -588,7 +588,6 @@ body.theme-spookie {
 .sp-hero-ghost img {
   width: min(440px, 95%);
   height: auto;
-  filter: drop-shadow(0 24px 36px rgba(90, 70, 0, 0.16));
 }
 
 /* 4-Stage Squish Grid (from Slide 2!) */

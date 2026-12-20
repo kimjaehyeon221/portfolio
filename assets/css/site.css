@@ -180,7 +180,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   letter-spacing: -0.02em;
   font-weight: 700;
   max-width: 17ch;
-  min-height: 2.3em;
+  min-height: 1.5em;
   text-wrap: balance;
   word-break: keep-all;
 }
@@ -1560,6 +1560,12 @@ html[data-app="wilty"] {
   align-items: flex-end;
   justify-content: center;
   padding: 18px 20px 0;
+}
+
+.work__thumb--spookie img.work__thumb-mascot {
+  filter: none;
+  height: 92%;
+  max-width: 88%;
 }
 
 .work__thumb img.work__thumb-mascot {
