@@ -872,14 +872,49 @@ body.theme-spookie {
   position: absolute;
   cursor: grab;
   transform: translate(-50%, -50%);
-  filter: drop-shadow(0 8px 12px rgba(27, 26, 23, 0.18));
-  transition: filter 140ms ease;
   touch-action: none;
+  user-select: none;
 }
 
-.placed-prop:active {
-  cursor: grabbing;
-  filter: drop-shadow(0 14px 20px rgba(27, 26, 23, 0.28));
+.placed-prop img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(27, 26, 23, 0.18));
+  transition: filter 140ms ease;
+}
+
+.placed-prop:active { cursor: grabbing; }
+.placed-prop:active img { filter: drop-shadow(0 14px 20px rgba(27, 26, 23, 0.28)); }
+
+.placed-prop__del {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1.5px solid #fff;
+  background: #1b1a17;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 140ms ease, transform 140ms ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.placed-prop:hover .placed-prop__del,
+.placed-prop.is-selected .placed-prop__del {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .prop-tray {

@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://portfolio-eight-ruddy-no3rqznign.vercel.app/wilty/" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="../assets/css/app-landing.css?v=6" />
+  <link rel="stylesheet" href="../assets/css/app-landing.css?v=7" />
   <script src="../assets/js/lang.js"></script>
   <script src="../assets/js/ga.js"></script>
   <script src="../assets/js/analytics.js" defer></script>
@@ -279,6 +279,15 @@
 
       var active = {};
 
+      function selectProp(el) {
+        stage.querySelectorAll('.placed-prop.is-selected').forEach(function (n) { n.classList.remove('is-selected'); });
+        if (el) el.classList.add('is-selected');
+      }
+
+      stage.addEventListener('pointerdown', function (e) {
+        if (!e.target.closest('.placed-prop')) selectProp(null);
+      });
+
       function makeDraggable(el) {
         var dragging = false;
         function move(clientX, clientY) {
@@ -289,6 +298,8 @@
           el.style.top = Math.max(8, Math.min(92, py)) + '%';
         }
         el.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('.placed-prop__del')) return;
+          selectProp(el);
           dragging = true;
           el.setPointerCapture(e.pointerId);
           e.preventDefault();
@@ -301,23 +312,44 @@
         el.addEventListener('pointercancel', function () { dragging = false; });
       }
 
+      function removeProp(key) {
+        if (!active[key]) return;
+        active[key].remove();
+        delete active[key];
+        var btn = grid.querySelector('[data-prop-key="' + key + '"]');
+        if (btn) btn.classList.remove('is-on');
+      }
+
       function toggleProp(item, btn) {
         if (active[item.k]) {
-          active[item.k].remove();
-          delete active[item.k];
-          btn.classList.remove('is-on');
+          removeProp(item.k);
         } else {
+          var wrap = document.createElement('div');
+          wrap.className = 'placed-prop';
+          wrap.style.left = item.x + '%';
+          wrap.style.top = item.y + '%';
+          wrap.style.width = item.w + 'px';
+
           var img = document.createElement('img');
           img.src = '../assets/img/spookie/props/' + item.k + '.webp';
           img.alt = item.en;
-          img.className = 'placed-prop';
-          img.style.left = item.x + '%';
-          img.style.top = item.y + '%';
-          img.style.width = item.w + 'px';
-          makeDraggable(img);
-          stage.appendChild(img);
-          active[item.k] = img;
-          btn.classList.add('is-on');
+
+          var del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'placed-prop__del';
+          del.setAttribute('aria-label', 'Remove ' + item.en);
+          del.textContent = '×';
+          del.addEventListener('click', function (e) {
+            e.stopPropagation();
+            removeProp(item.k);
+          });
+
+          wrap.appendChild(img);
+          wrap.appendChild(del);
+          makeDraggable(wrap);
+          stage.appendChild(wrap);
+          active[item.k] = wrap;
+          if (btn) btn.classList.add('is-on');
         }
       }
 
@@ -327,6 +359,7 @@
         catalog.forEach(function (item) {
           var btn = document.createElement('button');
           btn.type = 'button';
+          btn.setAttribute('data-prop-key', item.k);
           btn.className = 'prop-btn' + (active[item.k] ? ' is-on' : '');
           btn.innerHTML = '<img src="../assets/img/spookie/props/' + item.k + '.webp" alt="" /><span>' + (isKo ? item.ko : item.en) + '</span>';
           btn.addEventListener('click', function () { toggleProp(item, btn); });
