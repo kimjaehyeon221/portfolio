@@ -1114,10 +1114,10 @@ body.theme-spookie {
 
 .p2m-archer-stage .p2m-hero-rig__pet {
   position: absolute;
-  top: -8px;
-  right: -28px;
-  width: 68px;
-  height: 68px;
+  top: 4px;
+  right: -18px;
+  width: 54px;
+  height: 54px;
   max-width: none;
   object-fit: contain;
   animation: p2mFloat 2.8s ease-in-out infinite;
@@ -1197,11 +1197,19 @@ body.theme-spookie {
 
 .p2m-wheel-box {
   position: relative;
-  width: 260px;
-  height: 260px;
+  width: 265px;
+  height: 279px;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.p2m-wheel-rotor {
+  position: absolute;
+  inset: 0;
+  transform-origin: 49.95% 52.76%;
+  transform: rotate(var(--wdeg, 0deg));
+  transition: transform 1.65s cubic-bezier(0.14, 0.92, 0.24, 1);
 }
 
 .p2m-wheel-ring {
@@ -1210,16 +1218,36 @@ body.theme-spookie {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  opacity: 0.92;
-  transition: transform 1.65s cubic-bezier(0.14, 0.92, 0.24, 1);
+  opacity: 0.96;
   filter: drop-shadow(0 0 22px rgba(240, 189, 74, 0.25));
+}
+
+.p2m-wheel-socket {
+  position: absolute;
+  width: 14.6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--wdeg, 0deg)));
+  transition: transform 1.65s cubic-bezier(0.14, 0.92, 0.24, 1), filter 220ms ease, box-shadow 220ms ease;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.p2m-wheel-socket.is-dim {
+  filter: brightness(0.45);
+}
+
+.p2m-wheel-socket.is-lit {
+  filter: brightness(1.1);
+  box-shadow: 0 0 0 2px #f0bd4a, 0 0 14px rgba(240, 189, 74, 0.75);
 }
 
 .p2m-wheel-hero {
   position: relative;
   z-index: 2;
-  width: 132px;
-  height: 132px;
+  width: 112px;
+  height: 112px;
+  margin-top: 16px;
   object-fit: contain;
   cursor: pointer;
   animation: p2mBreathe 2.4s ease-in-out infinite;
@@ -1228,13 +1256,14 @@ body.theme-spookie {
 .p2m-wheel-pet {
   position: absolute;
   z-index: 3;
-  top: 24px;
-  right: 26px;
-  width: 62px;
-  height: 62px;
+  top: 84px;
+  right: 54px;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
   animation: p2mFloat 2.6s ease-in-out infinite;
-  filter: drop-shadow(0 6px 12px rgba(90, 214, 208, 0.3));
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(90, 214, 208, 0.35));
 }
 
 .p2m-wheel-meta {

@@ -17,7 +17,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Push to Mars","alternateName":"화성갈끄니까","operatingSystem":"iOS","applicationCategory":"HealthApplication","author":{"@type":"Person","name":"Jaehyeon Kim","alternateName":"김재현"},"publisher":{"@type":"Organization","name":"Dot Studio","email":"dot.studio.build@gmail.com","url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/"},"url":"https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/","sameAs":["https://www.instagram.com/push.to.mars/","https://www.threads.com/@push.to.mars"],"description":"One unbroken set of push-ups sets your floor on a 100-floor pixel tower, counted automatically by your iPhone camera."}</script>
   <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="../assets/css/app-landing.css?v=14" />
+  <link rel="stylesheet" href="../assets/css/app-landing.css?v=15" />
   <script src="../assets/js/lang.js"></script>
   <script src="../assets/js/ga.js"></script>
   <script src="../assets/js/analytics.js" defer></script>
@@ -171,7 +171,16 @@
       <div class="p2m-wheel-grid">
         <div class="p2m-wheel-stage">
           <div class="p2m-wheel-box" id="p2m-wheel-box">
-            <img class="p2m-wheel-ring px" id="p2m-wheel-ring" src="../assets/img/p2m/wheel_ring.png" alt="Wheel of Fortune" />
+            <div class="p2m-wheel-rotor" id="p2m-wheel-rotor">
+              <img class="p2m-wheel-ring px" src="../assets/img/p2m/wheel_ring.png" alt="Wheel of Fortune" />
+              <img class="p2m-wheel-socket px" data-sock="0" style="left:49.95%;top:92.36%;" src="../assets/img/p2m/faces/archer_face.png" alt="Archer face" />
+              <img class="p2m-wheel-socket px" data-sock="1" style="left:18.73%;top:78.84%;" src="../assets/img/p2m/faces/alch_face.png" alt="Alchemist face" />
+              <img class="p2m-wheel-socket px" data-sock="2" style="left:7.94%;top:52.71%;" src="../assets/img/p2m/faces/bard_face.png" alt="Bard face" />
+              <img class="p2m-wheel-socket px" data-sock="3" style="left:18.73%;top:27.39%;" src="../assets/img/p2m/faces/knight_face.png" alt="Knight face" />
+              <img class="p2m-wheel-socket px" data-sock="4" style="left:81.16%;top:27.44%;" src="../assets/img/p2m/faces/monk_face.png" alt="Monk face" />
+              <img class="p2m-wheel-socket px" data-sock="5" style="left:91.90%;top:52.71%;" src="../assets/img/p2m/faces/priest_face.png" alt="Priest face" />
+              <img class="p2m-wheel-socket px" data-sock="6" style="left:81.16%;top:78.84%;" src="../assets/img/p2m/faces/shield_face.png" alt="Shield face" />
+            </div>
             <img class="p2m-wheel-hero px" id="p2m-wheel-hero" src="../assets/img/p2m/heroes/archer_gold_stand.png" alt="Selected hero" />
             <img class="p2m-wheel-pet px" id="p2m-wheel-pet" src="../assets/img/p2m/pets/phoenix.png" alt="Selected pet" />
           </div>
@@ -360,7 +369,8 @@
       if (heroBtn) heroBtn.addEventListener('click', doHeroPushup);
 
       /* 2. Wheel of Fortune + 7 Heroes & 7 Pets */
-      var ring = document.getElementById('p2m-wheel-ring');
+      var rotor = document.getElementById('p2m-wheel-rotor');
+      var sockets = rotor ? rotor.querySelectorAll('.p2m-wheel-socket') : [];
       var wHero = document.getElementById('p2m-wheel-hero');
       var wPet = document.getElementById('p2m-wheel-pet');
       var wName = document.getElementById('p2m-wheel-name');
@@ -369,7 +379,7 @@
       var pushBtn = document.getElementById('p2m-demo-push-btn');
       var heroGrid = document.getElementById('p2m-hero-grid');
       var petGrid = document.getElementById('p2m-pet-grid');
-      if (!ring || !heroGrid || !petGrid) return;
+      if (!rotor || !heroGrid || !petGrid) return;
 
       var curHero = 0;
       var curPet = 0;
@@ -392,6 +402,10 @@
         });
         petGrid.querySelectorAll('.p2m-roster-btn').forEach(function (b, idx) {
           b.classList.toggle('is-active', idx === curPet);
+        });
+        sockets.forEach(function (s, idx) {
+          s.classList.toggle('is-lit', idx === curHero);
+          s.classList.toggle('is-dim', idx !== curHero);
         });
       }
 
@@ -441,7 +455,7 @@
         if (wheelBusy) return;
         wheelBusy = true;
         deg += 720 + Math.floor(Math.random() * 360);
-        ring.style.transform = 'rotate(' + deg + 'deg)';
+        rotor.style.setProperty('--wdeg', deg + 'deg');
         var tick = 0;
         var iv = setInterval(function () {
           tick += 1;
