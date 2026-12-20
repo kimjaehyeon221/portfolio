@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dot Studio — 오늘의 문장을 완성합니다.</title>
-  <meta name="description" data-meta="home:description" content="오늘 푸시업을 했Dot. 오늘 핸드폰을 덜 썼Dot. 작은 행동이 문장이 되도록 iOS 앱(Push to Mars, Spookie)을 만드는 1인 스튜디오입니다." />
-  <meta property="og:title" content="Dot Studio — 오늘의 문장을 완성합니다." />
+  <title>Dot Studio — 오늘 하루에 마침표를 찍습니다.</title>
+  <meta name="description" data-meta="home:description" content="오늘 푸시업을 했Dot. 오늘 핸드폰을 덜 썼Dot. 작은 행동이 문장이 되는 프로덕트를 만드는 닷스튜디오입니다." />
+  <meta property="og:title" content="Dot Studio — 오늘 하루에 마침표를 찍습니다." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://portfolio-eight-ruddy-no3rqznign.vercel.app/" />
   <meta property="og:description" data-meta="home:description" content="오늘 푸시업을 했다. 오늘 폰을 덜 썼다. 작은 행동이 문장이 되도록 iOS 앱(Push to Mars, Spookie)을 만드는 1인 스튜디오입니다." />
@@ -24,10 +24,9 @@
         <svg class="brand-logo" viewBox="9 4 82 40" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 4h11a20 20 0 0 1 0 40H9zM14.5 24a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"/><circle cx="55" cy="34" r="10"/><path d="M74 4h9v12h8v9h-8v19h-9V25h-8v-9h8z"/></svg>
         <span class="brand-logo__sub">Studio</span>
       </a>
-      <nav class="site-header__nav" aria-label="섹션 이동">
-        <a href="#work">앱</a>
-        <a href="#about">소개</a>
-        <a href="#experience">경력</a>
+      <nav class="site-header__nav" aria-label="주요 메뉴">
+        <a href="./tailbite/" data-ga="project_open" data-ga-place="header" data-ga-label="tailbite">Push to Mars</a>
+        <a href="./wilty/" data-ga="project_open" data-ga-place="header" data-ga-label="wilty">Spookie</a>
         <a class="site-header__mail" href="mailto:upendjh@gmail.com" data-ga="contact_open" data-ga-place="header"><span class="mail-full">upendjh@gmail.com</span><span class="mail-short">메일</span></a>
       </nav>
     </div>
@@ -35,7 +34,7 @@
 
   <main class="container">
     <section class="hero">
-      <h1 class="hero__title" id="hero-title" aria-label="오늘의 문장을 완성합니다.">
+      <h1 class="hero__title" id="hero-title" aria-label="오늘 하루에 마침표를 찍습니다.">
         <span class="hero__typed" id="hero-typed">오늘 푸시업을 했</span><span class="hero__dot-logo" id="hero-dot-logo" aria-hidden="true"><svg viewBox="9 4 82 40" fill="currentColor"><path class="dot-logo-d" fill-rule="evenodd" d="M9 4h11a20 20 0 0 1 0 40H9zM14.5 24a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"/><circle class="dot-logo-o" cx="55" cy="34" r="10"/><path class="dot-logo-t" d="M74 4h9v12h8v9h-8v19h-9V25h-8v-9h8z"/></svg></span><span class="hero__dot" id="hero-dot" aria-hidden="true">.</span>
       </h1>
       <p class="hero__lead">작은 행동이 문장이 되는 프로덕트를 만듭니다.</p>
@@ -130,7 +129,7 @@
       var phrases = [
         { text: '오늘 푸시업을 했', useLogo: true },
         { text: '오늘 핸드폰을 덜 썼', useLogo: true },
-        { text: '오늘의 문장을 완성합니다', useLogo: false }
+        { text: '오늘 하루에 마침표를 찍습니다', useLogo: false }
       ];
       var pIdx = 0;
       function runPhrase() {
