@@ -51,7 +51,7 @@
 
     <section class="section">
       <h2 class="section__label">Why I made it</h2>
-      <p class="section__lead">When you do 100 push-ups, you split them up: 20, then 15, then 12. The total of 47 gets recorded, but how many you managed in one go does not. That bothered me.</p>
+      <p class="section__lead">When you split push-ups into sets of 20, 15 and 12, the total of 47 gets recorded, but how many you managed in one go does not. That bothered me.</p>
       <p class="section__lead" style="margin-top:16px">Rest too long between sets and the next set drops sharply. So a floor is defined as push-ups done without stopping.</p>
       <p class="section__lead" style="margin-top:16px">Before building, I walked through every screen from start to finish and listed 21 gaps in a table. Things like “Floor 0 cleared” showing up when you can’t do a single push-up, or the set-confirmation screen and the result screen being separate. I fixed most of them on the spot.</p>
       <p class="quote-block">The app can’t tell knee push-ups apart yet. So the screen never says “it ends when your knees touch.” I chose not to promise in words what the app can’t do, and 100-floor records are checked by video.</p>
@@ -63,12 +63,12 @@
         <div class="flow-step">
           <span class="flow-step__num">Order</span>
           <span class="flow-step__title">Rules before art</span>
-          <span class="flow-step__desc">I set the tower floors, the mid-boss and the reward table before drawing anything. A pretty screen isn’t a game if the rules wobble.</span>
+          <span class="flow-step__desc">I set the tower floors, the bosses and the reward table before drawing anything. A pretty screen isn’t a game if the rules wobble.</span>
         </div>
         <div class="flow-step">
           <span class="flow-step__num">Rule</span>
           <span class="flow-step__title">One set, one climb</span>
-          <span class="flow-step__desc">Twenty in a row puts you on floor 20. The set ends when you hold your arms straight for 10 seconds, and every 10 floors the mid-boss, Ouroboros, passes by.</span>
+          <span class="flow-step__desc">Twenty in a row puts you on floor 20. The set ends when you hold your arms straight for 10 seconds, and every 10 floors you meet the boss, Ouroboros. There is no fight; you pass it.</span>
         </div>
         <div class="flow-step">
           <span class="flow-step__num">Scale</span>
@@ -78,7 +78,7 @@
         <div class="flow-step">
           <span class="flow-step__num">Left out</span>
           <span class="flow-step__title">Tickets and random draws</span>
-          <span class="flow-step__desc">All 100 floors are free. The only income is a single ₩990 purchase that lets you pick your hero and pet. No random draws and no entry tickets after floor 10. The screen shows only two numbers, floor and total count, so I removed levels too.</span>
+          <span class="flow-step__desc">All 100 floors are free. The only income is buying the hero or pet you like, ₩990 each (price varies by country). No random draws and no entry tickets after floor 10. The screen shows only two numbers, floor and total count, so I removed levels too.</span>
         </div>
         <div class="flow-step">
           <span class="flow-step__num">Cut</span>
@@ -92,8 +92,8 @@
       <h2 class="section__label">Blueprint</h2>
       <p class="section__lead">This is the blueprint I measured out before drawing. Once the size ladder and the 8-cell body are fixed in a document, the art stops drifting.</p>
       <div class="blueprints"><!-- meta:tailbite:en-blueprints -->        <figure class="blueprint">
-          <img src="../assets/img/tailbite-blueprint-scale.png?v=4c093f" alt="Push to Mars size ladder blueprint — ten steps of 12 × √2ⁿ, mapping text and art sizes to each step" loading="lazy" />
-          <figcaption class="blueprint__cap">Ladder — every size is picked from 12 × √2ⁿ only. 12 · 17 · 24 · 34 · 48 · 68 · 96 · 136 · 192.</figcaption>
+          <img src="../assets/img/tailbite-blueprint-scale.png?v=4c093f" alt="Push to Mars size ladder blueprint — eleven steps of 12 × √2ⁿ, L0 to L10, mapping text and art sizes to each step" loading="lazy" />
+          <figcaption class="blueprint__cap">Ladder — every size is picked from 12 × √2ⁿ only. 12 · 17 · 24 · 34 · 48 · 68 · 96 · 136 · 192. L9 and L10 in the drawing only measure screen width.</figcaption>
         </figure><!-- /meta:tailbite:en-blueprints --></div>
       <p class="table-note">From the design document (BLUEPRINT) in the Push to Mars repository.</p>
     </section>
@@ -107,7 +107,7 @@
 
         <figure class="screen">
           <div class="screen__frame"><img src="../assets/img/shot-tailbite-en-2.png?v=aaebac" alt="Push to Mars boss screen — Floor 50 cleared, a green dragon and a quote card from Meditations" loading="lazy" /></div>
-          <figcaption class="screen__cap">Boss — beat a boss every 10 floors</figcaption>
+          <figcaption class="screen__cap">Boss — pass a boss every 10 floors</figcaption>
         </figure>
 
         <figure class="screen">
@@ -163,7 +163,7 @@
 
     <section class="section">
       <h2 class="section__label">만든 이유</h2>
-      <p class="section__lead">푸시업 100개를 채울 때는 20개, 15개, 12개로 나눠서 해요. 그러면 총 47개는 남는데, 한 번에 몇 개까지 이어 갔는지는 안 남아요. 저는 그게 아쉬웠어요.</p>
+      <p class="section__lead">푸시업을 20개, 15개, 12개로 나눠서 하면 총 47개는 남는데, 한 번에 몇 개까지 이어 갔는지는 안 남아요. 저는 그게 아쉬웠어요.</p>
       <p class="section__lead" style="margin-top:16px">세트 사이에 오래 쉬면 다음 세트 개수가 뚝 떨어져요. 그래서 층은 ‘쉬지 않고 이어 간 개수’로 정했어요.</p>
       <p class="section__lead" style="margin-top:16px">만들기 전에 화면을 처음부터 끝까지 따라가며 빈 곳 21개를 표로 적었어요. 한 개도 못 하면 ‘0층 클리어’가 되는 것, 세트 확인 화면과 결과 화면이 따로인 것 같은 자리들이었고, 대부분 그 자리에서 고쳤어요.</p>
       <p class="quote-block">무릎을 대고 하는 푸시업은 아직 구분하지 못해요. 그래서 화면에도 ‘무릎이 닿으면 끝’이라고 쓰지 않았어요. 못 하는 기능은 문장으로도 약속하지 않는 쪽을 택했고, 100층 기록은 영상으로 확인해요.</p>
@@ -175,12 +175,12 @@
         <div class="flow-step">
           <span class="flow-step__num">순서</span>
           <span class="flow-step__title">그림보다 규칙</span>
-          <span class="flow-step__desc">탑의 층, 중간 보스, 보상 표를 그림보다 먼저 정했어요. 화면이 예뻐도 규칙이 흔들리면 게임이 아니에요.</span>
+          <span class="flow-step__desc">탑의 층, 보스, 보상 표를 그림보다 먼저 정했어요. 화면이 예뻐도 규칙이 흔들리면 게임이 아니에요.</span>
         </div>
         <div class="flow-step">
           <span class="flow-step__num">규칙</span>
-          <span class="flow-step__title">한 세트가 한 층</span>
-          <span class="flow-step__desc">20개를 이어서 하면 20층이에요. 팔을 편 채 10초가 지나면 세트가 끝나고, 10층마다 중간 보스인 우로보로스가 지나가요.</span>
+          <span class="flow-step__title">이어 간 개수가 층</span>
+          <span class="flow-step__desc">20개를 이어서 하면 20층이에요. 팔을 편 채 10초가 지나면 세트가 끝나고, 10층마다 보스 우로보로스를 만나는데, 싸우지 않고 통과해요.</span>
         </div>
         <div class="flow-step">
           <span class="flow-step__num">비율</span>
@@ -190,7 +190,7 @@
         <div class="flow-step">
           <span class="flow-step__num">안 한 것</span>
           <span class="flow-step__title">입장권과 뽑기</span>
-          <span class="flow-step__desc">탑 100층은 전부 무료예요. 수입은 용사와 펫을 골라 사는 990원 하나뿐이고, 무작위 뽑기와 10층 이후 입장권은 뺐어요. 화면 숫자가 층과 누적 개수 둘뿐이라 레벨도 없앴어요.</span>
+          <span class="flow-step__desc">탑 100층은 전부 무료예요. 수입은 마음에 드는 용사나 펫을 하나에 990원에 사는 것뿐이고, 무작위 뽑기와 10층 이후 입장권은 뺐어요. 화면 숫자가 층과 누적 개수 둘뿐이라 레벨도 없앴어요.</span>
         </div>
         <div class="flow-step">
           <span class="flow-step__num">줄인 것</span>
@@ -205,7 +205,7 @@
       <p class="section__lead">그림을 그리기 전에 재서 정한 도면이에요. 크기 사다리와 몸 8칸을 문서로 고정해 두면, 그 뒤로 그림이 흔들리지 않아요.</p>
       <div class="blueprints"><!-- meta:tailbite:blueprints -->        <figure class="blueprint">
           <img src="../assets/img/tailbite-blueprint-scale.png?v=4c093f" alt="Push to Mars 사다리 도면 — 12 × √2ⁿ 열 칸, 글자·그림 크기를 칸마다 대응시킨 표" loading="lazy" />
-          <figcaption class="blueprint__cap">사다리 — 모든 크기를 12 × √2ⁿ에서만 골라요. 12 · 17 · 24 · 34 · 48 · 68 · 96 · 136 · 192.</figcaption>
+          <figcaption class="blueprint__cap">사다리 — 모든 크기를 12 × √2ⁿ에서만 골라요. 12 · 17 · 24 · 34 · 48 · 68 · 96 · 136 · 192. 그림의 L9 · L10은 화면 폭을 재는 칸이에요.</figcaption>
         </figure><!-- /meta:tailbite:blueprints --></div>
       <p class="table-note">Push to Mars 저장소의 설계 문서(BLUEPRINT)에 있는 도면이에요.</p>
     </section>
@@ -224,7 +224,7 @@
 
         <figure class="screen">
           <div class="screen__frame"><img src="../assets/img/shot-tailbite-3.png?v=ba01fd" alt="Push to Mars 보스 화면 — 50층 클리어, 초록 용과 명상록 문장 카드" loading="lazy" /></div>
-          <figcaption class="screen__cap">보스 — 10층마다 보스를 넘어요</figcaption>
+          <figcaption class="screen__cap">보스 — 10층마다 보스를 통과해요</figcaption>
         </figure><!-- /meta:tailbite:screens --></div>
       <p class="table-note"><!-- meta:tailbite:screens-note -->App Store에 올릴 화면이에요(앱 웹 빌드 캡처). 37층 · 50층 같은 숫자는 예시예요.<!-- /meta:tailbite:screens-note --></p>
     </section>
