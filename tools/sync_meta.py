@@ -295,16 +295,51 @@ def detail_values(p: dict, lang: str = "ko") -> dict:
     out = {k: v.strip("\n") for k, v in values.items()}
     if "en" in p:
         # 영어가 기본인 페이지(D125): 공유 미리보기(og)는 영어, 본문은 두 언어를 모두 채운다.
-        out["head-meta"] = render_head_meta(localized(p, "en"), owner=DATA_JSON["site"].get("ownerEn")).strip("\n")
+        out["head-meta"] = render_head_meta(localized(p, "en"), owner=DATA_JSON["site"].get("ownerEn"), bilingual=True).strip("\n")
         out.update(detail_values(p, "en"))
     return out
 
 
-def render_head_meta(p: dict, owner: str | None = None) -> str:
+def person_ld() -> dict:
+    site = DATA_JSON["site"]
+    return {"@type": "Person", "name": site["owner"], "alternateName": site.get("ownerEn"), "url": site["url"] + "/"}
+
+
+def json_ld(data: dict) -> str:
+    """검색 · AI 답변이 읽는 구조화 정보(SEO · GEO). 값은 projects.json에서만 온다."""
+    body = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False, separators=(",", ":"))
+    body = body.replace("</", "<\\/")
+    return '\n  <script type="application/ld+json">' + body + '</script>'
+
+
+def project_ld(p: dict, url: str, desc: str) -> dict:
+    if p.get("kind") != "app":
+        return {"@type": "Organization", "name": p["name"], "url": url, "description": desc, "founder": person_ld()}
+    same = [x for x in [p.get("storeUrl"), p.get("instagram") and f"https://www.instagram.com/{p['instagram']}/",
+                        p.get("threads") and f"https://www.threads.com/@{p['threads']}"] if x]
+    ld = {"@type": "MobileApplication", "name": p["name"], "operatingSystem": "iOS", "url": url,
+          "description": desc, "author": person_ld()}
+    if p.get("version"):
+        ld["softwareVersion"] = p["version"]
+    if p.get("releasedAt"):
+        ld["datePublished"] = p["releasedAt"]
+    if same:
+        ld["sameAs"] = same
+    return ld
+
+
+def render_head_meta(p: dict, owner: str | None = None, bilingual: bool = False) -> str:
     url = f"{DATA_JSON['site']['url']}/{p['slug']}/"
     title = f"{p['name']} — {owner or DATA_JSON['site']['owner']}"
     desc = p["summary"].replace('"', "'")
     image = DATA_JSON["site"]["url"] + "/" + p["thumb"]["src"]
+    alternates = (
+        f"""
+  <link rel="alternate" hreflang="en" href="{url}?lang=en" />
+  <link rel="alternate" hreflang="ko" href="{url}?lang=ko" />
+  <link rel="alternate" hreflang="x-default" href="{url}" />"""
+        if bilingual else ""
+    )
     return software_space(
         f"""
   <meta property="og:title" content="{html.escape(title)}" />
@@ -312,8 +347,8 @@ def render_head_meta(p: dict, owner: str | None = None) -> str:
   <meta property="og:type" content="article" />
   <meta property="og:url" content="{url}" />
   <meta property="og:image" content="{image}" />
-  <link rel="canonical" href="{url}" />"""
-    )
+  <link rel="canonical" href="{url}" />{alternates}"""
+    ) + json_ld(project_ld(p, url, desc))
 
 
 def render_channels() -> str:
@@ -340,6 +375,14 @@ def home_values() -> dict:
         "experience": render_experience(),
         "game-list": render_game_list(),
         "channels": render_channels(),
+        "jsonld": json_ld({
+            "@graph": [
+                {"@type": "WebSite", "name": f"{DATA_JSON['site']['owner']} 포트폴리오", "url": DATA_JSON["site"]["url"] + "/", "inLanguage": "ko"},
+                {**person_ld(), "description": "앱을 만들고, 혼자 운영합니다.",
+                 "alumniOf": {"@type": "CollegeOrUniversity", "name": "연세대학교"},
+                 "owns": [{"@type": "MobileApplication", "name": p["name"], "url": f"{DATA_JSON['site']['url']}/{p['slug']}/"} for p in apps()]},
+            ]
+        }).strip("\n"),
         "description": (
             f"앱을 만들고, 혼자 운영합니다. iOS 앱 {live}개 출시, {making}개 개발 중. "
             "기획·디자인·개발·출시를 혼자 하고, 왜 그렇게 만들었는지 앱마다 적어 둡니다."
@@ -374,6 +417,25 @@ def update_version_queries(content: str) -> str:
         return f"{match.group(1)}{base}?v={file_hash(target)}{match.group(3)}"
 
     return ATTR_RE.sub(repl, content)
+
+
+INDEX_PAGES = ["", "tailbite/", "wilty/", "ghost-orchard/", "pushup-dwarf/", "dotstudio/"]
+
+
+def static_files() -> dict:
+    """검색엔진 · AI가 읽는 파일 세 개(SEO · GEO). 모두 projects.json에서 만든다."""
+    base, updated = DATA_JSON["site"]["url"], DATA_JSON.get("updated", "")
+    urls = "".join(f"  <url><loc>{base}/{page}</loc><lastmod>{updated}</lastmod></url>\n" for page in INDEX_PAGES)
+    sitemap = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
+    robots = f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n"
+    lines = [f"# {DATA_JSON['site']['owner']} ({DATA_JSON['site'].get('ownerEn')})", "",
+             "> 앱을 만들고, 혼자 운영합니다. 기획·디자인·개발·출시를 혼자 하고, 왜 그렇게 만들었는지 앱마다 적어 둡니다.", "",
+             f"마지막 업데이트: {updated}", "", "## 앱", ""]
+    for p in DATA_JSON["projects"]:
+        state = {"live": f"App Store 출시, v{p.get('version')}", "building": "개발 중", "design": "기획·디자인 중", "operating": "운영 중"}.get(p["status"], p["status"])
+        lines.append(f"- [{p['name']}]({base}/{p['slug']}/): {state}. {p['summary']}")
+    lines += ["", "## 연락", "", f"- 메일: {DATA_JSON['site']['email']}"]
+    return {"sitemap.xml": sitemap, "robots.txt": robots, "llms.txt": "\n".join(lines) + "\n"}
 
 
 def apply_markers(content: str, values: dict) -> tuple[str, list[str]]:
@@ -433,6 +495,13 @@ def main() -> int:
             changed.append(str(rel))
             if not args.check:
                 path.write_text(content, encoding="utf-8")
+
+    for rel, body in static_files().items():
+        path = ROOT / rel
+        if not path.exists() or path.read_text(encoding="utf-8") != body:
+            changed.append(rel)
+            if not args.check:
+                path.write_text(body, encoding="utf-8")
 
     if problems:
         print("\n".join(problems))

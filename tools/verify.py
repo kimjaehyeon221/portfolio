@@ -128,7 +128,7 @@ def main() -> int:
                 check((ROOT / s["src"]).is_file(), f"{p['slug']}: 영어 화면 파일 있음 {s['src']}")
         check(len(p["en"].get("progress", [])) == len(p.get("progress", [])), f"{p['slug']}: 영어 진행 기록 수가 한국어와 같음")
         if p.get("instagram"):
-            check(body.count(f'https://www.instagram.com/{p["instagram"]}/') == 2, f"{p['slug']}: 인스타 @{p['instagram']} 링크가 두 언어에 있음")
+            check(re.sub(r'<script type="application/ld\+json">.*?</script>', '', body, flags=re.S).count(f'https://www.instagram.com/{p["instagram"]}/') == 2, f"{p['slug']}: 인스타 @{p['instagram']} 링크가 두 언어에 있음")
     check('html[data-lang="en"] [data-l="ko"]' in read(ROOT / "assets" / "css" / "site.css"), "언어에 맞는 쪽만 보이는 규칙 있음")
     home_body = read(ROOT / "index.html")
     for p in projects:
@@ -136,7 +136,7 @@ def main() -> int:
             check(f'https://www.instagram.com/{p["instagram"]}/' in home_body, f"홈 연락 칸에 {p['slug']} 인스타 링크 있음")
         if p.get("threads"):
             check(f'https://www.threads.com/@{p["threads"]}' in home_body, f"홈 연락 칸에 {p['slug']} 스레드 링크 있음")
-            check(read(ROOT / p["slug"] / "index.html").count(f'https://www.threads.com/@{p["threads"]}') == 2, f"{p['slug']}: 스레드 링크가 두 언어에 있음")
+            check(re.sub(r'<script type="application/ld\+json">.*?</script>', '', read(ROOT / p["slug"] / "index.html"), flags=re.S).count(f'https://www.threads.com/@{p["threads"]}') == 2, f"{p['slug']}: 스레드 링크가 두 언어에 있음")
 
     # 홈 구조
     home = read(ROOT / "index.html")
@@ -156,6 +156,25 @@ def main() -> int:
     check("2028" in home, "소개에 졸업 예정 한 줄 있음")
 
     # 첫 화면 캐릭터 — 네 앱 대표 캐릭터가 접힘선 위에 있고, 목록 썸네일과 같은 그림을 쓰지 않는가
+    # SEO · GEO — 검색엔진 · AI 답변이 읽는 파일과 구조화 정보
+    import json as _json, re as _re
+    sm = read(ROOT / "sitemap.xml") if (ROOT / "sitemap.xml").exists() else ""
+    check(all(f"{data['site']['url']}/{pg}</loc>" in sm for pg in ["", "tailbite/", "wilty/", "ghost-orchard/", "pushup-dwarf/", "dotstudio/"]), "sitemap.xml에 공개 6쪽이 모두 있음")
+    check((ROOT / "robots.txt").exists() and "Sitemap:" in read(ROOT / "robots.txt"), "robots.txt가 sitemap을 가리킴")
+    check((ROOT / "llms.txt").exists() and all(p["name"] in read(ROOT / "llms.txt") for p in data["projects"]), "llms.txt에 프로젝트 5개가 모두 있음")
+    for page in ["index.html", "tailbite/index.html", "wilty/index.html", "ghost-orchard/index.html", "pushup-dwarf/index.html", "dotstudio/index.html"]:
+        blocks = _re.findall(r'<script type="application/ld\+json">(.*?)</script>', read(ROOT / page), _re.S)
+        ok = len(blocks) == 1
+        try:
+            ok = ok and "@context" in _json.loads(blocks[0])
+        except Exception:
+            ok = False
+        check(ok, f"{page}: 구조화 정보(JSON-LD) 1개, 읽힘")
+    for page in ["tailbite/index.html", "wilty/index.html"]:
+        check('hreflang="en"' in read(ROOT / page) and 'hreflang="ko"' in read(ROOT / page), f"{page}: 영어 · 한국어 hreflang 있음")
+    for page in ["mars/index.html", "spookie/index.html"]:
+        check('content="noindex"' in read(ROOT / page), f"{page}: 짧은 주소는 noindex")
+
     # GA4 — 모든 쪽에 ga.js(측정 ID)가 analytics.js보다 먼저 붙어 있는가 (D77)
     ga_src = read(ROOT / "assets/js/ga.js")
     check("G-NEMT8REKHH" in ga_src, "ga.js에 GA4 측정 ID 있음")

@@ -1,0 +1,17 @@
+# 김재현 (Jaehyeon Kim)
+
+> 앱을 만들고, 혼자 운영합니다. 기획·디자인·개발·출시를 혼자 하고, 왜 그렇게 만들었는지 앱마다 적어 둡니다.
+
+마지막 업데이트: 2026-12-20
+
+## 앱
+
+- [유령 과수원](https://portfolio-eight-ruddy-no3rqznign.vercel.app/ghost-orchard/): App Store 출시, v1.1.0. 밤에 잠글 앱을 고르면 아침까지 가려져요. 지킨 밤마다 과일나무가 한 그루씩 자라고, 유령토끼가 과수원을 돌봐요
+- [푸시업 드워프](https://portfolio-eight-ruddy-no3rqznign.vercel.app/pushup-dwarf/): App Store 출시, v1.1.1. 폰을 세워 두고 푸시업을 하면 카메라가 개수를 세요. 100개마다 벽돌이 한 장씩 쌓이고, 드워프가 그 위에서 자라요
+- [Push to Mars](https://portfolio-eight-ruddy-no3rqznign.vercel.app/tailbite/): 개발 중. 쉬지 않고 이어 간 푸시업 개수가 그대로 탑의 층이 돼요. 100층까지 오르고, 개수는 카메라가 세요
+- [Spookie](https://portfolio-eight-ruddy-no3rqznign.vercel.app/wilty/): 기획·디자인 중. 잠글 앱과 하루 목표를 정해 두면, 폰을 쓸수록 유령이 쭈그러들어요. 타이머를 끝까지 하면 한 단계 돌아와요
+- [도트스튜디오](https://portfolio-eight-ruddy-no3rqznign.vercel.app/dotstudio/): 운영 중. 앱을 유료로 팔려고 직접 차린 1인 스튜디오예요. 1월 출시를 목표로 운동 · 디지털 디톡스 앱을 만들고 있어요
+
+## 연락
+
+- 메일: upendjh@gmail.com

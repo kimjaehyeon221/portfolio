@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-eight-ruddy-no3rqznign.vercel.app/sitemap.xml
