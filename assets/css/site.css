@@ -663,14 +663,14 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 
 .contact__mail {
   display: inline-block;
-  margin-top: var(--sp-5);
-  font-size: var(--fs-28);
+  margin-top: 0;
+  font-size: var(--fs-16);
   font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: var(--lh-heading);
+  letter-spacing: -0.01em;
+  line-height: var(--lh-title);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
+  text-underline-offset: 4px;
   transition: color var(--dur) var(--ease);
 }
 
