@@ -122,6 +122,29 @@ html[data-lang="ko"] [data-l="en"] { display: none !important; }
   display: block;
 }
 
+/* ---------- App Store Badge (Apple 공식 배지 · 링크는 assets/js/store-links.js) ---------- */
+.store-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 22px;
+}
+.store-badge__link { display: inline-block; line-height: 0; }
+.store-badge__link img { display: block; height: 40px; width: auto; }
+.store-badge__link[aria-disabled="true"] { opacity: 0.5; cursor: default; filter: grayscale(0.2); }
+a.store-badge__link { transition: transform 180ms ease; }
+a.store-badge__link:hover { transform: translateY(-2px); }
+.store-badge__note {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.store-badge__note[data-l="ko"] { letter-spacing: 0.02em; }
+.theme-p2m .store-badge__note { color: #a9a4c0; }
+.theme-spookie .store-badge__note { color: rgba(27, 26, 23, 0.6); }
+
 /* ---------- Phone Mockup Frame ---------- */
 .phone-frame {
   width: 100%;
